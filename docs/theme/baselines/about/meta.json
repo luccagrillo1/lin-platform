@@ -1,0 +1,36 @@
+{
+  "url": "https://livinginsandpoint.com/about/",
+  "state": "signed-out",
+  "capturedAt": "2026-12-22T20:07:40.637Z",
+  "widths": [
+    390,
+    768,
+    859,
+    861,
+    1024,
+    1440
+  ],
+  "axeWidths": [
+    390,
+    1440
+  ],
+  "masks": [
+    "iframe",
+    "video"
+  ],
+  "browser": "161.0.8219.4",
+  "dembrandt": "0.49.0",
+  "blockedRequests": [],
+  "screens": [
+    "signed-out/390-menu-closed.png",
+    "signed-out/390-menu-open.png",
+    "signed-out/768-menu-closed.png",
+    "signed-out/768-menu-open.png",
+    "signed-out/859-menu-closed.png",
+    "signed-out/859-menu-open.png",
+    "signed-out/861-menu-closed.png",
+    "signed-out/861-menu-open.png",
+    "signed-out/1024-menu-closed.png",
+    "signed-out/1440-menu-closed.png"
+  ]
+}
