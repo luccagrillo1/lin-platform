@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/event-category/business-networking/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 3631,
+  "cls": 0.0036,
+  "fcpMs": 2167,
+  "tbtMs": 168,
+  "siMs": 2167,
+  "totalBytes": 745833,
+  "requests": 43,
+  "score": 0.85,
+  "samples": [
+    {
+      "score": 0.86,
+      "totalBytes": 746661,
+      "requests": 44,
+      "lcp": 3630.8950000000004,
+      "cls": 0,
+      "fcp": 2218.768,
+      "tbt": 144.5,
+      "si": 2250.2018060000737
+    },
+    {
+      "score": 0.85,
+      "totalBytes": 745833,
+      "requests": 43,
+      "lcp": 3756.6444,
+      "cls": 0.003575599749770971,
+      "fcp": 2156.0517000000004,
+      "tbt": 167.9691499999999,
+      "si": 2156.0517000000004
+    },
+    {
+      "score": 0.85,
+      "totalBytes": 745851,
+      "requests": 43,
+      "lcp": 3606.9443,
+      "cls": 0.003575599749770971,
+      "fcp": 2213.0058,
+      "tbt": 186.99900000000025,
+      "si": 2213.0058
+    },
+    {
+      "score": 0.85,
+      "totalBytes": 745831,
+      "requests": 43,
+      "lcp": 3760.3878,
+      "cls": 0.003575599749770971,
+      "fcp": 2158.9957,
+      "tbt": 140.48884999999973,
+      "si": 2158.9957
+    },
+    {
+      "score": 0.84,
+      "totalBytes": 745824,
+      "requests": 43,
+      "lcp": 3390.07455,
+      "cls": 0.003575599749770971,
+      "fcp": 2166.5344,
+      "tbt": 263.5,
+      "si": 2166.5344
+    }
+  ]
+}

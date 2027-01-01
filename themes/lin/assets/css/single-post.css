@@ -1,0 +1,153 @@
+/*
+ * Single posts (templates/single-post.php, inc/posts.php).
+ *
+ * The template prints Astra's single.php markup, so Astra's CSS still lays the
+ * post out. These rules are Code Snippet #46's "[Blog Post v1] single posts"
+ * block and Snippet #64's Brief CSS, copied with the same values, so the post
+ * keeps its look when those snippets are retired. While they're active both
+ * apply and agree. Scoped to body.lin-single so posts on Astra's template are
+ * left to the snippets.
+ */
+
+/* Snippet #46: reading layout */
+body.lin-single .entry-header,
+body.lin-single .entry-content,
+body.lin-single .post-navigation,
+body.lin-single #comments,
+body.lin-single .sharedaddy,
+body.lin-single .jp-relatedposts {
+	max-width: 720px;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+body.lin-single .entry-title {
+	margin-bottom: 10px !important;
+	color: var(--lis-pine-900, #16281f) !important;
+	font-size: clamp(32px, 4.2vw, 48px) !important;
+	font-weight: 600 !important;
+	line-height: 1.08 !important;
+	letter-spacing: -.025em;
+	text-wrap: balance;
+}
+
+body.lin-single .entry-meta,
+body.lin-single .entry-meta * {
+	color: var(--lis-ink-600, #5c6159) !important;
+	font-size: 14px !important;
+}
+
+body.lin-single .entry-meta a {
+	color: var(--lis-pine-700, #2c5240) !important;
+	font-weight: 600;
+}
+
+body.lin-single .entry-content {
+	color: var(--lis-ink-900, #1a1d19);
+	font-size: 18px;
+	line-height: 1.7;
+}
+
+body.lin-single .entry-content p {
+	margin-bottom: 1em !important;
+}
+
+body.lin-single .entry-content h2,
+body.lin-single .entry-content h3 {
+	margin: 1.4em 0 .5em;
+	color: var(--lis-pine-900, #16281f);
+	font-family: "Gabarito", sans-serif;
+	font-weight: 600;
+	letter-spacing: -.015em;
+}
+
+body.lin-single .entry-content a {
+	color: var(--lis-pine-700, #2c5240);
+	font-weight: 600;
+	text-underline-offset: 3px;
+}
+
+body.lin-single .entry-content ul,
+body.lin-single .entry-content ol {
+	padding-left: 1.3em;
+}
+
+body.lin-single .entry-content li {
+	margin: .3em 0;
+}
+
+body.lin-single .entry-content img {
+	border-radius: 12px;
+}
+
+body.lin-single .sharedaddy .sd-title,
+body.lin-single .jp-relatedposts .jp-relatedposts-headline em {
+	color: var(--lis-pine-900, #16281f) !important;
+	font-family: "Gabarito", sans-serif !important;
+	font-size: 18px !important;
+	font-style: normal !important;
+	font-weight: 600 !important;
+}
+
+body.lin-single .sharedaddy .sd-title::before {
+	display: none !important;
+}
+
+body.lin-single .sharedaddy .share-icon,
+body.lin-single .sharedaddy a.sd-button {
+	border: 1px solid var(--lis-line, #dedfd8) !important;
+	border-radius: 6px !important;
+	background: linear-gradient(180deg, #fff 0%, var(--lis-canvas, #fbfaf6) 100%) !important;
+	box-shadow: inset 0 1px 0 #fff !important;
+	color: var(--lis-pine-900, #16281f) !important;
+}
+
+body.lin-single .jp-relatedposts {
+	margin-top: 32px !important;
+	padding-top: 24px !important;
+	border-top: 1px solid var(--lis-line, #dedfd8) !important;
+}
+
+body.lin-single .jp-relatedposts-post-title a {
+	color: var(--lis-pine-900, #16281f) !important;
+	font-family: "Gabarito", sans-serif !important;
+	font-weight: 600 !important;
+}
+
+body.lin-single .jp-relatedposts-post-img {
+	border-radius: 12px !important;
+}
+
+body.lin-single .post-navigation a {
+	color: var(--lis-pine-700, #2c5240) !important;
+	font-weight: 600;
+}
+
+@media (max-width: 600px) {
+	body.lin-single .entry-content {
+		font-size: 17px;
+	}
+}
+
+/* Snippet #64: Brief posts get room above the title, and the breadcrumb lines
+   up with the 720 px column. 921 px is Astra's tablet breakpoint. */
+body.lin-brief-post .site-content article.post .entry-header {
+	padding-top: 56px;
+}
+
+body.lin-brief-post .ast-header-breadcrumb .ast-breadcrumbs-wrapper {
+	max-width: 720px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+@media (max-width: 921px) {
+	body.lin-brief-post .site-content article.post .entry-header {
+		padding-top: 32px;
+	}
+
+	body.lin-brief-post .ast-header-breadcrumb .ast-breadcrumbs-wrapper {
+		margin-left: -40px;
+		margin-right: 0;
+	}
+}

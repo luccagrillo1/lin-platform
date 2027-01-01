@@ -1,0 +1,41 @@
+/* Extra rules for [lis_preferred_vendor_ticker style="logos"] — the base
+   .lis-pv-ticker / .lis-pv-ticker-track / .lis-pv-ticker-group rules in
+   vendor-ticker.css already handle the scroll/loop mechanics; this file only
+   covers the logo-only item, which doesn't use .lis-pv-card at all. */
+
+.lis-pv-ticker-logo-item {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: var(--lis-dir-ticker-logo-height, 100px);
+	padding: var(--lis-dir-ticker-logo-padding, 0 44px);
+}
+
+.lis-pv-ticker-logo {
+	max-height: var(--lis-dir-ticker-logo-height, 100px);
+	max-width: 220px;
+	object-fit: contain;
+}
+
+/* Derives a black or white version of the single uploaded (transparent PNG)
+   logo instead of requiring a separate upload per tone. brightness(0) turns
+   every non-transparent pixel solid black; stacking invert(1) after it flips
+   that to solid white. Looks wrong against a logo without transparency —
+   the upload is enforced PNG-only in includes/submission.php specifically
+   so this always has something clean to work with. */
+.lis-pv-ticker-logo--black {
+	filter: brightness(0);
+}
+
+.lis-pv-ticker-logo--white {
+	filter: brightness(0) invert(1);
+}
+
+/* Keep the logo's own aspect ratio from its width/height attributes (no-JS
+   fallback); vendor-ticker.js then sizes each one to equal visual weight. */
+.lis-pv-ticker-logo {
+	width: auto;
+	height: auto;
+	-webkit-user-drag: none;
+}

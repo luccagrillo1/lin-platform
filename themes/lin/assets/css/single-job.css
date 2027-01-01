@@ -1,0 +1,172 @@
+/*
+ * Single job (lis_job), when lin draws it (inc/jobs.php, body.lin-job).
+ *
+ * The plugin template (plugins/lis-directory/templates/single-job.php) and its
+ * jobs.css draw the job. What they still take from Astra are its base element
+ * styles: the body font, color and line height they inherit, the heading font
+ * and sizes, link colors, list margins and the reset. These are those Astra
+ * rules (main.min.css and the Customizer CSS, Astra 4.14.0 with this site's
+ * settings), plus Code Snippet #36's heading tracking, which loads after
+ * Astra. Found by turning Astra's stylesheets off on staging and comparing
+ * every computed style inside the job.
+ *
+ * Every selector keeps the specificity Astra gave it: the scope sits in
+ * :where(), so jobs.css still wins wherever it set its own value, as today.
+ * Astra's color variables are written as the lis tokens they equal
+ * (--ast-global-color-0 is --lis-pine-700, and so on).
+ *
+ * Not here: the page frame (header, container, footer) and the fonts
+ * (@font-face is Snippet #38, for the whole site).
+ */
+
+/*
+ * What the job inherits from Astra's body. jobs.css sets the job's font to
+ * "inherit", so this is on body itself, as Astra has it. Same values as
+ * Astra's, so the header and footer don't change either.
+ */
+:where(body.lin-job) {
+	color: var(--lis-ink-600, #5c6159);
+	font-family: "Source Sans 3", sans-serif;
+	font-size: 1rem;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.7em;
+	letter-spacing: 0;
+	-webkit-font-smoothing: antialiased;
+}
+
+:where(body.lin-job .lis-job-single) {
+	box-sizing: border-box;
+}
+
+:where(body.lin-job .lis-job-single) *,
+:where(body.lin-job .lis-job-single) *::before,
+:where(body.lin-job .lis-job-single) *::after {
+	box-sizing: inherit;
+}
+
+/* Reset */
+:where(body.lin-job .lis-job-single) :is(address, blockquote, dd, dl, dt, fieldset, figure, h1, h2, h3, h4, h5, h6, hr, iframe, legend, li, ol, p, pre, textarea, ul) {
+	border: 0;
+	font-size: 100%;
+	font-style: inherit;
+	font-weight: inherit;
+	margin: 0;
+	outline: 0;
+	padding: 0;
+	vertical-align: baseline;
+}
+
+/* Text */
+:where(body.lin-job .lis-job-single) a {
+	background-color: transparent;
+	color: var(--lis-pine-700, #2c5240);
+	text-decoration: none;
+	transition: all .2s linear;
+}
+
+:where(body.lin-job .lis-job-single) a:focus,
+:where(body.lin-job .lis-job-single) a:hover,
+:where(body.lin-job .lis-job-single) a:visited {
+	text-decoration: none;
+}
+
+:where(body.lin-job .lis-job-single) a:active,
+:where(body.lin-job .lis-job-single) a:hover {
+	outline: 0;
+}
+
+:where(body.lin-job .lis-job-single) a:focus {
+	outline: thin dotted;
+}
+
+:where(body.lin-job .lis-job-single) a:hover,
+:where(body.lin-job .lis-job-single) a:focus {
+	color: var(--lis-pine-900, #16281f);
+}
+
+:where(body.lin-job .lis-job-single) a:focus-visible {
+	outline-style: dotted;
+	outline-color: inherit;
+	outline-width: thin;
+}
+
+:where(body.lin-job .lis-job-single) :is(b, strong) {
+	font-weight: 700;
+}
+
+:where(body.lin-job .lis-job-single) :is(cite, dfn, em, i) {
+	font-style: italic;
+}
+
+:where(body.lin-job .lis-job-single) small {
+	font-size: 80%;
+}
+
+:where(body.lin-job .lis-job-single) img {
+	border: 0;
+	height: auto;
+	max-width: 100%;
+	vertical-align: middle;
+}
+
+/* Headings */
+:where(body.lin-job .lis-job-single) :is(h1, h2, h3, h4, h5, h6) {
+	clear: both;
+	color: var(--lis-ink-900, #1a1d19);
+	font-family: Gabarito, sans-serif;
+	font-weight: 600;
+	line-height: 1em;
+	text-transform: none;
+	letter-spacing: -.5px;
+}
+
+:where(body.lin-job .lis-job-single) h1 { font-size: 3.375rem; line-height: 1.4em; }
+:where(body.lin-job .lis-job-single) h2 { font-size: 2.625rem; line-height: 1.3em; letter-spacing: -2px; }
+:where(body.lin-job .lis-job-single) h3 { font-size: 2.25rem; line-height: 1.3em; }
+:where(body.lin-job .lis-job-single) h4 { font-size: 1.5625rem; line-height: 1.25em; }
+:where(body.lin-job .lis-job-single) h5 { font-size: 1.25rem; line-height: 1.2em; letter-spacing: 0; }
+:where(body.lin-job .lis-job-single) h6 { font-size: 1.5625rem; line-height: 1.25em; }
+
+@media (max-width: 921px) {
+	:where(body.lin-job .lis-job-single) h1 { font-size: 45px; }
+	:where(body.lin-job .lis-job-single) h2 { font-size: 32px; }
+	:where(body.lin-job .lis-job-single) h3 { font-size: 26px; }
+	:where(body.lin-job .lis-job-single) h4 { font-size: 1.375rem; }
+	:where(body.lin-job .lis-job-single) h5 { font-size: 1.125rem; }
+	:where(body.lin-job .lis-job-single) h6 { font-size: .9375rem; }
+}
+
+@media (max-width: 544px) {
+	:where(body.lin-job .lis-job-single) h1 { font-size: 32px; }
+	:where(body.lin-job .lis-job-single) h2 { font-size: 28px; }
+	:where(body.lin-job .lis-job-single) h3 { font-size: 22px; }
+	:where(body.lin-job .lis-job-single) h4 { font-size: 1.25rem; }
+	:where(body.lin-job .lis-job-single) h5 { font-size: 1.25rem; }
+	:where(body.lin-job .lis-job-single) h6 { font-size: .9375rem; }
+}
+
+/* Astra's WooCommerce CSS: headings get a smaller bottom margin */
+.woocommerce-js :where(body.lin-job .lis-job-single) h2 {
+	margin-bottom: .7em;
+}
+
+/* Snippet #36: heading tracking */
+:where(body.lin-job .lis-job-single) :is(h1, h2, h3) { letter-spacing: -.025em; }
+:where(body.lin-job .lis-job-single) :is(h4, h5, h6) { letter-spacing: -.015em; }
+
+/* Lists */
+:where(body.lin-job .lis-job-single) :is(ol, ul) {
+	margin: 0 0 1.5em 3em;
+}
+
+:where(body.lin-job .lis-job-single) ul { list-style: disc; }
+:where(body.lin-job .lis-job-single) ol { list-style: decimal; }
+
+:where(body.lin-job .lis-job-single) li > :is(ol, ul) {
+	margin-bottom: 0;
+	margin-left: 1.5em;
+}
+
+:where(body.lin-job .lis-job-single) dt { font-weight: 600; }
+:where(body.lin-job .lis-job-single) dd { margin: 0 1.5em 1em; }

@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Source+Sans+3:wght@300..700&display=swap');
+
+:root {
+  --lis-pine-900: #16281F;
+  --lis-pine-700: #2C5240;
+  --lis-pine-600: #37654F;
+  --lis-pine-200: #C3D3C8;
+  --lis-pine-100: #E4EBE4;
+  --lis-clay-700: #8C3E20;
+  --lis-clay-600: #A94F2C;
+  --lis-clay-400: #D07B4F;
+  --lis-clay-200: #E8CDBC;
+  --lis-clay-100: #F6E8DF;
+  --lis-canvas: #FBFAF6;
+  --lis-surface: #FFFFFF;
+  --lis-line: #DEDFD8;
+  --lis-ink-600: #5C6159;
+  --lis-ink-900: #1A1D19;
+  --lis-error: #8E1D33;
+  --lis-info: #2A5B78;
+
+  --lis-font-display: Gabarito, system-ui, sans-serif;
+  --lis-font-body: 'Source Sans 3', system-ui, sans-serif;
+
+  --lis-space-1: 4px;  --lis-space-2: 8px;  --lis-space-3: 12px; --lis-space-4: 16px;
+  --lis-space-5: 24px; --lis-space-6: 32px; --lis-space-7: 48px; --lis-space-8: 64px;
+
+  --lis-radius-sm: 3px; --lis-radius-md: 4px; --lis-radius-pill: 999px;
+}

@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/events/george-hill-memorial-snowshoe-volleyball-tournament/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 2084,
+  "cls": 0.0635,
+  "fcpMs": 2084,
+  "tbtMs": 120,
+  "siMs": 2084,
+  "totalBytes": 729800,
+  "requests": 43,
+  "score": 0.95,
+  "samples": [
+    {
+      "score": 0.95,
+      "totalBytes": 730647,
+      "requests": 44,
+      "lcp": 2151.02576,
+      "cls": 0,
+      "fcp": 2151.02576,
+      "tbt": 143,
+      "si": 2684.2677501136895
+    },
+    {
+      "score": 0.91,
+      "totalBytes": 730207,
+      "requests": 44,
+      "lcp": 2221.0307,
+      "cls": 0.06345220984877392,
+      "fcp": 2221.0307,
+      "tbt": 234,
+      "si": 2221.0307
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 729799,
+      "requests": 43,
+      "lcp": 2084.3511,
+      "cls": 0.06345220984877392,
+      "fcp": 2084.3511,
+      "tbt": 102.86929999999938,
+      "si": 2084.3511
+    },
+    {
+      "score": 0.95,
+      "totalBytes": 729799,
+      "requests": 43,
+      "lcp": 2076.8254919389115,
+      "cls": 0.06345220984877392,
+      "fcp": 2076.8254919389115,
+      "tbt": 117.96945000000005,
+      "si": 2076.8254919389115
+    },
+    {
+      "score": 0.95,
+      "totalBytes": 729800,
+      "requests": 43,
+      "lcp": 2076.5481999999997,
+      "cls": 0.06345220984877392,
+      "fcp": 2076.5481999999997,
+      "tbt": 119.95029999999997,
+      "si": 2076.5481999999997
+    }
+  ]
+}

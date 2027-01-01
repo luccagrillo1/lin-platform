@@ -1,0 +1,9 @@
+/*
+ * Plain pages without an entry header (templates/page-plain-noheader.php):
+ * today only Add Listing (6426).
+ *
+ * No rules yet, on purpose. The template prints Astra's page.php markup for a
+ * page with the title banner off, so Astra's CSS and the lis-directory form CSS
+ * lay the page out exactly as before. This file exists so inc/templates.php
+ * loads the shared .lin-page phone-tap rules here too.
+ */

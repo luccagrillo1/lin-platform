@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/job-category/healthcare/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 2160,
+  "cls": 0.0027,
+  "fcpMs": 2160,
+  "tbtMs": 168,
+  "siMs": 2160,
+  "totalBytes": 807532,
+  "requests": 47,
+  "score": 0.94,
+  "samples": [
+    {
+      "score": 0.94,
+      "totalBytes": 808364,
+      "requests": 48,
+      "lcp": 2172.0325999999995,
+      "cls": 0,
+      "fcp": 2172.0325999999995,
+      "tbt": 168.38171999999986,
+      "si": 2172.0325999999995
+    },
+    {
+      "score": 0.94,
+      "totalBytes": 807524,
+      "requests": 47,
+      "lcp": 2168.7167,
+      "cls": 0.002730376587042993,
+      "fcp": 2168.7167,
+      "tbt": 179.68190000000004,
+      "si": 2168.7167
+    },
+    {
+      "score": 0.94,
+      "totalBytes": 807532,
+      "requests": 47,
+      "lcp": 2159.9243000000006,
+      "cls": 0.002730376587042993,
+      "fcp": 2159.9243000000006,
+      "tbt": 175.96595000000025,
+      "si": 2159.9243000000006
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 807506,
+      "requests": 47,
+      "lcp": 2156.6041,
+      "cls": 0.002730376587042993,
+      "fcp": 2156.6041,
+      "tbt": 99.98559999999998,
+      "si": 2156.6041
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 807550,
+      "requests": 47,
+      "lcp": 2152.1313,
+      "cls": 0.002730376587042993,
+      "fcp": 2152.1313,
+      "tbt": 89.99704999999949,
+      "si": 2152.1313
+    }
+  ]
+}

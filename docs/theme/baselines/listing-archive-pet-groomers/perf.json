@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/listing-category/pet-groomers/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 3861,
+  "cls": 0.0033,
+  "fcpMs": 2171,
+  "tbtMs": 192,
+  "siMs": 2171,
+  "totalBytes": 763221,
+  "requests": 45,
+  "score": 0.83,
+  "samples": [
+    {
+      "score": 0.83,
+      "totalBytes": 763972,
+      "requests": 46,
+      "lcp": 3861.4975,
+      "cls": 0,
+      "fcp": 2223.1175000000003,
+      "tbt": 178.5349999999994,
+      "si": 2854.832674826288
+    },
+    {
+      "score": 0.8,
+      "totalBytes": 763172,
+      "requests": 45,
+      "lcp": 4284.5593,
+      "cls": 0.0023963327958769582,
+      "fcp": 2155.9831999999997,
+      "tbt": 191.5,
+      "si": 2155.9831999999997
+    },
+    {
+      "score": 0.84,
+      "totalBytes": 763388,
+      "requests": 45,
+      "lcp": 3682.3403,
+      "cls": 0.003271191938395888,
+      "fcp": 2111.0672,
+      "tbt": 220,
+      "si": 2111.0672
+    },
+    {
+      "score": 0.79,
+      "totalBytes": 763221,
+      "requests": 46,
+      "lcp": 4296.4532500000005,
+      "cls": 0.003271191938395888,
+      "fcp": 2170.8866000000003,
+      "tbt": 222.5,
+      "si": 2170.8866000000003
+    },
+    {
+      "score": 0.84,
+      "totalBytes": 763178,
+      "requests": 45,
+      "lcp": 3836.1657999999998,
+      "cls": 0.003778589355057653,
+      "fcp": 2200.5710000000004,
+      "tbt": 180.81394999999975,
+      "si": 2200.5710000000004
+    }
+  ]
+}

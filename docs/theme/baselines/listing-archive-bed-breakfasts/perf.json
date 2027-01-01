@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/listing-category/bed-breakfasts/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 4056,
+  "cls": 0.0142,
+  "fcpMs": 2157,
+  "tbtMs": 178,
+  "siMs": 2184,
+  "totalBytes": 1113637,
+  "requests": 50,
+  "score": 0.83,
+  "samples": [
+    {
+      "score": 0.86,
+      "totalBytes": 1114476,
+      "requests": 51,
+      "lcp": 3396.664239999999,
+      "cls": 0,
+      "fcp": 2210.6277999999998,
+      "tbt": 174.5,
+      "si": 3008.645462671784
+    },
+    {
+      "score": 0.88,
+      "totalBytes": 1113637,
+      "requests": 50,
+      "lcp": 3306.8086000000003,
+      "cls": 0.015212986011143398,
+      "fcp": 2152.4195999999997,
+      "tbt": 177.5,
+      "si": 2152.4195999999997
+    },
+    {
+      "score": 0.77,
+      "totalBytes": 1113627,
+      "requests": 50,
+      "lcp": 4731.6647,
+      "cls": 0.011558271706671725,
+      "fcp": 2156.5355999999997,
+      "tbt": 230.39570000000003,
+      "si": 2351.5151338984947
+    },
+    {
+      "score": 0.77,
+      "totalBytes": 1113600,
+      "requests": 50,
+      "lcp": 4732.9223999999995,
+      "cls": 0.014172108763055117,
+      "fcp": 2164.7943999999998,
+      "tbt": 221.97665000000006,
+      "si": 2183.695600057086
+    },
+    {
+      "score": 0.83,
+      "totalBytes": 1113661,
+      "requests": 50,
+      "lcp": 4056.035999999999,
+      "cls": 0.025925780968977987,
+      "fcp": 2150.864,
+      "tbt": 162,
+      "si": 2150.864
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+/* Theming: every color, radius, shadow and font here reads a --lis-dir-*
+   component variable, falling back to the site's --lis-* brand token and
+   then to a literal brand value. The plugin never defines these variables;
+   the site does. See THEMING.md for the full contract. */
+
+/* Extra rules for [lis_preferred_vendor_ticker style="business-cards"] — the
+   base .lis-pv-ticker / .lis-pv-ticker-track / .lis-pv-ticker-group rules in
+   vendor-ticker.css already handle the scroll/loop mechanics; this file only
+   covers the business-card item, which shows the vendor's own uploaded card
+   image as-is rather than the constructed name/tagline card.
+
+   Sized to standard US business card proportions (3.5in x 2in = 1.75:1) —
+   350x200px is that exact ratio at a size that reads clearly in a scrolling
+   ticker. The image FILLS the frame edge-to-edge (`object-fit: cover`, no
+   padding) so there's no dead space around the card — a card that's exactly
+   1.75:1 (the sample cards are) fills with no cropping at all; an off-ratio
+   upload is cropped a hair on the long side rather than letterboxed with
+   blank margins. */
+
+.lis-pv-ticker-bizcard-item {
+	flex-shrink: 0;
+	display: block;
+	width: 350px;
+	height: 200px;
+	box-sizing: border-box;
+}
+
+.lis-pv-ticker-bizcard {
+	display: block;
+	width: 100%;
+	height: 100%;
+	/* Fill the frame — no letterbox margins. */
+	object-fit: cover;
+	object-position: center;
+	/* Perfect rectangle — no border-radius. A business-card image is a
+	   full-bleed rectangle, so rounding the corners clipped the image and
+	   left dead white space in each corner. */
+	border-radius: var(--lis-dir-bizcard-radius, 0);
+	box-shadow: var(--lis-dir-bizcard-shadow, 0 1px 4px rgba(0, 0, 0, 0.15));
+	background: var(--lis-dir-bizcard-bg, var(--lis-dir-color-surface, var(--lis-surface, #FFFFFF)));
+}

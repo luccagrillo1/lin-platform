@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/all-posts/hidden-gems/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 3492,
+  "cls": 0.0031,
+  "fcpMs": 2124,
+  "tbtMs": 168,
+  "siMs": 2124,
+  "totalBytes": 678309,
+  "requests": 40,
+  "score": 0.86,
+  "samples": [
+    {
+      "score": 0.89,
+      "totalBytes": 679134,
+      "requests": 41,
+      "lcp": 3351.5705000000007,
+      "cls": 0,
+      "fcp": 2178.7755000000006,
+      "tbt": 107,
+      "si": 2215.092734000042
+    },
+    {
+      "score": 0.82,
+      "totalBytes": 678291,
+      "requests": 40,
+      "lcp": 3929.4533,
+      "cls": 0.0030846601779774985,
+      "fcp": 2132.1618,
+      "tbt": 212,
+      "si": 2132.1618
+    },
+    {
+      "score": 0.84,
+      "totalBytes": 678309,
+      "requests": 40,
+      "lcp": 3951.8369,
+      "cls": 0.003931676976700328,
+      "fcp": 2124.0597,
+      "tbt": 167,
+      "si": 2124.0597
+    },
+    {
+      "score": 0.87,
+      "totalBytes": 678309,
+      "requests": 40,
+      "lcp": 3492.0778000000005,
+      "cls": 0.0030846601779774985,
+      "fcp": 2074.6483,
+      "tbt": 167.5,
+      "si": 2074.6483
+    },
+    {
+      "score": 0.86,
+      "totalBytes": 678544,
+      "requests": 45,
+      "lcp": 3335.8992,
+      "cls": 0.0030846601779774985,
+      "fcp": 2123.749,
+      "tbt": 210.5,
+      "si": 2123.749
+    }
+  ]
+}

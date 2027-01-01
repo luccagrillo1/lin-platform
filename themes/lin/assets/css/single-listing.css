@@ -1,0 +1,92 @@
+/*
+ * Single business listings (plugin template single-listing.php, inc/listings.php).
+ *
+ * The rules from Astra's CSS that still decide how the listing looks, copied
+ * with the same values, so the look stays when Astra's CSS goes. Found by
+ * loading /listings/headlights-by-lily/ and /listings/local-yokel/ at 390 and
+ * 1440 px and removing Astra's stylesheets: only what changed is here. The
+ * LIS Directory plugin's own CSS (listings.css, listing-gallery.css,
+ * directory-skin.css) and Jetpack's comment CSS draw everything else. No Code
+ * Snippet rule changed anything inside the listing (#36's heading tracking
+ * and badge, #68's 16px phone inputs are matched by the plugin or below).
+ *
+ * Every selector sits in :where(), so these rules are no stronger than
+ * Astra's element rules and every plugin or Jetpack rule still wins over
+ * them, as it does over Astra's today. The page frame (header, breadcrumb
+ * bar, container width, footer) is not covered here.
+ */
+
+/* Astra's body text and box model, inherited by everything in the listing. */
+:where(body.lin-listing .lis-listing-single) {
+	box-sizing: border-box;
+	color: var(--lis-ink-600, #5c6159);
+	line-height: 1.7em; /* Astra's --ast-body-line-height: 27.2px, inherited as is. */
+}
+
+/* The plugin sets var(--lis-dir-font-body, inherit) here, i.e. Astra's body
+   font. Same variable, with Astra's font as the fallback instead. */
+body.lin-listing .lis-listing-single {
+	font-family: var(--lis-dir-font-body, "Source Sans 3", sans-serif);
+}
+
+:where(body.lin-listing .lis-listing-single) *,
+:where(body.lin-listing .lis-listing-single) *::before,
+:where(body.lin-listing .lis-listing-single) *::after {
+	box-sizing: inherit;
+}
+
+:where(body.lin-listing .lis-listing-single) a {
+	color: var(--lis-pine-700, #2c5240);
+}
+
+:where(body.lin-listing .lis-listing-single) img {
+	vertical-align: middle;
+}
+
+/* Astra's reset and heading line heights. */
+:where(body.lin-listing .lis-listing-single) :where(p, h3) {
+	margin: 0;
+}
+
+:where(body.lin-listing .lis-listing-single) :where(h2, h3) {
+	line-height: 1.3em;
+}
+
+:where(body.lin-listing .lis-listing-single) small {
+	font-size: 80%;
+}
+
+/* Form controls: Astra's font on buttons and fields. */
+:where(body.lin-listing .lis-listing-single) :where(button, input, textarea) {
+	font-family: "Source Sans 3", sans-serif;
+	font-size: 1rem;
+}
+
+:where(body.lin-listing .lis-listing-single) button {
+	line-height: 1em;
+}
+
+:where(body.lin-listing .lis-listing-single) textarea {
+	line-height: 1.7em;
+}
+
+/* Reviews: the comments area and its form (Astra's comments CSS). */
+:where(body.lin-listing) .comments-area {
+	margin-top: 2em;
+	padding-bottom: 3em;
+	border-top: 1px solid var(--lis-pine-100, #e4ebe4);
+}
+
+:where(body.lin-listing) .comment-reply-title {
+	padding-top: 1em;
+}
+
+:where(body.lin-listing) .comments-area textarea#comment {
+	vertical-align: middle;
+}
+
+@media (max-width: 921px) {
+	:where(body.lin-listing) .comments-area {
+		margin-top: 1.5em;
+	}
+}

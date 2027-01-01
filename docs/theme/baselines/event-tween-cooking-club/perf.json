@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/events/tween-cooking-club/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 3985,
+  "cls": 0.0025,
+  "fcpMs": 2146,
+  "tbtMs": 147,
+  "siMs": 2146,
+  "totalBytes": 730024,
+  "requests": 43,
+  "score": 0.84,
+  "samples": [
+    {
+      "score": 0.93,
+      "totalBytes": 730852,
+      "requests": 44,
+      "lcp": 2154.983,
+      "cls": 0,
+      "fcp": 2154.983,
+      "tbt": 212.8355000000006,
+      "si": 2704.1583828168004
+    },
+    {
+      "score": 0.84,
+      "totalBytes": 729997,
+      "requests": 43,
+      "lcp": 3984.8557,
+      "cls": 0.047689011522372274,
+      "fcp": 2140.0688,
+      "tbt": 146.97125000000005,
+      "si": 2140.0688
+    },
+    {
+      "score": 0.84,
+      "totalBytes": 730024,
+      "requests": 43,
+      "lcp": 4107.950900000001,
+      "cls": 0.002269450434643434,
+      "fcp": 2120.6171999999997,
+      "tbt": 116.5,
+      "si": 2120.6171999999997
+    },
+    {
+      "score": 0.84,
+      "totalBytes": 730015,
+      "requests": 43,
+      "lcp": 4113.181200000001,
+      "cls": 0.002538535979872655,
+      "fcp": 2145.8821,
+      "tbt": 100,
+      "si": 2145.8821
+    },
+    {
+      "score": 0.89,
+      "totalBytes": 730024,
+      "requests": 43,
+      "lcp": 2213.5876999999996,
+      "cls": 0.06961006759747207,
+      "fcp": 2213.5876999999996,
+      "tbt": 276.5,
+      "si": 2213.5876999999996
+    }
+  ]
+}

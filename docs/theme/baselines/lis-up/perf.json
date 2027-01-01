@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/all-posts/lis-up/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 2079,
+  "cls": 0.0205,
+  "fcpMs": 2079,
+  "tbtMs": 121,
+  "siMs": 2079,
+  "totalBytes": 740001,
+  "requests": 42,
+  "score": 0.96,
+  "samples": [
+    {
+      "score": 0.94,
+      "totalBytes": 740837,
+      "requests": 43,
+      "lcp": 2109.8940000000002,
+      "cls": 0.020473429563499474,
+      "fcp": 2109.8940000000002,
+      "tbt": 206.5,
+      "si": 2109.8940000000002
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 739994,
+      "requests": 42,
+      "lcp": 2078.9648,
+      "cls": 0.020473429563499474,
+      "fcp": 2078.9648,
+      "tbt": 119.5,
+      "si": 2078.9648
+    },
+    {
+      "score": 0.91,
+      "totalBytes": 740009,
+      "requests": 42,
+      "lcp": 2196.4222,
+      "cls": 0.020473429563499474,
+      "fcp": 2196.4222,
+      "tbt": 270,
+      "si": 2196.4222
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 740001,
+      "requests": 42,
+      "lcp": 2065.1543,
+      "cls": 0.020473429563499474,
+      "fcp": 2065.1543,
+      "tbt": 119.22730000000001,
+      "si": 2065.1543
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 739988,
+      "requests": 42,
+      "lcp": 2079.4244999999996,
+      "cls": 0.020473429563499474,
+      "fcp": 2079.4244999999996,
+      "tbt": 121.47024999999985,
+      "si": 2079.4244999999996
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+/*
+ * Organizer and venue pages, e.g. /organizer/sandi/ and /venue/barrel-33/
+ * (view event-term), and event category pages, e.g.
+ * /event-category/performance-entertainment/ (view event-category).
+ * All three use the same plugin template (plugins/lis-events/templates/
+ * term-events.php; inc/events.php). A category page only adds a paragraph of
+ * two links (calendar, subscribe), which the p and a rules below already cover.
+ *
+ * The lis-events plugin draws the page and its frontend.css styles it. These
+ * are the Astra rules the page still relies on underneath: found by loading
+ * staging organizer, venue and category pages (a busy one and an empty one)
+ * with and without Astra's stylesheets and comparing every element's computed
+ * style, plain, hovered and focused. The pages have no
+ * buttons (the cards' Details and Event Website are links), so Astra's button
+ * rules aren't carried. Same values as Astra
+ * with this site's settings (its global colors resolved to the theme.json
+ * colors they equal). Not carried, on purpose: Astra's
+ * html { -webkit-text-size-adjust: 100% } (this file starts at body) and a
+ * body outline width (its outline style is none, so nothing shows).
+ *
+ * Each selector is Astra's own behind :where(.lin-event-term, .lin-event-category), so it weighs
+ * exactly what Astra's did and the plugin's rules still win or lose as they do today.
+ * The file loads before frontend.css (inc/events.php), as Astra's CSS does.
+ * While Astra is active both apply and agree.
+ *
+ * No Code Snippets rule targets these pages; the site-wide ones (fonts,
+ * tokens, heading letter-spacing in #36) stay with the snippets.
+ */
+
+/* Page: Astra's reset and body type */
+body:where(.lin-event-term, .lin-event-category) {
+	box-sizing: border-box;
+	margin: 0;
+	overflow-x: hidden;
+	background-color: var(--wp--preset--color--canvas);
+	color: var(--wp--preset--color--ink-600);
+	font-family: "Source Sans 3", sans-serif;
+	font-size: 1rem;
+	font-weight: 400;
+	font-style: normal;
+	line-height: 1.7em;
+	letter-spacing: 0;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body:where(.lin-event-term, .lin-event-category):not(.logged-in),
+:where(.lin-event-term, .lin-event-category) #page {
+	position: relative;
+}
+
+:where(.lin-event-term, .lin-event-category) *,
+:where(.lin-event-term, .lin-event-category) ::before,
+:where(.lin-event-term, .lin-event-category) ::after {
+	box-sizing: inherit;
+}
+
+/* Content container (Astra's .ast-container in the page shell) */
+:where(.lin-event-term, .lin-event-category) .ast-container {
+	max-width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 20px;
+	padding-right: 20px;
+}
+
+@media (min-width: 922px) {
+	:where(.lin-event-term, .lin-event-category) .ast-container {
+		max-width: 1320px;
+	}
+
+	:where(.lin-event-term, .lin-event-category) .site-content .ast-container {
+		display: flex;
+	}
+}
+
+@media (max-width: 921px) {
+	:where(.lin-event-term, .lin-event-category) .site-content .ast-container {
+		flex-direction: column;
+	}
+}
+
+:where(.lin-event-term, .lin-event-category) .hentry {
+	margin: 0 0 1.5em;
+}
+
+/* Elements */
+:where(.lin-event-term, .lin-event-category) :is(blockquote, dd, dl, dt, fieldset, figure, h1, h2, h3, h4, h5, h6, hr, iframe, legend, li, ol, p, pre, textarea, ul) {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	font-size: 100%;
+	font-style: inherit;
+	font-weight: inherit;
+	vertical-align: baseline;
+}
+
+:where(.lin-event-term, .lin-event-category) :is(h1, h2, h3, h4, h5, h6) {
+	clear: both;
+	color: var(--wp--preset--color--ink-900);
+	font-family: "Gabarito", sans-serif;
+	font-weight: 600;
+	line-height: 1em;
+	text-transform: none;
+	letter-spacing: -.5px;
+}
+
+:where(.lin-event-term, .lin-event-category) h1 {
+	font-size: 3.375rem;
+	line-height: 1.4em;
+}
+
+:where(.lin-event-term, .lin-event-category) h3 {
+	font-size: 2.25rem;
+	line-height: 1.3em;
+}
+
+:where(.lin-event-term, .lin-event-category) p {
+	margin-bottom: 0;
+}
+
+:where(.lin-event-term, .lin-event-category) img {
+	height: auto;
+	max-width: 100%;
+	border: 0;
+	vertical-align: middle;
+}
+
+:where(.lin-event-term, .lin-event-category) a {
+	color: var(--wp--preset--color--pine-700);
+	background-color: transparent;
+	text-decoration: none;
+	transition: all .2s linear;
+}
+
+:where(.lin-event-term, .lin-event-category) a:hover,
+:where(.lin-event-term, .lin-event-category) a:focus {
+	color: var(--wp--preset--color--pine-900);
+}
+
+:where(.lin-event-term, .lin-event-category) a:hover {
+	outline: 0;
+}
+
+:where(.lin-event-term, .lin-event-category) a:focus-visible {
+	outline-style: dotted;
+	outline-color: inherit;
+	outline-width: thin;
+}

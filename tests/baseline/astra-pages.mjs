@@ -1,0 +1,38 @@
+// lin pages on staging, one or more per lin CSS file, for the Astra dependency audit
+// (docs/theme/audits/2026-12-23-astra-dependency.md). Paths only; the host is staging.
+export const STAGING = 'https://staging-c59c-livinginsandpointcom.wpcomstaging.com';
+export const PAGES = {
+  '404': '/lin-baseline-missing-page/',
+  about: '/about/',
+  'about-lin-header': '/about/?lin_header=1',
+  account: '/account/',
+  'account-listings': '/account/listings/',
+  'account-login': '/account/login/',
+  'account-register': '/account/register/',
+  'account-settings': '/account/settings/',
+  'account-welcome': '/account/welcome/',
+  'hidden-gems': '/all-posts/hidden-gems/',
+  home: '/',
+  contact: '/contact/',
+  'creative-studio': '/services/creative-studio/',
+  'event-calendar': '/services/event-calendar/',
+  'organizer-sandi': '/organizer/sandi/',
+  'event-category': '/event-category/business-networking/',
+  history: '/history/',
+  jobs: '/jobs/',
+  legal: '/legal/',
+  listings: '/listings/',
+  'local-directory': '/services/local-directory/',
+  'local-expert': '/services/real-estate/local-expert-steve-holly/',
+  news: '/all-posts/',
+  'submit-event': '/services/event-calendar/submit-an-event/',
+  terms: '/legal/terms-of-service/',
+  'real-estate': '/services/real-estate/',
+  search: '/?s=coffee',
+  services: '/services/',
+  'single-event': '/events/tween-cooking-club/',
+  'single-job': '/jobs/dental-scheduling-coordinator/',
+  'single-listing': '/listings/local-yokel/',
+  'single-post': '/lis-foodie-scavenger-hunt-clue-2/',
+};
+export const withNc = (path, tag) => STAGING + path + (path.includes('?') ? '&' : '?') + 'nc=' + tag;

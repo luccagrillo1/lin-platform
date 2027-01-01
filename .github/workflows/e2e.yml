@@ -1,0 +1,60 @@
+# Money-flow E2E suite (docs/plans/LIN_Theme_Migration_Plan.md §4).
+# Runs against a throwaway WordPress Playground on the runner, never a live site.
+name: e2e
+
+on:
+  push:
+    branches: [ staging ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+  workflow_call: # wpcom.yml runs it before building main's deploy artifact
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # astra: today's header. lin: the lin header, as after
+        # migrations/2026-12-22-header-footer.php (tests/e2e/README.md).
+        header: [ astra, lin ]
+    name: e2e (${{ matrix.header }} header)
+    defaults:
+      run:
+        working-directory: tests/e2e
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tests/e2e/package-lock.json
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Run the flows
+        run: npx playwright test
+        env:
+          CI: '1'
+          LIN_E2E_HEADER: ${{ matrix.header }}
+
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report-${{ matrix.header }}
+          path: |
+            tests/e2e/playwright-report/
+            tests/e2e/test-results/
+          retention-days: 14

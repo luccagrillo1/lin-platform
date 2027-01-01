@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/events/christmas-soiree-at-barrel-33/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 3543,
+  "cls": 0.0275,
+  "fcpMs": 2111,
+  "tbtMs": 128,
+  "siMs": 2111,
+  "totalBytes": 845875,
+  "requests": 44,
+  "score": 0.87,
+  "samples": [
+    {
+      "score": 0.8,
+      "totalBytes": 846705,
+      "requests": 45,
+      "lcp": 4479.7105,
+      "cls": 0,
+      "fcp": 2137.2605000000003,
+      "tbt": 127.57099999999991,
+      "si": 3086.283546226763
+    },
+    {
+      "score": 0.87,
+      "totalBytes": 845847,
+      "requests": 44,
+      "lcp": 3568.03845,
+      "cls": 0.027779643244817413,
+      "fcp": 2110.7289,
+      "tbt": 148.96389999999974,
+      "si": 2110.7289
+    },
+    {
+      "score": 0.92,
+      "totalBytes": 845856,
+      "requests": 44,
+      "lcp": 3007.7841,
+      "cls": 0.027483672588762314,
+      "fcp": 2083.5775999999996,
+      "tbt": 109.99540000000025,
+      "si": 2083.5775999999996
+    },
+    {
+      "score": 0.88,
+      "totalBytes": 846082,
+      "requests": 44,
+      "lcp": 3543.4055,
+      "cls": 0.0029613482352519264,
+      "fcp": 2087.085075778733,
+      "tbt": 115,
+      "si": 2087.085075778733
+    },
+    {
+      "score": 0.86,
+      "totalBytes": 845875,
+      "requests": 44,
+      "lcp": 3158.3428000000004,
+      "cls": 0.033779464383350895,
+      "fcp": 2169.4179000000004,
+      "tbt": 272.3662499999991,
+      "si": 2169.4179000000004
+    }
+  ]
+}

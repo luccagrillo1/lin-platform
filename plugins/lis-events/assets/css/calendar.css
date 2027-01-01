@@ -1,0 +1,1816 @@
+/**
+ * LIS Calendar styles
+ *
+ * Layout: filters left, calendar takes the rest, event list as a full-width
+ * grid below. Year-view modal as a centered overlay.
+ *
+ * THEMING (v1.7.0) — see THEMING.md in the plugin root for the full list.
+ * Every color, font, radius and shadow here reads a --lis-ev-* component
+ * variable first, then a shared --lis-ev-* base variable, then the site's own
+ * design token (--lis-pine-700, --lis-radius-container, ...), then a literal.
+ * The plugin never *declares* any --lis-ev-* variable — it only reads them with
+ * fallbacks — so a site can set any of them on :root, on .lis-calendar-app, or
+ * on an individual class, with no !important and no specificity fight.
+ *
+ * Category colors are data: calendar.js writes each one inline as
+ * --lis-ev-cat-color on the element that shows it. Style rules read that
+ * variable (via --lis-ev-cat-fill, which applies the optional strength/mix
+ * knobs) rather than hardcoding a background.
+ */
+
+/* ============ CATEGORY COLOR FILL ============ */
+
+/* --lis-ev-cat-strength (default 100%) mixes each category color toward
+   --lis-ev-cat-mix-with (default white) — a site-wide saturation/contrast knob
+   settable from :root. Declared on the colored element itself so it resolves
+   against that element's own inline --lis-ev-cat-color. Guarded by @supports:
+   without color-mix() the declaration would be invalid at computed-value time
+   and blank the background, so unsupported browsers just use the raw color. */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+	.lis-ev-bar,
+	.lis-sb-date-badge,
+	.lis-cal-filter-swatch,
+	.lis-more-popup-swatch,
+	.lis-sb-cat i {
+		--lis-ev-cat-fill: color-mix(in srgb, var(--lis-ev-cat-color, #5C6159) var(--lis-ev-cat-strength, 100%), var(--lis-ev-cat-mix-with, #FFFFFF));
+	}
+}
+
+/* ============ APP SHELL ============ */
+
+.lis-calendar-app {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	background: var(--lis-ev-app-bg, var(--lis-ev-surface, var(--lis-surface, #FFFFFF)));
+	color: var(--lis-ev-app-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+	font-family: var(--lis-ev-font-body, 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+	padding: 1.5rem;
+	border-radius: var(--lis-ev-app-radius, var(--lis-ev-radius-container, var(--lis-radius-container, 12px)));
+	box-shadow: var(--lis-ev-app-shadow, 0 1px 3px rgba(22, 40, 31, 0.04));
+	border: 1px solid var(--lis-ev-app-border, var(--lis-ev-line, var(--lis-line, #DEDFD8)));
+	margin: 1.5rem 0;
+}
+
+/* Headings inside the app. Themes style h2/h3 directly, so inheritance alone
+   never reaches them — each title names the heading font explicitly. */
+.lis-cal-month-label,
+.lis-cal-filters-title,
+.lis-cal-bottom-title,
+.lis-year-modal-title,
+.lis-sb-title {
+	font-family: var(--lis-ev-font-heading, 'Gabarito', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+	color: var(--lis-ev-heading-color, inherit);
+}
+
+/* ============ TOP ROW: filters + main calendar ============ */
+
+.lis-cal-top {
+	display: grid;
+	grid-template-columns: 220px 1fr;
+	gap: 1.5rem;
+	min-width: 0;
+}
+
+/* ============ FILTERS ============ */
+
+.lis-cal-filters {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.lis-cal-filters-title {
+	margin: 0 0 0.5rem;
+	font-size: 0.9rem;
+	font-weight: var(--lis-ev-heading-weight, 600);
+}
+
+.lis-cal-filter-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.1rem;
+}
+
+.lis-cal-filter {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	cursor: pointer;
+	padding: 0.1rem 0;
+	font-size: 0.82rem;
+	line-height: 1.25;
+	user-select: none;
+	color: var(--lis-ev-filter-text, inherit);
+}
+
+/* The taxonomy runs to ~18 top-level categories, so this column is long. Most of
+   the height was coming from the theme's own checkbox styling — Astra renders
+   these as ~22px squares with their own margins — not from the rules above.
+   Pinning the control's box is what actually shortens the list; scoped through
+   .lis-calendar-app so it outranks the theme regardless of load order, the same
+   approach used for the SVG icons. The accent color is a variable, so a site
+   restyles it by setting --lis-ev-filter-checkbox-accent, not by out-ranking
+   this selector. */
+.lis-calendar-app .lis-cal-filter input[type="checkbox"] {
+	width: 15px !important;
+	height: 15px !important;
+	min-width: 15px !important;
+	min-height: 15px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	flex: none;
+	vertical-align: middle;
+	cursor: pointer;
+	accent-color: var(--lis-ev-filter-checkbox-accent, var(--lis-ev-brand, var(--lis-pine-700, #2C5240)));
+}
+
+.lis-cal-filter-all {
+	padding-bottom: 0.35rem;
+	margin-bottom: 0.25rem;
+	border-bottom: 1px solid var(--lis-ev-filter-divider, var(--lis-ev-line-soft, var(--lis-pine-100, #E4EBE4)));
+	font-weight: 600;
+}
+
+/* "Other" isn't a real term — it's the catch-all for events with no category.
+   Separated from the actual taxonomy so the list doesn't imply it's one of them. */
+.lis-cal-filter-other {
+	padding-top: 0.3rem;
+	margin-top: 0.15rem;
+	border-top: 1px solid var(--lis-ev-filter-divider, var(--lis-ev-line-soft, var(--lis-pine-100, #E4EBE4)));
+}
+
+.lis-cal-filter-other .lis-cal-filter-label {
+	color: var(--lis-ev-filter-other-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+	font-style: italic;
+}
+
+/* v1.26.0: same flat fill as the event bars in the grid, so the key reads as
+   "this colour = these bars". v1.26.1: kept square (user pick), not bar-shaped.
+   The site skin once layered a gloss gradient + inset ring on it with
+   !important; the extra .lis-cal-filter keeps the flat bar look ahead of that. */
+.lis-calendar-app .lis-cal-filter .lis-cal-filter-swatch {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	border-radius: var(--lis-ev-filter-swatch-radius, 3px);
+	flex-shrink: 0;
+	background: var(--lis-ev-filter-swatch-bg, var(--lis-ev-bar-bg, var(--lis-ev-cat-fill, var(--lis-ev-cat-color, #5C6159)))) !important;
+	box-shadow: none !important;
+}
+
+/* Mini calendar (now a clickable button that opens the year modal) */
+
+.lis-cal-mini {
+	margin-top: auto;
+	padding: 1rem 0.75rem;
+	border-top: 1px solid var(--lis-ev-mini-divider, var(--lis-ev-line-soft, var(--lis-pine-100, #E4EBE4)));
+	background: none;
+	border-left: 0; border-right: 0; border-bottom: 0;
+	text-align: left;
+	cursor: pointer;
+	font: inherit;
+	color: inherit;
+	border-radius: var(--lis-ev-mini-radius, var(--lis-ev-radius-control, var(--lis-radius-control, 6px)));
+	transition: background 0.15s;
+	width: 100%;
+}
+
+.lis-cal-mini:hover {
+	background: var(--lis-ev-mini-hover-bg, var(--lis-ev-canvas, var(--lis-canvas, #FBFAF6)));
+}
+
+.lis-cal-mini-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	font-size: 0.85rem;
+	color: var(--lis-ev-mini-header-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+	margin-bottom: 0.5rem;
+	font-weight: 600;
+}
+
+.lis-cal-mini-grid {
+	font-size: 0.75rem;
+}
+
+.lis-mini-weekrow {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	margin-bottom: 0.25rem;
+}
+
+.lis-mini-weekrow span {
+	text-align: center;
+	color: var(--lis-ev-mini-weekday-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+	font-size: 0.65rem;
+	font-weight: 600;
+	letter-spacing: 0.5px;
+}
+
+.lis-mini-days {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 1px;
+}
+
+.lis-mini-day {
+	aspect-ratio: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--lis-ev-mini-day-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+	border-radius: 50%;
+	position: relative;
+	font-size: 0.7rem;
+	cursor: inherit; /* inherit from parent button — no per-cell interaction */
+}
+
+.lis-mini-empty {
+	cursor: inherit;
+}
+
+.lis-mini-today {
+	background: var(--lis-ev-mini-today-bg, var(--lis-ev-today-bg, var(--lis-ev-brand, var(--lis-pine-700, #2C5240))));
+	color: var(--lis-ev-mini-today-text, var(--lis-ev-today-text, var(--lis-ev-on-accent, #FFFFFF)));
+	font-weight: 600;
+}
+
+.lis-mini-selected {
+	background: var(--lis-ev-mini-selected-bg, var(--lis-ev-accent, var(--lis-clay-600, #A94F2C)));
+	color: var(--lis-ev-mini-selected-text, var(--lis-ev-on-accent, #FFFFFF));
+}
+
+.lis-mini-has::after {
+	content: '';
+	position: absolute;
+	bottom: 1px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 3px;
+	height: 3px;
+	border-radius: 50%;
+	background: var(--lis-ev-mini-dot, var(--lis-ev-accent, var(--lis-clay-600, #A94F2C)));
+}
+
+.lis-mini-today.lis-mini-has::after,
+.lis-mini-selected.lis-mini-has::after {
+	background: var(--lis-ev-mini-dot-on-fill, var(--lis-ev-on-accent, #FFFFFF));
+}
+
+/* ============ MAIN CALENDAR ============ */
+
+.lis-cal-main {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.lis-cal-header {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 1rem;
+	flex-wrap: wrap;
+}
+
+.lis-cal-month-label {
+	margin: 0;
+	font-size: 1.4rem;
+	font-weight: var(--lis-ev-heading-weight, 600);
+	flex: 1;
+	min-width: 0;
+}
+
+.lis-cal-nav {
+	display: flex;
+	gap: 0.25rem;
+	align-items: center;
+}
+
+.lis-cal-nav-btn {
+	background: var(--lis-ev-nav-bg, var(--lis-ev-surface, var(--lis-surface, #FFFFFF)));
+	border: 1px solid var(--lis-ev-nav-border, var(--lis-ev-line, var(--lis-line, #DEDFD8)));
+	color: var(--lis-ev-nav-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+	font-family: inherit;
+	width: 34px;
+	height: 34px;
+	border-radius: var(--lis-ev-nav-radius, var(--lis-ev-radius-control, var(--lis-radius-control, 6px)));
+	cursor: pointer;
+	font-size: 1rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 0.15s, border-color 0.15s;
+}
+
+.lis-cal-nav-btn:hover {
+	background: var(--lis-ev-nav-hover-bg, var(--lis-ev-canvas, var(--lis-canvas, #FBFAF6)));
+	border-color: var(--lis-ev-nav-hover-border, var(--lis-ev-brand-mid, var(--lis-pine-200, #C3D3C8)));
+	color: var(--lis-ev-nav-hover-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+}
+
+.lis-cal-nav-today {
+	width: auto;
+	padding: 0 0.75rem;
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.lis-cal-add-btn {
+	background: var(--lis-ev-add-bg, var(--lis-ev-accent, var(--lis-clay-600, #A94F2C)));
+	color: var(--lis-ev-add-text, var(--lis-ev-on-accent, #FFFFFF));
+	padding: 0.55rem 1rem;
+	border-radius: var(--lis-ev-add-radius, var(--lis-ev-radius-control, var(--lis-radius-control, 6px)));
+	font-weight: 600;
+	font-size: 0.9rem;
+	text-decoration: none;
+	transition: background 0.15s;
+	white-space: nowrap;
+}
+
+.lis-cal-add-btn:hover {
+	background: var(--lis-ev-add-hover-bg, var(--lis-ev-accent-hover, var(--lis-clay-700, #8C3E20)));
+	color: var(--lis-ev-add-hover-text, var(--lis-ev-on-accent, #FFFFFF));
+}
+
+/* ---- Month / List view toggle (v1.8.0, audit B24) ----
+   Scoped through .lis-calendar-app: Astra styles bare <button>s and would
+   otherwise win on source order. */
+.lis-calendar-app .lis-cal-view-toggle {
+	display: inline-flex;
+	border: 1px solid var(--lis-ev-nav-border, var(--lis-ev-line, var(--lis-line, #DEDFD8)));
+	border-radius: var(--lis-ev-nav-radius, var(--lis-ev-radius-control, var(--lis-radius-control, 6px)));
+	overflow: hidden;
+}
+
+.lis-calendar-app .lis-cal-view-toggle[hidden] {
+	display: none;
+}
+
+.lis-calendar-app .lis-cal-view-btn {
+	background: var(--lis-ev-nav-bg, var(--lis-ev-surface, var(--lis-surface, #FFFFFF)));
+	color: var(--lis-ev-nav-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+	border: 0;
+	border-radius: 0;
+	margin: 0;
+	font-family: inherit;
+	font-size: 0.85rem;
+	font-weight: 600;
+	line-height: 1;
+	height: 32px;
+	padding: 0 0.75rem;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.lis-calendar-app .lis-cal-view-btn + .lis-cal-view-btn {
+	border-left: 1px solid var(--lis-ev-nav-border, var(--lis-ev-line, var(--lis-line, #DEDFD8)));
+}
+
+.lis-calendar-app .lis-cal-view-btn:hover {
+	background: var(--lis-ev-nav-hover-bg, var(--lis-ev-canvas, var(--lis-canvas, #FBFAF6)));
+	color: var(--lis-ev-nav-hover-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+}
+
+.lis-calendar-app .lis-cal-view-btn[aria-pressed="true"] {
+	background: var(--lis-ev-view-active-bg, var(--lis-ev-brand, var(--lis-pine-700, #2C5240)));
+	color: var(--lis-ev-view-active-text, var(--lis-ev-on-accent, #FFFFFF));
+}
+
+/* Quick range chips (v1.9.0). */
+.lis-calendar-app .lis-cal-quick {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin: 0 0 0.75rem;
+}
+.lis-calendar-app .lis-cal-quick[hidden] { display: none; }
+.lis-calendar-app .lis-cal-quick-chip {
+	height: 30px;
+	padding: 0 0.85rem;
+	border: 1px solid var(--lis-ev-nav-border, var(--lis-ev-line, var(--lis-line, #DEDFD8)));
+	border-radius: 999px;
+	background: var(--lis-ev-nav-bg, var(--lis-ev-surface, var(--lis-surface, #FFFFFF)));
+	color: var(--lis-ev-nav-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+	font-family: inherit;
+	font-size: 0.85rem;
+	font-weight: 600;
+	line-height: 1;
+	cursor: pointer;
+}
+.lis-calendar-app .lis-cal-quick-chip:hover {
+	background: var(--lis-ev-nav-hover-bg, var(--lis-ev-canvas, var(--lis-canvas, #FBFAF6)));
+}
+.lis-calendar-app .lis-cal-quick-chip[aria-pressed="true"] {
+	background: var(--lis-ev-view-active-bg, var(--lis-ev-brand, var(--lis-pine-700, #2C5240)));
+	border-color: var(--lis-ev-view-active-bg, var(--lis-ev-brand, var(--lis-pine-700, #2C5240)));
+	color: var(--lis-ev-view-active-text, var(--lis-ev-on-accent, #FFFFFF));
+}
+/* Tag chips (v1.11.0): smaller, outlined; a tick shows when on. */
+.lis-calendar-app .lis-cal-attrs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin: -0.25rem 0 0.75rem;
+}
+.lis-calendar-app .lis-cal-attrs[hidden] { display: none; }
+.lis-calendar-app .lis-cal-attr-chip {
+	height: 26px;
+	padding: 0 0.7rem;
+	border: 1px dashed var(--lis-ev-nav-border, var(--lis-ev-line, var(--lis-line, #C9CBC2)));
+	border-radius: 999px;
+	background: transparent;
+	color: var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159));
+	font-family: inherit;
+	font-size: 0.8rem;
+	font-weight: 600;
+	line-height: 1;
+	cursor: pointer;
+}
+.lis-calendar-app .lis-cal-attr-chip:hover { color: var(--lis-ev-text, var(--lis-ink-900, #1A1D19)); }
+.lis-calendar-app .lis-cal-attr-chip[aria-pressed="true"] {
+	border-style: solid;
+	border-color: var(--lis-ev-brand, var(--lis-pine-700, #2C5240));
+	background: var(--lis-ev-brand-tint, rgba(44, 82, 64, 0.1));
+	color: var(--lis-ev-brand, var(--lis-pine-700, #2C5240));
+}
+.lis-calendar-app .lis-cal-attr-chip[aria-pressed="true"]::before { content: "\2713\00a0"; }
+.lis-calendar-app .lis-sb-price { font-weight: 600; }
+.lis-calendar-app .lis-sb-attrs { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
+.lis-calendar-app .lis-sb-attr {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--lis-ev-brand-tint, rgba(44, 82, 64, 0.1));
+	color: var(--lis-ev-brand, var(--lis-pine-700, #2C5240));
+	font-size: 0.78rem;
+	font-weight: 600;
+}
+.lis-calendar-app .lis-cal-quick-summary {
+	margin: 0 0 0.75rem;
+	font-size: 0.9rem;
+	color: var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159));
+}
+.lis-calendar-app .lis-cal-quick-clear {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--lis-ev-accent, #2c5240);
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+/* List view replaces the grid with rows; the header and nav stay. The Upcoming
+   list is hidden too — it would repeat the month list's first rows right below
+   it. Visual only: the server-rendered list stays in the markup. */
+.lis-calendar-app.lis-cal-view-list .lis-cal-weekdays,
+.lis-calendar-app.lis-cal-view-list .lis-cal-grid,
+.lis-calendar-app.lis-cal-view-list .lis-cal-bottom {
+	display: none;
+}
+
+.lis-cal-agenda {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.lis-cal-agenda[hidden] {
+	display: none;
+}
+
+.lis-cal-agenda-earlier {
+	display: block;
+	margin: 0 0 12px;
+	padding: 6px 0;
+	border: 0;
+	background: none;
+	color: var(--lis-ev-accent, #2c5240);
+	font: inherit;
+	font-size: 0.9em;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+/* Subscribe (v1.12.0; v1.26.0 = one feed picker + two buttons, not a row per category). */
+.lis-calendar-app .lis-cal-subscribe { margin: 0.75rem 0; font-size: 0.85rem; }
+.lis-calendar-app .lis-cal-subscribe summary { cursor: pointer; font-weight: 600; color: var(--lis-ev-brand, var(--lis-pine-700, #2C5240)); }
+.lis-calendar-app .lis-cal-subscribe-body { display: grid; gap: 0.45rem; margin-top: 0.5rem; }
+.lis-calendar-app .lis-cal-subscribe-label { font-weight: 600; font-size: 0.8rem; color: var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)); }
+.lis-calendar-app .lis-cal-subscribe select { width: 100%; min-height: 36px; margin: 0; padding: 0.3rem 0.5rem; font: inherit; font-size: 0.85rem; border: 1px solid var(--lis-ev-line, var(--lis-ink-200, #DEDFD8)); border-radius: var(--lis-ev-input-radius, 6px); background: var(--lis-ev-surface, #FFFFFF); color: inherit; }
+.lis-calendar-app .lis-cal-subscribe-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.4rem; }
+.lis-calendar-app .lis-cal-subscribe-btn { display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 0.3rem 0.5rem; border-radius: var(--lis-ev-btn-radius, 999px); border: 1px solid var(--lis-ev-brand, var(--lis-pine-700, #2C5240)); color: var(--lis-ev-brand, var(--lis-pine-700, #2C5240)); font-weight: 600; text-align: center; text-decoration: none; line-height: 1.2; }
+.lis-calendar-app .lis-cal-subscribe-btn:hover, .lis-calendar-app .lis-cal-subscribe-btn:focus-visible { background: var(--lis-ev-brand, var(--lis-pine-700, #2C5240)); color: var(--lis-ev-on-accent, #FFFFFF); }
+.lis-calendar-app .lis-cal-subscribe-help { margin: 0; font-size: 0.8rem; color: var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)); }
+
+/* Don't miss this week (v1.11.0). */
+.lis-cal-picks {
+	margin: 0 0 0.5rem;
+	padding: 0.85rem 1rem;
+	border-radius: var(--lis-ev-radius, 10px);
+	background: var(--lis-ev-brand-tint, rgba(44, 82, 64, 0.08));
+	border: 1px solid var(--lis-ev-brand-line, rgba(44, 82, 64, 0.25));
+}
+.lis-cal-picks-title { margin: 0 0 0.4rem; font-size: 0.95rem; font-weight: 700; color: var(--lis-ev-brand, var(--lis-pine-700, #2C5240)); }
+.lis-cal-picks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.lis-cal-picks li { margin: 0; display: flex; flex-wrap: wrap; gap: 0 0.5rem; align-items: baseline; }
+.lis-cal-picks a { font-weight: 600; color: inherit; }
+.lis-cal-picks li span { font-size: 0.85rem; color: var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)); }
+.lis-calendar-app .lis-save-event[aria-pressed="true"] { border-color: var(--lis-ev-brand, var(--lis-pine-700, #2C5240)); color: var(--lis-ev-brand, var(--lis-pine-700, #2C5240)); }
+.lis-sb-pick {
+	display: inline-block;
+	margin: 0.1rem 0 0.15rem;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--lis-ev-brand, var(--lis-pine-700, #2C5240));
+	color: var(--lis-ev-on-accent, #fff);
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+/* Day headings + parts of the day in the List view (v1.11.0). */
+.lis-cal-agenda-day {
+	margin: 0.9rem 0 0.1rem;
+	padding-bottom: 0.3rem;
+	border-bottom: 1px solid var(--lis-ev-line, var(--lis-line, #DEDFD8));
+	font-size: 0.95rem;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--lis-ev-text, var(--lis-ink-900, #1A1D19));
+}
+.lis-cal-agenda-day:first-child,
+.lis-cal-quick-summary + .lis-cal-agenda-day,
+.lis-cal-agenda-earlier + .lis-cal-agenda-day { margin-top: 0; }
+.lis-cal-agenda-part {
+	margin: 0.25rem 0 0;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159));
+}
+.lis-sb-repeats {
+	margin: 0.1rem 0 0.15rem;
+	font-size: 0.8rem;
+	color: var(--lis-ev-brand, var(--lis-pine-700, #2C5240));
+}
+.lis-cal-agenda-empty {
+	color: var(--lis-ev-list-empty-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+	font-style: italic;
+	font-size: 0.9rem;
+	padding: 1rem 0;
+	margin: 0;
+}
+
+.lis-cal-weekdays {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	border-bottom: 1px solid var(--lis-ev-weekday-border, var(--lis-ev-line-soft, var(--lis-pine-100, #E4EBE4)));
+}
+
+.lis-cal-weekdays > div {
+	padding: 0.5rem 0.75rem;
+	font-size: 0.7rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--lis-ev-weekday-text, var(--lis-ev-text-mute, var(--lis-pine-200, #C3D3C8)));
+}
+
+.lis-cal-grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	grid-auto-rows: minmax(100px, auto);
+	border-top: 1px solid var(--lis-ev-grid-line, var(--lis-ev-line-soft, var(--lis-pine-100, #E4EBE4)));
+	border-left: 1px solid var(--lis-ev-grid-line, var(--lis-ev-line-soft, var(--lis-pine-100, #E4EBE4)));
+}
+
+.lis-day {
+	border-right: 1px solid var(--lis-ev-grid-line, var(--lis-ev-line-soft, var(--lis-pine-100, #E4EBE4)));
+	border-bottom: 1px solid var(--lis-ev-grid-line, var(--lis-ev-line-soft, var(--lis-pine-100, #E4EBE4)));
+	padding: 0.4rem;
+	min-width: 0;
+	cursor: pointer;
+	background: var(--lis-ev-day-bg, var(--lis-ev-canvas, var(--lis-canvas, #FBFAF6)));
+	transition: background 0.15s;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	position: relative;
+}
+
+.lis-day:hover {
+	background: var(--lis-ev-day-hover-bg, var(--lis-ev-brand-soft, var(--lis-pine-100, #E4EBE4)));
+}
+
+.lis-day-other {
+	background: var(--lis-ev-day-other-bg, var(--lis-ev-surface, var(--lis-surface, #FFFFFF)));
+}
+
+.lis-day-other .lis-day-num {
+	color: var(--lis-ev-day-other-num-text, var(--lis-ev-text-mute, var(--lis-pine-200, #C3D3C8)));
+}
+
+.lis-day-today .lis-day-num {
+	background: var(--lis-ev-day-today-bg, var(--lis-ev-today-bg, var(--lis-ev-brand, var(--lis-pine-700, #2C5240))));
+	color: var(--lis-ev-day-today-text, var(--lis-ev-today-text, var(--lis-ev-on-accent, #FFFFFF)));
+	border-radius: 999px;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 6px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	box-sizing: border-box;
+	align-self: flex-start;
+	width: fit-content;
+}
+
+.lis-day-selected {
+	background: var(--lis-ev-day-selected-bg, var(--lis-ev-accent-soft, var(--lis-clay-100, #F6E8DF)));
+}
+
+.lis-day-selected:hover {
+	background: var(--lis-ev-day-selected-bg, var(--lis-ev-accent-soft, var(--lis-clay-100, #F6E8DF)));
+}
+
+.lis-day-num {
+	font-size: 0.75rem;
+	color: var(--lis-ev-day-num-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+	font-weight: 600;
+	padding-left: 0.15rem;
+	/* Fixed height so the events row begins at the same y in every cell. The
+	   today pill is 22px tall; a plain number is only ~18px, so without this the
+	   today cell pushed its bars ~4px lower — which broke a multi-day bar into a
+	   visible step exactly at today's column. */
+	height: 22px;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+}
+
+.lis-day-events {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.lis-ev-bar {
+	background: var(--lis-ev-bar-bg, var(--lis-ev-cat-fill, var(--lis-ev-cat-color, #5C6159)));
+	color: var(--lis-ev-bar-text, var(--lis-ev-on-accent, #FFFFFF));
+	padding: 1px 6px;
+	border-radius: var(--lis-ev-bar-radius, 4px);
+	font-size: 0.7rem;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	cursor: pointer;
+	display: block;
+	font-weight: 500;
+	transition: opacity 0.15s;
+	line-height: 1.4;
+	box-sizing: border-box;
+}
+
+.lis-ev-bar:hover {
+	opacity: var(--lis-ev-bar-hover-opacity, 0.85);
+}
+
+/* Multi-day bar — visual continuity across cells.
+ * Margins are exactly -0.4rem on continuation sides — matching .lis-day's own
+ * padding (0.4rem) exactly. This makes the bar's edge land precisely on the
+ * cell's border line, so every multi-day segment aligns with the grid columns
+ * (and therefore with single-day bars in other rows of the same column).
+ * The only visible seam between segments is the 1px cell border itself —
+ * consistent and aligned, by construction, not by margin-fudging.
+ */
+.lis-ev-multi {
+	position: relative;
+}
+.lis-ev-multi-start {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+	margin-right: -0.4rem;
+	padding-right: calc(6px + 0.4rem);
+}
+.lis-ev-multi-end {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+	margin-left: -0.4rem;
+	padding-left: calc(6px + 0.4rem);
+}
+.lis-ev-multi-mid {
+	border-radius: 0;
+	margin-left: -0.4rem;
+	margin-right: -0.4rem;
+	padding-left: calc(6px + 0.4rem);
+	padding-right: calc(6px + 0.4rem);
+}
+.lis-ev-multi-solo {
+	/* Standalone segment (post-week-wrap one-cell remnant) — keep rounded corners. */
+}
+
+.lis-ev-selected {
+	outline: 2px solid var(--lis-ev-bar-selected-outline, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+	outline-offset: 1px;
+}
+
+.lis-ev-more {
+	font-size: 0.7rem;
+	color: var(--lis-ev-more-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+	padding: 1px 6px;
+	cursor: pointer;
+	font-weight: 600;
+	position: relative;
+}
+
+.lis-ev-more:hover,
+.lis-ev-more:focus {
+	color: var(--lis-ev-more-hover-text, var(--lis-ev-accent, var(--lis-clay-600, #A94F2C)));
+	outline: none;
+}
+
+/* Hover/focus preview popup listing the hidden events */
+.lis-more-popup {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 50;
+	background: var(--lis-ev-popup-bg, var(--lis-ev-surface, var(--lis-surface, #FFFFFF)));
+	border: 1px solid var(--lis-ev-popup-border, var(--lis-ev-line, var(--lis-line, #DEDFD8)));
+	border-radius: var(--lis-ev-popup-radius, var(--lis-ev-radius-control, var(--lis-radius-control, 6px)));
+	box-shadow: var(--lis-ev-popup-shadow, 0 4px 16px rgba(22, 40, 31, 0.12));
+	padding: 0.4rem;
+	min-width: 200px;
+	max-width: 280px;
+	/* Closed popups take no space: hidden ones in the right-hand columns
+	   used to widen the page on phones (v1.15.5). */
+	display: none;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-4px);
+	transition: opacity 0.12s, transform 0.12s, visibility 0.12s;
+	pointer-events: none;
+}
+
+.lis-ev-more:hover .lis-more-popup,
+.lis-ev-more:focus .lis-more-popup,
+.lis-ev-more:focus-within .lis-more-popup {
+	display: block;
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+	pointer-events: auto;
+}
+
+/* Thursday–Saturday columns: open popup leftward so it doesn't overflow the
+   grid edge (Saturday only before v1.15.5). */
+.lis-day:nth-child(7n+5) .lis-more-popup,
+.lis-day:nth-child(7n+6) .lis-more-popup,
+.lis-day:nth-child(7n) .lis-more-popup {
+	left: auto;
+	right: 0;
+}
+
+.lis-more-popup-row {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.2rem 0.3rem;
+	font-size: 0.78rem;
+	font-weight: 500;
+	color: var(--lis-ev-popup-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+	border-radius: var(--lis-ev-popup-row-radius, 4px);
+	white-space: normal;
+	cursor: pointer;
+}
+
+.lis-more-popup-row:hover {
+	background: var(--lis-ev-popup-row-hover-bg, var(--lis-ev-canvas, var(--lis-canvas, #FBFAF6)));
+}
+
+.lis-more-popup-row + .lis-more-popup-row {
+	border-top: 1px solid var(--lis-ev-popup-divider, var(--lis-ev-line-soft, var(--lis-pine-100, #E4EBE4)));
+}
+
+.lis-more-popup-swatch {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	flex-shrink: 0;
+	background: var(--lis-ev-swatch-bg, var(--lis-ev-cat-fill, var(--lis-ev-cat-color, #5C6159)));
+}
+
+.lis-more-popup-title {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.lis-more-popup-time {
+	font-size: 0.7rem;
+	color: var(--lis-ev-popup-meta-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+	font-weight: 600;
+	flex-shrink: 0;
+}
+
+/* ============ BOTTOM ROW: event list (full width) ============ */
+
+/* Selecting an event scrolls this section to the top of the viewport. The offset
+   keeps the heading clear of a sticky theme header or the WP admin bar. */
+.lis-cal-bottom {
+	scroll-margin-top: 96px;
+	border-top: 1px solid var(--lis-ev-list-divider, var(--lis-ev-line-soft, var(--lis-pine-100, #E4EBE4)));
+	padding-top: 1.25rem;
+}
+
+.lis-cal-bottom-header {
+	margin-bottom: 0.75rem;
+}
+
+.lis-cal-bottom-title {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: var(--lis-ev-heading-weight, 600);
+}
+
+.lis-cal-bottom-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.lis-cal-bottom-empty {
+	color: var(--lis-ev-list-empty-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+	font-style: italic;
+	font-size: 0.9rem;
+	padding: 1rem 0;
+}
+
+/* Hoist header — shown when an event or date is selected */
+.lis-sb-hoist-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 0.4rem 0.75rem;
+	background: var(--lis-ev-hoist-bg, var(--lis-ev-accent-soft, var(--lis-clay-100, #F6E8DF)));
+	border: 1px solid var(--lis-ev-hoist-border, var(--lis-ev-accent-mid, var(--lis-clay-200, #E8CDBC)));
+	border-radius: var(--lis-ev-hoist-radius, var(--lis-ev-radius-control, var(--lis-radius-control, 6px)));
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--lis-ev-hoist-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+}
+
+.lis-sb-hoist-label {
+	/* The cream background and X button already signal selection — no decorative prefix needed. */
+}
+
+.lis-sb-clear {
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	color: var(--lis-ev-hoist-clear-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+	font-size: 1.1rem;
+	line-height: 1;
+	padding: 0 0.4rem;
+	border-radius: var(--lis-ev-hoist-radius, var(--lis-ev-radius-control, var(--lis-radius-control, 6px)));
+	transition: background 0.15s, color 0.15s;
+}
+
+.lis-sb-clear:hover {
+	background: var(--lis-ev-hoist-clear-hover-bg, rgba(22, 40, 31, 0.06));
+	color: var(--lis-ev-hoist-clear-hover-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+}
+
+/* Separator between hoisted and remaining upcoming */
+.lis-sb-separator {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 0.5rem 0 0.25rem;
+	color: var(--lis-ev-separator-text, var(--lis-ev-text-mute, var(--lis-pine-200, #C3D3C8)));
+	font-size: 0.7rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.lis-sb-separator::before,
+.lis-sb-separator::after {
+	content: '';
+	flex: 1;
+	height: 1px;
+	background: var(--lis-ev-separator-line, var(--lis-ev-line-soft, var(--lis-pine-100, #E4EBE4)));
+}
+
+.lis-sb-event {
+	display: flex;
+	align-items: center;
+	background: var(--lis-ev-card-bg, var(--lis-ev-surface, var(--lis-surface, #FFFFFF)));
+	border: 1px solid var(--lis-ev-card-border, var(--lis-ev-line, var(--lis-line, #DEDFD8)));
+	border-radius: var(--lis-ev-card-radius, var(--lis-ev-radius-container, var(--lis-radius-container, 12px)));
+	overflow: hidden;
+	cursor: pointer;
+	transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+	width: 100%;
+}
+
+.lis-sb-event:hover {
+	border-color: var(--lis-ev-card-hover-border, var(--lis-ev-brand-mid, var(--lis-pine-200, #C3D3C8)));
+	box-shadow: var(--lis-ev-card-hover-shadow, 0 10px 26px rgba(22, 40, 31, 0.08));
+	transform: translateY(var(--lis-ev-card-hover-translate, -1px));
+}
+
+.lis-sb-expanded {
+	align-items: stretch;
+	border-color: var(--lis-ev-card-expanded-border, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+	box-shadow: var(--lis-ev-card-expanded-shadow, 0 2px 8px rgba(22, 40, 31, 0.08));
+	cursor: default;
+}
+
+.lis-sb-date-badge {
+	background: var(--lis-ev-badge-bg, var(--lis-ev-cat-fill, var(--lis-ev-cat-color, #5C6159)));
+	color: var(--lis-ev-badge-text, var(--lis-ev-on-accent, #FFFFFF));
+	border-radius: var(--lis-ev-badge-radius, 0);
+	padding: 0.6rem 0.5rem;
+	text-align: center;
+	/* Fixed width, not min-width: the label varies ("Today" / "Tomorrow" /
+	   "Wednesday" / "Jul 30"), and a content-sized badge made every row start its
+	   title at a different x — a ragged left edge down the list. 104px fits the
+	   longest label ("WEDNESDAY" uppercased with letter-spacing). */
+	flex: 0 0 104px;
+	width: 104px;
+	box-sizing: border-box;
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	overflow: hidden;
+}
+
+.lis-sb-date-label {
+	font-size: 0.7rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	opacity: 0.9;
+	line-height: 1.1;
+}
+
+.lis-sb-date-time {
+	font-size: 1.05rem;
+	font-weight: 700;
+	margin-top: 2px;
+	line-height: 1.1;
+}
+
+.lis-sb-body {
+	padding: 0.65rem 0.85rem;
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	justify-content: center;
+}
+
+.lis-sb-expanded .lis-sb-body {
+	justify-content: flex-start;
+}
+
+.lis-sb-title {
+	margin: 0;
+	font-size: 0.95rem;
+	font-weight: var(--lis-ev-heading-weight, 600);
+	line-height: 1.3;
+	color: var(--lis-ev-card-title-text, var(--lis-ev-heading-color, inherit));
+}
+
+/* The title is the one link in a row that otherwise toggles open. Underline on
+   hover so it reads as a link rather than as part of the clickable card. */
+.lis-calendar-app .lis-sb-title-link {
+	color: inherit;
+	font-family: inherit;
+	text-decoration: none;
+	box-shadow: none;
+}
+
+.lis-calendar-app .lis-sb-title-link:hover,
+.lis-calendar-app .lis-sb-title-link:focus-visible {
+	color: var(--lis-ev-card-title-hover-text, var(--lis-ev-accent, var(--lis-clay-600, #A94F2C)));
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/* v1.22.0 (phone audit item 26): the title link was a 19px-tall tap target
+   inside a row that toggles open, so a near miss opened the row instead.
+   Vertical padding on an inline link grows its hit area without moving text. */
+@media (max-width: 768px) {
+	.lis-calendar-app .lis-sb-title-link {
+		padding: 7px 0;
+		margin: -7px 0;
+	}
+}
+
+/* List cards (v1.9.1): the collapsed venue + description line is clamped to two
+   lines. Unclamped, a long description wrapped down the whole card — on a phone
+   the text column is ~190px wide, so rows ran ~3x taller after 1.9.0 added the
+   labeled Add to calendar button beside it. */
+.lis-sb-meta {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+}
+
+.lis-sb-meta-sep {
+	margin: 0 0.35em;
+}
+
+/* Venue on its own line, description below it (1.18.0 phones; all screens since
+   1.21.1). Run together the two read as one sentence ("Bonner County
+   Fairgrounds · Two-day holiday…") and a long venue wrapped into the text. */
+.lis-sb-meta {
+	display: block;
+	-webkit-line-clamp: unset;
+	line-clamp: none;
+}
+.lis-sb-meta-sep {
+	display: none;
+}
+.lis-sb-meta .lis-sb-venue {
+	display: block;
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.lis-sb-meta .lis-sb-desc-inline {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+	margin-top: 2px;
+}
+@media (max-width: 600px) {
+	/* "Add to calendar" in list cards was 26px tall: a hard tap target. */
+	.lis-sb-ics-btn,
+	.lis-sb-ics-inline > .lis-sb-btn {
+		min-height: 36px;
+	}
+}
+
+/* ---- Expanded detail rows ---- */
+
+/* In an expanded card the row is tall, so a vertically-centred action button
+   floats in the middle of nowhere. Pin it level with the title instead. */
+.lis-sb-expanded > .lis-ics {
+	flex-shrink: 0;
+	align-self: center;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	margin: 0 0.7rem;
+}
+
+.lis-sb-ics-btn {
+	min-width: 64px;
+	padding: 6px 6px 5px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+	border: 1px solid var(--lis-ev-ics-border, var(--lis-ev-line, var(--lis-line, #DEDFD8)));
+	border-radius: var(--lis-ev-ics-radius, var(--lis-ev-radius-control, var(--lis-radius-control, 6px)));
+	background: var(--lis-ev-ics-bg, transparent);
+	color: var(--lis-ev-ics-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+	font: inherit;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.lis-sb-ics-label {
+	font-size: 0.68rem;
+	line-height: 1.1;
+	font-weight: 600;
+	text-align: center;
+	max-width: 64px;
+}
+
+.lis-sb-ics-btn[aria-expanded="true"] {
+	border-color: var(--lis-ev-text, var(--lis-ink-900, #1A1D19));
+	color: var(--lis-ev-text, var(--lis-ink-900, #1A1D19));
+}
+
+.lis-sb-ics-btn:hover {
+	background: var(--lis-ev-ics-hover-bg, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+	color: var(--lis-ev-ics-hover-text, var(--lis-ev-on-accent, #FFFFFF));
+	border-color: var(--lis-ev-ics-hover-border, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+}
+
+/* Defensive: this icon rendered as an empty box on the live site while being
+   correct in isolation, so a theme or plugin stylesheet is overriding SVG
+   presentation — a global `svg { fill: currentColor }`, a `stroke: none` reset,
+   or an `img, svg { max-width: 100%; height: auto }` rule are the usual
+   suspects.
+
+   Note the selector is deliberately scoped through .lis-calendar-app to reach
+   specificity (0,2,1). !important alone was NOT enough: against a theme rule
+   that is also !important at (0,1,1), the tie is broken by source order, and a
+   theme stylesheet can easily load after ours. Winning on specificity makes the
+   outcome independent of load order. Verified against a simulated
+   `fill: currentColor !important; stroke: none !important` override. */
+.lis-calendar-app .lis-sb-ics-btn svg {
+	width: 18px !important;
+	height: 18px !important;
+	display: block !important;
+	max-width: none !important;
+	fill: none !important;
+	stroke: currentColor !important;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	flex: none;
+	/* Clicks belong to the button, not its glyph. */
+	pointer-events: none;
+}
+
+/* Add-to-calendar menu (v1.9.0). Inline under the button rather than a
+   floating popover: the row clips overflow, so the menu grows the row. */
+.lis-ics-menu {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 4px;
+	margin-top: 6px;
+	width: 7.5rem;
+}
+.lis-ics-menu[hidden] { display: none; }
+.lis-ics-item {
+	display: block;
+	padding: 6px 10px;
+	border: 1px solid var(--lis-ev-line, var(--lis-line, #DEDFD8));
+	border-radius: var(--lis-ev-radius-control, var(--lis-radius-control, 6px));
+	background: var(--lis-ev-surface, var(--lis-surface, #FFFFFF));
+	color: var(--lis-ev-text, var(--lis-ink-900, #1A1D19));
+	font: inherit;
+	font-size: 0.78rem;
+	line-height: 1.25;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+.lis-ics-item:hover,
+.lis-ics-item:focus-visible {
+	border-color: var(--lis-ev-text, var(--lis-ink-900, #1A1D19));
+}
+.lis-ics-status {
+	font-size: 0.75rem;
+	color: var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159));
+}
+.lis-ics-status:empty { display: none; }
+
+/* ---- Expanded card details + actions ----
+   1.15.8: these rules were dropped by accident in 1.9.0, which left the
+   expanded card's icons touching their text and its buttons styled by the
+   theme. Restored, and the actions are now one row of same-height pills. */
+.lis-sb-details {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	margin: 0.55rem 0 0;
+}
+.lis-sb-detail {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	line-height: 1.35;
+	color: var(--lis-ev-card-detail-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+}
+/* Sized here rather than left to the attributes: a theme SVG reset would
+   otherwise collapse or stretch these. */
+.lis-calendar-app .lis-sb-ico {
+	width: 15px !important;
+	height: 15px !important;
+	display: block !important;
+	max-width: none !important;
+	fill: none !important;
+	stroke: currentColor !important;
+	flex: none;
+	margin-top: 0.2em;
+	color: var(--lis-ev-card-icon, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+}
+.lis-sb-detail-sub {
+	color: var(--lis-ev-card-meta-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+}
+.lis-sb-cats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3rem 0.75rem;
+}
+.lis-sb-cat {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.lis-sb-cat i {
+	width: 9px;
+	height: 9px;
+	border-radius: var(--lis-ev-swatch-radius, 2px);
+	flex: none;
+	background: var(--lis-ev-swatch-bg, var(--lis-ev-cat-fill, var(--lis-ev-cat-color, #5C6159)));
+}
+.lis-sb-desc {
+	margin: 0.5rem 0 0;
+	line-height: 1.45;
+}
+
+.lis-calendar-app .lis-sb-actions {
+	margin-top: 0.85rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 12px;
+}
+/* Scoped through .lis-calendar-app so theme button/link rules (which styled
+   Save as a black block) can't win on specificity. */
+.lis-calendar-app .lis-sb-btn {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: var(--lis-ev-pill-height, 40px);
+	min-height: 0;
+	margin: 0;
+	padding: 0 18px;
+	border: 1px solid var(--lis-ev-card-btn-outline-border, var(--lis-ev-line-strong, var(--lis-line-strong, #BFC2B8)));
+	border-radius: var(--lis-ev-pill-radius, 999px);
+	background: var(--lis-ev-surface, var(--lis-surface, #FFFFFF));
+	color: var(--lis-ev-card-btn-outline-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+	font-family: inherit;
+	font-size: 0.9rem;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: normal;
+	text-transform: none;
+	text-decoration: none;
+	white-space: nowrap;
+	box-shadow: none;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.lis-calendar-app .lis-sb-btn:hover,
+.lis-calendar-app .lis-sb-btn:focus-visible,
+.lis-calendar-app .lis-sb-btn[aria-expanded="true"] {
+	background: var(--lis-ev-surface, var(--lis-surface, #FFFFFF));
+	border-color: var(--lis-ev-card-btn-outline-hover-border, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+	color: var(--lis-ev-card-btn-outline-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+	text-decoration: none;
+}
+.lis-calendar-app .lis-sb-btn.lis-sb-btn-primary {
+	background: var(--lis-ev-btn-primary-bg, var(--lis-ev-accent, var(--lis-clay-600, #A94F2C)));
+	border-color: var(--lis-ev-btn-primary-bg, var(--lis-ev-accent, var(--lis-clay-600, #A94F2C)));
+	color: var(--lis-ev-btn-primary-text, var(--lis-ev-on-accent, #FFFFFF));
+}
+.lis-calendar-app .lis-sb-btn.lis-sb-btn-primary:hover,
+.lis-calendar-app .lis-sb-btn.lis-sb-btn-primary:focus-visible {
+	background: var(--lis-ev-btn-primary-hover-bg, var(--lis-ev-accent-hover, var(--lis-clay-700, #8C3E20)));
+	border-color: var(--lis-ev-btn-primary-hover-bg, var(--lis-ev-accent-hover, var(--lis-clay-700, #8C3E20)));
+	color: var(--lis-ev-btn-primary-text, var(--lis-ev-on-accent, #FFFFFF));
+}
+.lis-calendar-app .lis-sb-btn .lis-sb-btn-ico {
+	width: 16px !important;
+	height: 16px !important;
+	display: block !important;
+	max-width: none !important;
+	fill: none !important;
+	stroke: currentColor !important;
+	flex: none;
+	pointer-events: none;
+}
+.lis-calendar-app .lis-sb-btn .lis-sb-ics-label {
+	max-width: none;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+.lis-calendar-app .lis-save-event[aria-pressed="true"] .lis-save-star {
+	fill: currentColor !important;
+}
+/* The Add to calendar pill's menu opens under it and grows the row. */
+.lis-sb-ics-inline {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+.lis-sb-ics-inline .lis-ics-menu {
+	width: auto;
+	min-width: 100%;
+}
+.lis-sb-ics-inline .lis-ics-item {
+	white-space: nowrap;
+}
+@media (max-width: 600px) {
+	/* Phones: two even columns of pills (one under 480px, below). */
+	.lis-calendar-app .lis-sb-actions {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+	.lis-calendar-app .lis-sb-btn {
+		width: 100%;
+		padding: 0 10px;
+		font-size: 0.85rem;
+	}
+	.lis-sb-ics-inline {
+		align-items: stretch;
+	}
+}
+@media (max-width: 480px) {
+	/* Narrow phones: the text column is ~220px, so one pill per row. */
+	.lis-calendar-app .lis-sb-actions {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ============ YEAR VIEW MODAL ============ */
+
+.lis-year-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2rem 1rem;
+}
+
+.lis-year-modal[hidden] {
+	display: none;
+}
+
+.lis-year-modal-overlay {
+	position: absolute;
+	inset: 0;
+	background: var(--lis-ev-modal-overlay, rgba(22, 40, 31, 0.5));
+	backdrop-filter: blur(2px);
+}
+
+.lis-year-modal-panel {
+	position: relative;
+	background: var(--lis-ev-modal-bg, var(--lis-ev-surface, var(--lis-surface, #FFFFFF)));
+	color: var(--lis-ev-modal-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+	border-radius: var(--lis-ev-modal-radius, var(--lis-ev-radius-container, var(--lis-radius-container, 12px)));
+	box-shadow: var(--lis-ev-modal-shadow, 0 10px 40px rgba(22, 40, 31, 0.2));
+	width: 100%;
+	max-width: 1000px;
+	max-height: calc(100vh - 4rem);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.lis-year-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	padding: 1rem 3.5rem; /* leave room for the close X on the right */
+	border-bottom: 1px solid var(--lis-ev-modal-divider, var(--lis-ev-line-soft, var(--lis-pine-100, #E4EBE4)));
+	position: relative;
+}
+
+.lis-year-modal-title {
+	margin: 0;
+	font-size: 1.4rem;
+	font-weight: var(--lis-ev-heading-weight, 600);
+	min-width: 4em;
+	text-align: center;
+}
+
+.lis-year-modal-close {
+	position: absolute;
+	top: 0.75rem;
+	right: 0.75rem;
+	width: 32px;
+	height: 32px;
+	border-radius: var(--lis-ev-modal-close-radius, var(--lis-ev-radius-control, var(--lis-radius-control, 6px)));
+	border: none;
+	background: transparent;
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+	color: var(--lis-ev-modal-close-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
+	transition: background 0.15s, color 0.15s;
+}
+
+.lis-year-modal-close:hover {
+	background: var(--lis-ev-modal-close-hover-bg, var(--lis-ev-canvas, var(--lis-canvas, #FBFAF6)));
+	color: var(--lis-ev-modal-close-hover-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+}
+
+.lis-year-modal-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 1rem;
+	padding: 1.5rem;
+	overflow-y: auto;
+}
+
+.lis-year-month {
+	background: none;
+	border: 1px solid var(--lis-ev-year-month-border, var(--lis-ev-line-soft, var(--lis-pine-100, #E4EBE4)));
+	border-radius: var(--lis-ev-year-month-radius, var(--lis-ev-radius-control, var(--lis-radius-control, 6px)));
+	padding: 0.75rem;
+	cursor: pointer;
+	transition: border-color 0.15s, background 0.15s, transform 0.15s;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	font: inherit;
+	color: inherit;
+	text-align: left;
+}
+
+.lis-year-month:hover {
+	border-color: var(--lis-ev-year-month-hover-border, var(--lis-ev-accent, var(--lis-clay-600, #A94F2C)));
+	background: var(--lis-ev-year-month-hover-bg, var(--lis-ev-canvas, var(--lis-canvas, #FBFAF6)));
+	transform: translateY(var(--lis-ev-year-month-hover-translate, -1px));
+}
+
+.lis-year-month-current {
+	border-color: var(--lis-ev-year-month-current-border, var(--lis-ev-accent, var(--lis-clay-600, #A94F2C)));
+	background: var(--lis-ev-year-month-current-bg, var(--lis-ev-accent-soft, var(--lis-clay-100, #F6E8DF)));
+}
+
+.lis-year-month-label {
+	font-size: 0.95rem;
+	font-weight: 700;
+	color: var(--lis-ev-year-month-label-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19)));
+}
+
+.lis-year-month-grid {
+	font-size: 0.65rem;
+}
+
+.lis-year-month-grid .lis-mini-day {
+	font-size: 0.6rem;
+}
+
+@media (max-width: 800px) {
+	.lis-year-modal-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) {
+	.lis-year-modal-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============ REDUCED MOTION ============ */
+
+/* The hover lifts are decoration; drop the movement (keep the color change) for
+   visitors who have asked the OS for less motion. */
+@media (prefers-reduced-motion: reduce) {
+	.lis-sb-event,
+	.lis-year-month,
+	.lis-more-popup {
+		transition: none;
+	}
+	.lis-sb-event:hover,
+	.lis-year-month:hover {
+		transform: none;
+	}
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 900px) {
+	.lis-cal-top {
+		grid-template-columns: 1fr;
+	}
+	.lis-cal-mini {
+		display: none; /* hide the mini cal on narrow viewports; year modal still works */
+	}
+	.lis-cal-filter-list {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+}
+
+@media (max-width: 600px) {
+	.lis-calendar-app {
+		padding: 0.75rem;
+		gap: 1rem;
+	}
+	.lis-cal-grid {
+		grid-auto-rows: minmax(70px, auto);
+	}
+	.lis-day {
+		padding: 0.2rem;
+	}
+	.lis-day-num {
+		font-size: 0.7rem;
+	}
+	.lis-ev-bar {
+		font-size: 0.6rem;
+		padding: 1px 4px;
+	}
+	.lis-cal-weekdays > div {
+		font-size: 0.6rem;
+		padding: 0.4rem 0.2rem;
+	}
+	.lis-cal-month-label {
+		font-size: 1.2rem;
+	}
+
+	/* List cards (v1.9.1): Add to calendar moves below the text instead of
+	   taking a column beside it. The date badge spans both rows. */
+	.lis-sb-event {
+		display: grid;
+		grid-template-columns: 104px minmax(0, 1fr);
+		align-items: stretch;
+	}
+	.lis-sb-date-badge {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+	}
+	.lis-sb-body {
+		grid-column: 2;
+		padding-bottom: 0.35rem;
+	}
+	.lis-sb-event > .lis-ics {
+		grid-column: 2;
+		align-self: start;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		margin: 0 0.85rem 0.65rem;
+	}
+	.lis-sb-ics-btn {
+		flex-direction: row;
+		min-width: 0;
+		padding: 4px 10px;
+		gap: 6px;
+	}
+	.lis-sb-ics-label {
+		max-width: none;
+		font-size: 0.75rem;
+	}
+	.lis-calendar-app .lis-sb-ics-btn svg {
+		width: 16px !important;
+		height: 16px !important;
+	}
+}
+
+/* Keyword search (v1.10.0) */
+.lis-calendar-app .lis-cal-search {
+	margin: 0 0 12px;
+}
+.lis-calendar-app .lis-cal-search-input {
+	width: 100%;
+	max-width: 420px;
+	box-sizing: border-box;
+	font: inherit;
+	font-size: 16px; /* no iOS zoom on focus */
+	padding: 9px 14px;
+	border-radius: 999px;
+	border: 1px solid var(--lis-ev-line, var(--lis-line, #C9CBC2));
+	background: var(--lis-ev-surface, var(--lis-surface, #FFFFFF));
+	color: inherit;
+}
+.lis-calendar-app .lis-cal-search-input:focus-visible {
+	outline: 2px solid var(--lis-ev-accent, var(--lis-pine-700, #2C5240));
+	outline-offset: 1px;
+}
+
+/* Category "only" shortcut (v1.10.0): shows on hover / keyboard focus */
+.lis-cal-filter .lis-cal-filter-only {
+	margin-left: auto;
+	padding: 1px 8px;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 0.72rem;
+	line-height: 1.4;
+	opacity: 0;
+	cursor: pointer;
+}
+.lis-cal-filter:hover .lis-cal-filter-only,
+.lis-cal-filter:focus-within .lis-cal-filter-only,
+.lis-cal-filter .lis-cal-filter-only:focus-visible {
+	opacity: .75;
+}
+.lis-cal-filter .lis-cal-filter-only:hover {
+	opacity: 1;
+}
+@media (hover: none) {
+	.lis-cal-filter .lis-cal-filter-only { opacity: .6; }
+}
+
+/* Narrow screens: a slimmer "+N more" popup so it fits beside any column. */
+@media (max-width: 600px) {
+	.lis-more-popup {
+		min-width: 0;
+		width: 200px;
+		max-width: calc(100vw - 40px);
+	}
+}
+
+/* Compact page hero on the calendar page (v1.14.0, idea 39). */
+body.lis-calendar-page .entry-content > .wp-block-uagb-container.alignfull:first-child {
+	padding-top: 40px !important;
+	padding-bottom: 40px !important;
+}
+body.lis-calendar-page .entry-content > .wp-block-uagb-container.alignfull:first-child h1 {
+	font-size: clamp(36px, 6vw, 56px) !important;
+	line-height: 1.1;
+}
+@media (max-width: 767px) {
+	body.lis-calendar-page .entry-content > .wp-block-uagb-container.alignfull:first-child {
+		padding-top: 24px !important;
+		padding-bottom: 24px !important;
+	}
+}
+
+/* Keyboard focus on month-grid days and events (v1.14.0, idea 40). */
+.lis-calendar-app .lis-day:focus-visible,
+.lis-calendar-app .lis-ev-bar:focus-visible,
+.lis-calendar-app .lis-more-popup-row:focus-visible {
+	outline: 2px solid var(--lis-ev-focus, var(--lis-pine-700, #2C5240));
+	outline-offset: -2px;
+}
+
+/* ---------- Phone controls (v1.20.0, mockup 09: Chip row + slim banner) ----------
+   phone-filters.js builds a sticky bar that scrolls sideways (search button, quick-date
+   chips, tag chips, Filters button), a search row under it, and a bottom sheet with
+   categories and Subscribe. */
+.lis-cal-pf-bar, .lis-cal-pf-sheet, .lis-cal-pf-sbtn { display: none; }
+@media (max-width: 768px) {
+	.lis-calendar-app.is-phone-filters .lis-cal-top > .lis-cal-filters { display: none !important; }
+	.lis-calendar-app.is-phone-filters { margin-top: 8px; }
+	.lis-cal-pf-bar { display: flex; position: sticky; top: 0; z-index: 30; gap: 8px; align-items: center; margin: 0 -12px 10px; padding: 10px 12px; background: rgba(251, 250, 246, .96); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid #DEDFD8; }
+	.admin-bar .lis-cal-pf-bar { top: 46px; }
+	.lis-cal-pf-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+	.lis-cal-pf-bar::-webkit-scrollbar { display: none; }
+	.lis-cal-pf-bar .lis-cal-quick, .lis-cal-pf-bar .lis-cal-attrs { display: contents !important; }
+	.lis-cal-pf-bar .lis-cal-quick[hidden], .lis-cal-pf-bar .lis-cal-attrs[hidden] { display: none !important; }
+	.lis-cal-pf-bar .lis-cal-quick-chip, .lis-cal-pf-bar .lis-cal-attr-chip, .lis-cal-pf-bar .lis-cal-attrs button { flex: none; height: 38px; margin: 0 !important; white-space: nowrap; }
+	.lis-cal-pf-bar > *:last-child { margin-right: 28px; }
+	.lis-cal-pf-sbtn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; flex: none; border-radius: 999px; border: 1px solid #DEDFD8; background: #fff; color: #1A1D19; cursor: pointer; }
+	.lis-cal-pf-sbtn.is-on, .lis-cal-pf-sbtn.has-text { border-color: #16281F; background: #16281F; color: #fff; }
+	.lis-cal-pf-sbtn:focus-visible { outline: 2px solid #2C5240; outline-offset: 2px; }
+	.lis-cal-pf-srow:not([hidden]) { display: block; margin: -2px 0 10px; }
+	.lis-cal-pf-srow .lis-cal-search { margin: 0 !important; }
+	.lis-cal-pf-srow .lis-cal-search-input { width: 100%; height: 44px !important; margin: 0 !important; border-radius: 999px !important; padding: 0 16px 0 38px !important; font-size: 16px !important; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235C6159' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") no-repeat 14px 50% !important; }
+	.lis-cal-pf-btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid #DEDFD8; background: #fff; font: 600 15px/1 'Source Sans 3', system-ui, sans-serif; color: #1A1D19; cursor: pointer; white-space: nowrap; flex: none; }
+	.lis-cal-pf-btn:focus-visible { outline: 2px solid #2C5240; outline-offset: 2px; }
+	.lis-cal-pf-btn b { display: none; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #A94F2C; color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
+	.lis-cal-pf-btn.has-n b { display: inline-block; }
+
+	/* compact month header: month + arrows, then view toggle + Add */
+	.is-phone-filters .lis-cal-header { display: grid !important; grid-template-columns: 1fr auto; grid-template-areas: "m nav" "v add"; gap: 8px 10px; align-items: center; margin: 0 0 12px !important; }
+	.is-phone-filters .lis-cal-month-label { grid-area: m; font-size: 24px !important; margin: 0 !important; }
+	.is-phone-filters .lis-cal-nav { grid-area: nav; margin: 0 !important; }
+	.is-phone-filters .lis-cal-nav-today { display: none !important; }
+	.is-phone-filters .lis-cal-nav-btn { width: 40px; height: 40px; padding: 0 !important; }
+	.is-phone-filters .lis-cal-view-toggle { grid-area: v; margin: 0 !important; }
+	.is-phone-filters .lis-cal-add-btn { grid-area: add; margin: 0 !important; padding: 9px 14px !important; font-size: 14px !important; }
+
+	/* the sheet */
+	.lis-cal-pf-sheet:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 99990; }
+	html.lis-cal-pf-open, html.lis-cal-pf-open body { overflow: hidden; }
+	.lis-cal-pf-bg { position: absolute; inset: 0; background: rgba(22, 40, 31, .45); animation: lisPfFade .2s; }
+	.lis-cal-pf-panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 86vh; display: flex; flex-direction: column; background: #FBFAF6; border-radius: 20px 20px 0 0; box-shadow: 0 -20px 40px -20px rgba(0, 0, 0, .4); animation: lisPfUp .28s cubic-bezier(.2, .8, .2, 1); }
+	@keyframes lisPfUp { from { transform: translateY(40%); opacity: .4; } }
+	@keyframes lisPfFade { from { opacity: 0; } }
+	.lis-cal-pf-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 10px; border-bottom: 1px solid #DEDFD8; }
+	.lis-cal-pf-head h3 { margin: 0; font: 800 20px/1 Gabarito, system-ui, sans-serif; }
+	.lis-cal-pf-head button, .lis-cal-pf-reset { all: unset; cursor: pointer; color: #A94F2C; font: 600 15px 'Source Sans 3', system-ui, sans-serif; padding: 8px; }
+	.lis-cal-pf-body { overflow: auto; padding: 6px 18px 12px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+	.lis-cal-pf-body h4 { margin: 16px 0 8px; font: 700 12px/1 'Source Sans 3', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #5C6159; }
+	.lis-cal-pf-body [data-pf]:has(> [hidden]), .lis-cal-pf-body [data-pf]:not(:has(> :not(h4))) { display: none; }
+	.lis-cal-pf-body .lis-cal-quick, .lis-cal-pf-body .lis-cal-attrs { display: flex !important; flex-wrap: wrap; gap: 8px; margin: 0 !important; }
+	.lis-cal-pf-body .lis-cal-filter-list { display: grid !important; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+	.lis-cal-pf-body .lis-cal-filter-list label { min-height: 40px; align-items: center; }
+	.lis-cal-pf-body .lis-cal-subscribe { margin-top: 16px; }
+	.lis-cal-pf-foot { display: flex; gap: 10px; align-items: center; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid #DEDFD8; }
+	.lis-cal-pf-go { all: unset; flex: 1; text-align: center; height: 48px; line-height: 48px; border-radius: 999px; background: #16281F; color: #fff; font: 600 16px 'Source Sans 3', system-ui, sans-serif; cursor: pointer; }
+
+	/* slim page banner, no breadcrumbs */
+	.lis-has-cal-hero .entry-content > .wp-block-uagb-container:first-child { min-height: 0 !important; height: auto !important; padding-top: 18px !important; padding-bottom: 18px !important; }
+	.lis-has-cal-hero .entry-content > .wp-block-uagb-container:first-child * { min-height: 0 !important; }
+	.lis-has-cal-hero .entry-content > .wp-block-uagb-container:first-child h1, .lis-has-cal-hero .entry-content > .wp-block-uagb-container:first-child h2 { font-size: 34px !important; margin: 0 !important; }
+	.lis-has-cal-hero .ast-header-breadcrumb { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .lis-cal-pf-bg, .lis-cal-pf-panel { animation: none; } }
+
+/* Audit item 28 (v1.21.0): nothing readable under 13px, phones and desktop. */
+.lis-cal-agenda-part { font-size: 13px; }
+.lis-sb-date-label { font-size: 12px; }
+.lis-calendar-app .lis-cal-attr-chip { font-size: 14px; }
+.lis-sb-repeats { font-size: 13px; }
+.lis-sb-ics-label { font-size: 12px; }
+@media (max-width: 768px) {
+	.lis-sb-ics-label { font-size: 13px; }
+}
+
+/* ---- Calendar page header (v1.28.0), Local Directory / Jobs style ----
+   includes/calendar.php lis_events_render_calendar_hero(). Numbers match
+   lis-directory directory-pages.css (.lis-v2-hero) so the pages read as one. */
+.lis-cal-v2 .entry-content > .wp-block-uagb-container:first-child { display: none !important; }
+.lis-cal-hero {
+	--lch-ink: var(--lis-ink-900, #1A1D19);
+	--lch-soft: var(--lis-ink-600, #5C6159);
+	--lch-pine: #37654F;
+	--lch-pine-7: var(--lis-pine-700, #2C5240);
+	--lch-pine-9: var(--lis-pine-900, #16281F);
+	--lch-pine-1: #E4EBE4;
+	--lch-pine-2: #C3D3C8;
+	--lch-clay-6: var(--lis-clay-600, #A94F2C);
+	--lch-line: var(--lis-line, #DEDFD8);
+	--lch-disp: 'Gabarito', system-ui, sans-serif;
+	--lch-text: 'Source Sans 3', system-ui, sans-serif;
+	--lch-ease: cubic-bezier(.22, 1, .36, 1);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 40px;
+	align-items: center;
+	padding: 44px 0 36px;
+	color: var(--lch-ink);
+	font-family: var(--lch-text);
+	overflow-x: clip;
+}
+.lis-cal-hero.has-stack { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.lis-cal-hero *, .lis-cal-hero *::before, .lis-cal-hero *::after { box-sizing: border-box; }
+.lis-cal-hero p, .lis-cal-hero h1 { margin: 0; padding: 0; }
+.lis-cal-hero__copy { max-width: 760px; }
+.lis-cal-hero__kick { font: 700 12px/1 var(--lch-text) !important; letter-spacing: .16em; text-transform: uppercase; color: var(--lch-clay-6); }
+.lis-cal-hero .lis-cal-hero__h1 { font: 800 clamp(44px, 7vw, 88px)/.9 var(--lch-disp); letter-spacing: -.045em; color: var(--lch-ink); margin: 14px 0 18px; }
+.lis-cal-hero__h1 em { font-style: normal; color: var(--lch-pine); }
+.lis-cal-hero__dek { font-size: 19px; line-height: 1.45; color: var(--lch-soft); max-width: 540px; }
+.lis-cal-hero__search { display: flex; gap: 8px; max-width: 600px; margin: 26px 0 0; }
+.lis-cal-hero__search label { flex: 1; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px; border: 1px solid var(--lch-line); border-radius: 999px; background: #fff; color: var(--lch-soft); box-shadow: 0 10px 26px -18px rgba(22, 40, 31, .4); }
+.lis-cal-hero__search label:focus-within { border-color: var(--lch-pine-7); box-shadow: 0 0 0 3px var(--lch-pine-1); }
+.lis-cal-hero__search input { all: unset; flex: 1; min-width: 0; font: 400 17px var(--lch-text); color: var(--lch-ink); }
+.lis-cal-hero__search input::placeholder { color: #8D8F86; }
+.lis-cal-hero__search button { all: unset; cursor: pointer; height: 56px; padding: 0 26px; border-radius: 999px; background: var(--lch-pine-9); color: #fff; font: 600 16px var(--lch-disp); }
+.lis-cal-hero__search button:hover { background: var(--lch-pine-7); }
+.lis-cal-hero__search button:focus-visible, .lis-cal-hero__try a:focus-visible, .lis-cal-hero__line a:focus-visible { outline: 2px solid var(--lch-clay-6); outline-offset: 3px; }
+.lis-cal-hero__try { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 14px !important; font-size: 14px; color: var(--lch-soft); }
+.lis-cal-hero__try span { margin-right: 4px; }
+.lis-cal-hero .lis-cal-hero__try a { padding: 6px 12px; border-radius: 999px; background: var(--lch-pine-1); color: var(--lch-pine-7); font-weight: 600; text-decoration: none; }
+.lis-cal-hero .lis-cal-hero__try a:hover { background: var(--lch-pine-2); }
+.lis-cal-hero .lis-cal-hero__try a[aria-pressed="true"] { background: var(--lch-pine-7); color: #fff; }
+.lis-cal-hero__line { margin-top: 22px !important; font-size: 16px; color: var(--lch-soft); }
+.lis-cal-hero .lis-cal-hero__line a { color: var(--lch-clay-6); font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 1px; margin-left: 4px; }
+/* The header has the search and date chips now; the calendar keeps its tag chips. */
+@media (min-width: 769px) {
+	.lis-cal-v2 .lis-cal-main > .lis-cal-search,
+	.lis-cal-v2 .lis-cal-main > .lis-cal-quick { display: none !important; }
+}
+@media (max-width: 900px) {
+	.lis-cal-hero, .lis-cal-hero.has-stack { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 24px; }
+}
+/* Phones keep the calendar's own sticky search and chips right below. */
+@media (max-width: 768px) {
+	.lis-cal-hero__search, .lis-cal-hero__try { display: none; }
+	.lis-cal-hero .lis-cal-hero__h1 { font-size: clamp(40px, 12vw, 56px); margin: 12px 0 14px; }
+	.lis-cal-hero__dek { font-size: 17px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.lis-cal-hero__copy > * { animation: lisCalRise .9s var(--lch-ease) both; }
+	.lis-cal-hero__copy > :nth-child(2) { animation-delay: .08s; }
+	.lis-cal-hero__copy > :nth-child(3) { animation-delay: .18s; }
+	.lis-cal-hero__copy > :nth-child(4) { animation-delay: .26s; }
+	.lis-cal-hero__copy > :nth-child(5) { animation-delay: .34s; }
+	.lis-cal-hero__side { animation: lisCalDeal 1s var(--lch-ease) .25s both; }
+}
+@keyframes lisCalRise { from { opacity: 0; translate: 0 22px; } }
+@keyframes lisCalDeal { from { opacity: 0; scale: .9; } }
+
+/* Keyboard focus rings (1.28.2): calendar controls that showed none when
+   tabbed to. :focus-visible only, so mouse clicks and the page at rest don't change. */
+.lis-calendar-app .lis-cal-mini:focus-visible,
+.lis-calendar-app .lis-cal-attr-chip:focus-visible,
+.lis-calendar-app .lis-cal-quick-chip:focus-visible,
+.lis-calendar-app .lis-cal-agenda-earlier:focus-visible,
+.lis-calendar-app .lis-sb-ics-btn:focus-visible,
+.lis-cal-filter .lis-cal-filter-only:focus-visible,
+.lis-calendar-app .lis-ev-more:focus-visible {
+	outline: 2px solid var(--lis-ev-focus, var(--lis-pine-700, #2C5240));
+	outline-offset: 2px;
+}
+.lis-calendar-app .lis-cal-mini:focus-visible,
+.lis-calendar-app .lis-ev-more:focus-visible { outline-offset: -2px; }

@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/lis-foodie-scavenger-hunt-clue-2/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 2183,
+  "cls": 0.0329,
+  "fcpMs": 2183,
+  "tbtMs": 111,
+  "siMs": 2183,
+  "totalBytes": 1498335,
+  "requests": 71,
+  "score": 0.96,
+  "samples": [
+    {
+      "score": 0.95,
+      "totalBytes": 1499245,
+      "requests": 72,
+      "lcp": 2253.976,
+      "cls": 0.03286674924127664,
+      "fcp": 2253.976,
+      "tbt": 126.5,
+      "si": 2253.976
+    },
+    {
+      "score": 0.95,
+      "totalBytes": 1498679,
+      "requests": 71,
+      "lcp": 2184.3798,
+      "cls": 0.03286674924127664,
+      "fcp": 2184.3798,
+      "tbt": 120,
+      "si": 2398.7427925589227
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 1498121,
+      "requests": 71,
+      "lcp": 2169.4586,
+      "cls": 0.03286674924127664,
+      "fcp": 2169.4586,
+      "tbt": 97,
+      "si": 2169.4586
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 1498161,
+      "requests": 71,
+      "lcp": 2162.9198,
+      "cls": 0.03286674924127664,
+      "fcp": 2162.9198,
+      "tbt": 83,
+      "si": 2162.9198
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 1498335,
+      "requests": 71,
+      "lcp": 2183.4664000000002,
+      "cls": 0.03286674924127664,
+      "fcp": 2183.4664000000002,
+      "tbt": 110.5,
+      "si": 2183.4664000000002
+    }
+  ]
+}

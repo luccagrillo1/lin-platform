@@ -1,0 +1,16 @@
+/*
+ * Account settings (templates/account-settings.php). Only the last button is
+ * styled here: the tabs are a shared block and the sections are LIS Directory's.
+ */
+
+.lin-account-settings > .lin-account-data {
+	display: flex;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+/* 1px, not the theme's 2px. The old border was #333, which isn't in the palette. */
+.lin-account-settings .lin-account-data .wp-block-button__link,
+.lin-account-settings .lin-account-data .wp-block-button__link:is(:hover, :focus) {
+	border: 1px solid var(--wp--preset--color--pine-900);
+}

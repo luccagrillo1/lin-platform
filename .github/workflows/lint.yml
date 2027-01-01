@@ -1,0 +1,36 @@
+# PHP/JS lint across all folders. wpcom.yml runs its own lint gate before
+# building the deploy artifact; this one also covers non-shipped folders.
+name: lint
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: none
+      - name: php -l (all folders, excluding lib/ and node_modules/)
+        run: |
+          set -euo pipefail
+          find . -type f -name '*.php' -not -path '*/lib/*' -not -path '*/node_modules/*' -not -path './.git/*' -print0 \
+            | xargs -0 -r -n1 -P4 php -l > /dev/null
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: node --check (plain .js and .mjs, all folders)
+        run: |
+          set -euo pipefail
+          find . -type f \( -name '*.js' -o -name '*.mjs' \) -not -name '*.min.js' \
+            -not -path '*/node_modules/*' -not -path '*/lib/*' -not -path './.git/*' -print0 \
+            | xargs -0 -r -n1 node --check
+      - name: themes/lin/theme.json matches Design System tokens
+        run: node design/lis-design-system/scripts/theme-json.mjs --check

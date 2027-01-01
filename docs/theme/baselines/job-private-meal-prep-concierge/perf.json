@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/jobs/private-meal-prep-concierge/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 2032,
+  "cls": 0.0237,
+  "fcpMs": 2032,
+  "tbtMs": 122,
+  "siMs": 2032,
+  "totalBytes": 975540,
+  "requests": 47,
+  "score": 0.97,
+  "samples": [
+    {
+      "score": 0.95,
+      "totalBytes": 976352,
+      "requests": 48,
+      "lcp": 2121.0055,
+      "cls": 0.01874365269881394,
+      "fcp": 2121.0055,
+      "tbt": 159.5,
+      "si": 2130.6544999998005
+    },
+    {
+      "score": 0.97,
+      "totalBytes": 975556,
+      "requests": 47,
+      "lcp": 2031.8659999999998,
+      "cls": 0.023832982794948117,
+      "fcp": 2031.8659999999998,
+      "tbt": 107,
+      "si": 2031.8659999999998
+    },
+    {
+      "score": 0.95,
+      "totalBytes": 975540,
+      "requests": 47,
+      "lcp": 2059.7892,
+      "cls": 0.023747896452552122,
+      "fcp": 2059.7892,
+      "tbt": 162.50000000000045,
+      "si": 2059.7892
+    },
+    {
+      "score": 0.97,
+      "totalBytes": 975526,
+      "requests": 47,
+      "lcp": 2030.6389000000001,
+      "cls": 0.023747896452552122,
+      "fcp": 2030.6389000000001,
+      "tbt": 122,
+      "si": 2030.6389000000001
+    },
+    {
+      "score": 0.97,
+      "totalBytes": 975511,
+      "requests": 47,
+      "lcp": 2023.4523999999994,
+      "cls": 0.02121794751760294,
+      "fcp": 2023.4523999999994,
+      "tbt": 121,
+      "si": 2023.4523999999994
+    }
+  ]
+}

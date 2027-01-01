@@ -1,0 +1,95 @@
+# WordPress.com GitHub Deployments, advanced mode.
+# Deployments waits for an artifact named "wpcom" and copies its contents into
+# the destination (wp-content/). The artifact holds ONLY plugins/** and themes/**.
+name: wpcom
+
+on:
+  push:
+    branches: [ main, staging ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: none
+
+      - name: php -l (excluding bundled lib/)
+        run: |
+          set -euo pipefail
+          find plugins themes -type f -name '*.php' -not -path '*/lib/*' -print0 \
+            | xargs -0 -r -n1 -P4 php -l > /dev/null
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: node --check on assets JS
+        run: |
+          set -euo pipefail
+          find plugins themes -type f -path '*/assets/*' -name '*.js' -not -name '*.min.js' -print0 \
+            | xargs -0 -r -n1 node --check
+
+  # Production gate (decision 2026-12-20): on main, the deploy artifact is built only
+  # after the E2E money flows pass. No artifact, no deploy. Branch protection would
+  # need GitHub Pro on this private repo. Other refs skip it, so staging stays fast.
+  e2e:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/e2e.yml
+
+  build:
+    needs: [ lint, e2e ]
+    if: ${{ !cancelled() && needs.lint.result == 'success' && (needs.e2e.result == 'success' || needs.e2e.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble artifact (plugins/ and themes/ only)
+        run: |
+          set -euo pipefail
+          mkdir -p wpcom-artifact
+          rsync -a \
+            --exclude='.git*' \
+            --exclude='*.zip' \
+            --exclude='docs/' --exclude='tests/' --exclude='migrations/' \
+            --exclude='design/' --exclude='decisions/' \
+            --exclude='graphify-out/' --exclude='node_modules/' \
+            --exclude='.env' --exclude='.env.*' --exclude='*.secret' \
+            --exclude='*.pem' --exclude='*.key' --exclude='*-token.php' \
+            --exclude='credentials.json' --exclude='token.json' \
+            --exclude='.DS_Store' --exclude='.gitkeep' \
+            plugins themes wpcom-artifact/
+          # Deploy marker: the staging speed check (speed.yml) waits until the
+          # site serves this commit before it runs Lighthouse.
+          mkdir -p wpcom-artifact/themes/lin
+          echo "$GITHUB_SHA" > wpcom-artifact/themes/lin/build.txt
+
+      - name: Verify artifact contents
+        run: |
+          set -euo pipefail
+          cd wpcom-artifact
+          bad=$(find . \( -name '.git*' -o -name '*.zip' -o -name 'docs' -o -name 'tests' \
+                 -o -name 'migrations' -o -name 'design' -o -name 'decisions' -o -name 'graphify-out' -o -name '.env*' -o -name '*.secret' \
+                 -o -name '*.pem' -o -name '*.key' -o -name '*-token.php' \) -print)
+          if [ -n "$bad" ]; then echo "Forbidden paths in artifact:"; echo "$bad"; exit 1; fi
+          top=$(ls -A)
+          for t in $top; do case "$t" in plugins|themes) ;; *) echo "Unexpected top-level entry: $t"; exit 1;; esac; done
+          if grep -rIlE 'github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY' .; then
+            echo "Possible secret in artifact"; exit 1
+          fi
+          find . -type f | wc -l
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wpcom
+          path: wpcom-artifact/
+          include-hidden-files: false
+          if-no-files-found: error

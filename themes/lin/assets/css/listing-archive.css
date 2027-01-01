@@ -1,0 +1,295 @@
+/*
+ * Business listing archives: /listings/ and /listing-category/<slug>/
+ * (inc/listing-archives.php). lis-directory's template draws the page and
+ * listings.css styles it; these are the Astra rules it still relied on
+ * (main.min.css, Astra's inline dynamic CSS with this site's Customizer values,
+ * and Astra's WooCommerce inline select arrow), with the same values and in
+ * the same order.
+ *
+ * Found on staging on 2026-12-22: every Astra rule whose selector reaches the
+ * archive or its ancestors, then checked by removing Astra's stylesheets and
+ * loading this file instead. Computed styles of every element in the archive,
+ * plus forced hover, focus, active and checked states, came out identical at
+ * 1440, 921, 544 and 390 px on /listings/, a category with a heading sponsor,
+ * an empty category and a page 2. With Astra still loaded, also identical.
+ *
+ * Every selector is wrapped in :where() so it keeps Astra's specificity
+ * (element-level), so listings.css and the Code Snippets CSS still win where
+ * they win today. Colors are Astra's global colors as literal values; nothing
+ * here reads an --ast-* variable. The Code Snippets rules these pages match
+ * (the :root tokens, the h1 letter-spacing, the phone input size) are
+ * site-wide and not Astra's, so they are not copied.
+ *
+ * .ast-container is the content column printed by Astra's header.php. When the
+ * lin header and footer replace that frame, keep the class or move the column
+ * rules to the new wrapper.
+ */
+
+/* Page base: box model, body type and colors */
+html:where(:has(> body.lin-listing-archive)) {
+	box-sizing: border-box;
+	outline: 0;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body:where(.lin-listing-archive) {
+	box-sizing: inherit;
+	margin: 0;
+	outline: 0;
+	color: #5C6159;
+	background-color: #FBFAF6;
+	font-family: "Source Sans 3", sans-serif;
+	font-size: 1rem;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.7em;
+	letter-spacing: 0;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
+}
+
+body:where(.lin-listing-archive):not(.logged-in) {
+	position: relative;
+}
+
+:where(.lin-listing-archive) *,
+:where(.lin-listing-archive) ::before,
+:where(.lin-listing-archive) ::after {
+	box-sizing: inherit;
+}
+
+:where(.lin-listing-archive) #page {
+	position: relative;
+}
+
+/* Content column: 1320 px with 20 px sides, a flex row from 922 px
+   (listings.css's .lis-listing-archive fills it). */
+:where(.lin-listing-archive) .ast-container {
+	max-width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 20px;
+	padding-right: 20px;
+}
+
+@media (min-width: 922px) {
+	:where(.lin-listing-archive) .ast-container {
+		max-width: 1320px;
+	}
+
+	:where(.lin-listing-archive) .site-content .ast-container {
+		display: flex;
+	}
+}
+
+@media (max-width: 921px) {
+	:where(.lin-listing-archive) .site-content .ast-container {
+		flex-direction: column;
+	}
+}
+
+/* Reset of the text elements the template prints */
+:where(.lin-listing-archive) h1,
+:where(.lin-listing-archive) p,
+:where(.lin-listing-archive) ul,
+:where(.lin-listing-archive) li {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	font-size: 100%;
+	font-style: inherit;
+	font-weight: inherit;
+	vertical-align: baseline;
+}
+
+:where(.lin-listing-archive) ul {
+	margin: 0 0 1.5em 3em;
+	list-style: disc;
+}
+
+/* The page title (H1) */
+:where(.lin-listing-archive) h1 {
+	clear: both;
+	color: #1A1D19;
+	font-family: Gabarito, sans-serif;
+	font-size: 3.375rem;
+	font-weight: 600;
+	line-height: 1.4em;
+	letter-spacing: -.5px;
+	text-transform: none;
+}
+
+@media (max-width: 921px) {
+	:where(.lin-listing-archive) h1 {
+		font-size: 45px;
+	}
+}
+
+@media (max-width: 544px) {
+	:where(.lin-listing-archive) h1 {
+		font-size: 32px;
+	}
+}
+
+/* Links, card links included */
+:where(.lin-listing-archive) a {
+	color: #2C5240;
+	background-color: transparent;
+	text-decoration: none;
+	transition: all .2s linear;
+}
+
+:where(.lin-listing-archive) a:hover,
+:where(.lin-listing-archive) a:focus {
+	color: #16281F;
+	text-decoration: none;
+}
+
+:where(.lin-listing-archive) a:hover,
+:where(.lin-listing-archive) a:active {
+	outline: 0;
+}
+
+:where(.lin-listing-archive) a:focus-visible {
+	outline: thin dotted;
+}
+
+:where(.lin-listing-archive) img {
+	height: auto;
+	max-width: 100%;
+	border: 0;
+	vertical-align: middle;
+}
+
+/* Search form: inputs, select, checkboxes */
+:where(.lin-listing-archive) button,
+:where(.lin-listing-archive) input,
+:where(.lin-listing-archive) select {
+	margin: 0;
+	color: #808285;
+	font-family: "Source Sans 3", sans-serif;
+	font-size: 1rem;
+	font-style: inherit;
+	font-weight: 400;
+	line-height: 1.7em;
+	letter-spacing: 0;
+	vertical-align: baseline;
+}
+
+:where(.lin-listing-archive) button,
+:where(.lin-listing-archive) select {
+	text-transform: none;
+}
+
+:where(.lin-listing-archive) input {
+	outline: none;
+}
+
+:where(.lin-listing-archive) input[type="checkbox"] {
+	box-sizing: border-box;
+	padding: 0;
+}
+
+:where(.lin-listing-archive) input[type="checkbox"]:checked {
+	border-color: #2C5240;
+	background-color: #2C5240;
+	box-shadow: none;
+}
+
+:where(.lin-listing-archive) input[type="text"],
+:where(.lin-listing-archive) select {
+	box-sizing: border-box;
+	height: auto;
+	padding: .75em;
+	color: #666;
+	background: #FAFAFA;
+	border: 1px solid #E4EBE4;
+	border-radius: 2px;
+	box-shadow: none;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: all .2s linear;
+}
+
+:where(.lin-listing-archive) input[type="text"]:focus {
+	color: #111;
+	background-color: #fff;
+	box-shadow: none;
+}
+
+:where(.lin-listing-archive) input:focus,
+:where(.lin-listing-archive) input[type="text"]:focus {
+	border: thin dotted;
+	border-color: inherit;
+}
+
+:where(body.lin-listing-archive).woocommerce-js input[type="text"]:focus {
+	outline-style: unset;
+	outline-color: inherit;
+	outline-width: thin;
+}
+
+:where(.lin-listing-archive) select:focus {
+	background-color: #fff;
+	border-color: #E4EBE4;
+	box-shadow: none;
+}
+
+/* Astra's select arrow (its WooCommerce CSS prints it on every page) */
+:where(.lin-listing-archive) select {
+	padding-right: 2em;
+	background-image: url("data:image/svg+xml,%3Csvg class='ast-arrow-svg' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' version='1.1' x='0px' y='0px' width='26px' height='16.043px' fill='%235C6159' viewBox='57 35.171 26 16.043' enable-background='new 57 35.171 26 16.043' xml:space='preserve' %3E%3Cpath d='M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z'%3E%3C/path%3E%3C/svg%3E");
+	background-size: .8em;
+	background-repeat: no-repeat;
+	background-position: calc(100% - 10px) center;
+}
+
+/* Buttons (Search, view toggle, filters). Astra's own quirk kept: from 921 px
+   down its body font size rule comes later and makes buttons 1rem. */
+:where(.lin-listing-archive) button {
+	-webkit-appearance: button;
+	appearance: button;
+	padding: 17px 40px;
+	color: #fff;
+	background: #16281F;
+	border: 2px solid #16281F;
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: .875rem;
+	font-weight: 600;
+	line-height: 1em;
+	cursor: pointer;
+}
+
+:where(.lin-listing-archive) button:focus,
+:where(.lin-listing-archive) button:active {
+	border-color: #E4EBE4;
+	outline: 0;
+}
+
+:where(.lin-listing-archive) button:hover,
+:where(.lin-listing-archive) button:focus {
+	color: #fff;
+	background-color: #16281F;
+	border-color: #fff;
+}
+
+@media (max-width: 921px) {
+	:where(.lin-listing-archive) button {
+		padding: 16px 32px;
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 544px) {
+	:where(.lin-listing-archive) button {
+		padding: 15px 28px;
+	}
+}
+
+:where(.lin-listing-archive) ::selection {
+	color: #fff;
+	background-color: #2C5240;
+}

@@ -1,0 +1,82 @@
+/* ChangeLog admin styles */
+.lis-cl-wrap .lis-cl-ver {
+	font-size: 12px;
+	font-weight: 400;
+	color: #646970;
+	vertical-align: middle;
+	background: #f0f0f1;
+	padding: 2px 8px;
+	border-radius: 10px;
+}
+.lis-cl-cards {
+	display: flex;
+	gap: 16px;
+	margin: 18px 0;
+	flex-wrap: wrap;
+}
+.lis-cl-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 16px 20px;
+	min-width: 160px;
+	font-size: 13px;
+	color: #50575e;
+}
+.lis-cl-card .n {
+	display: block;
+	font-size: 26px;
+	font-weight: 700;
+	color: #1d2327;
+	line-height: 1.2;
+}
+.lis-cl-srclist code,
+.lis-cl-objid {
+	background: #f0f0f1;
+	padding: 1px 6px;
+	border-radius: 4px;
+}
+.lis-cl-objid {
+	color: #787c82;
+	font-size: 11px;
+}
+
+/* Impact badges 0..4 */
+.lis-cl-impact {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 10px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #fff;
+}
+.lis-cl-impact-0 { background: #8c8f94; }
+.lis-cl-impact-1 { background: #2271b1; }
+.lis-cl-impact-2 { background: #b8860b; }
+.lis-cl-impact-3 { background: #d63638; }
+.lis-cl-impact-4 { background: #7a1f1f; }
+
+.lis-cl-vis-public { color: #007017; font-weight: 600; }
+.lis-cl-vis-private { color: #787c82; }
+
+.lis-cl-kv th { width: 180px; text-align: left; }
+.lis-cl-kv td code { word-break: break-word; }
+
+.lis-cl-diff {
+	overflow: auto;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+}
+.lis-cl-diff table.diff { width: 100%; }
+.lis-cl-diff .diff-deletedline { background: #fbe9e9; }
+.lis-cl-diff .diff-addedline { background: #e6ffed; }
+
+.lis-cl-patch {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 12px 16px;
+	margin: 12px 0;
+}
+.lis-cl-patch h3 { margin-top: 0; }

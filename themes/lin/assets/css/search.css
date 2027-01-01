@@ -1,0 +1,68 @@
+/*
+ * Site search results page (/?s=), drawn by plugins/lis-directory/templates/site-search.php
+ * and styled by its assets/css/site-search.css. Loaded by inc/search.php when the
+ * "search" view is on (body.lin-search).
+ *
+ * The rules below are the ones the page gets today from Astra's CSS and Code
+ * Snippet #68, found by comparing computed styles on staging with and without
+ * those stylesheets (390 to 1440 px; results, no results, empty query; hover,
+ * focus and text selection). With them, the page computes the same styles without
+ * Astra's CSS as with it. Scoped to the results area: the header and footer are
+ * the page frame and keep their own CSS.
+ *
+ * Left out on purpose, because they draw nothing: outline-width:0 (Astra's reset)
+ * with no outline style, and border colors on borders 0px wide.
+ */
+
+/* Astra: html { text-size-adjust }, body { font smoothing, line-height 1.7em }, html { box-sizing }. */
+body.lin-search .lis-ss-page {
+	box-sizing: border-box;
+	line-height: 1.7em;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+/* Astra: h1-h6 { clear: both }; Astra's WooCommerce CSS: .woocommerce-js h2 { margin-bottom: .7em } (beats the plugin's margin reset today). */
+body.lin-search .lis-ss-page :is(h1, h2, h3) {
+	clear: both;
+}
+
+body.lin-search.woocommerce-js .lis-ss-page h2 {
+	margin-bottom: 0.7em;
+}
+
+/* Astra: b, strong { font-weight: 700 } ("Nothing for “…”" on no results; without it the browser makes it 900). Same low weight as Astra's rule. */
+:where(body.lin-search .lis-ss-page) :is(b, strong) {
+	font-weight: 700;
+}
+
+/* Astra: img { max-width: 100%; vertical-align: middle }. */
+body.lin-search .lis-ss-page img {
+	max-width: 100%;
+	vertical-align: middle;
+}
+
+/* Astra: button:hover { color: #fff } (the clear button's × goes white on hover today). */
+body.lin-search .lis-ss-page .lis-ss-clear:hover {
+	color: #fff;
+}
+
+/* Astra: input[type=search]:focus { color: #111 }. */
+body.lin-search .lis-ss-page .lis-ss-field input:focus {
+	color: #111;
+}
+
+/* Astra: ::selection { background: --ast-global-color-0 (#2C5240); color: #fff }. */
+body.lin-search .lis-ss-page ::selection {
+	background-color: #2c5240;
+	color: #fff;
+}
+
+/* Code Snippet #68: 16px inputs on phones, so iOS doesn't zoom in. */
+@media (max-width: 768px) {
+	body.lin-search .lis-ss-page .lis-ss-field input {
+		font-size: 16px !important;
+	}
+}

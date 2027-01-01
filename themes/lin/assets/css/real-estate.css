@@ -1,0 +1,490 @@
+/*
+ * Real Estate page (templates/real-estate.php). A 1:1 rebuild of the Spectra
+ * version. Breakpoints are the ones the old page had: 976 and 767 px for
+ * layout, 600 px for the phone hero. Heading sizes that aren't set here come
+ * from Astra (921 and 544 px).
+ */
+
+/* Sections run edge to edge, so the page drops Astra's side padding. */
+.lin-page-real-estate .site-content > .ast-container {
+	max-width: none;
+	padding: 0;
+}
+
+/* Astra sizes .alignfull in vw, which is wider than the page once there's a scrollbar. */
+.lin-page-real-estate .entry-content.lin-re > .alignfull {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.lin-re .lin-re-inner {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1140px;
+	margin: 0 auto;
+}
+
+.lin-re :is(h1, h2, h3, h4, p) {
+	overflow-wrap: break-word;
+}
+
+/* Buttons */
+.lin-re .lin-re-buttons {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+}
+
+.lin-re .lin-re-buttons .wp-block-button {
+	min-width: 0;
+	margin: 0;
+}
+
+.lin-re .lin-re-buttons .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 48px;
+	padding: 0 28px;
+	border: 0;
+	background: var(--wp--preset--color--pine-700);
+	color: var(--wp--preset--color--canvas);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1;
+	transition: background-color .15s ease;
+}
+
+/* Hero */
+.lin-re > .lin-re-hero {
+	position: relative;
+	isolation: isolate;
+	padding: 115px 40px;
+}
+
+.lin-re-hero > img {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+.lin-re-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(180deg, rgba(22, 40, 31, .5) 0%, rgba(22, 40, 31, .22) 42%, rgba(22, 40, 31, .72) 100%);
+}
+
+.lin-re .lin-re-hero h1 {
+	max-width: 1140px;
+	margin: 0 auto;
+	color: var(--wp--preset--color--canvas);
+	font-size: 80px;
+	line-height: 1.4;
+	letter-spacing: -.025em;
+	text-align: center;
+	text-transform: capitalize;
+	text-wrap: balance;
+}
+
+/* Expert: words left, portrait right */
+.lin-re > .lin-re-expert {
+	container-type: inline-size;
+	padding: 50px 0;
+	background: var(--wp--preset--color--canvas);
+}
+
+.lin-re .lin-re-expert .lin-re-inner {
+	display: grid;
+	grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+	align-items: center;
+}
+
+.lin-re .lin-re-expert__text {
+	padding: 0 200px 0 25px;
+	margin: 0;
+}
+
+.lin-re .lin-re-expert__label {
+	margin: 0 0 10px;
+	font-size: 12px;
+	line-height: 27.2px;
+	text-transform: uppercase;
+}
+
+.lin-re .lin-re-expert h4 {
+	margin: 0 0 35px;
+	font-size: 40px;
+	line-height: 44px;
+	letter-spacing: -2px;
+}
+
+.lin-re .lin-re-expert__text p:not(.lin-re-expert__label) {
+	margin: 0 0 40px;
+}
+
+/* The portrait sits 26 px outside the column, but never past the window. */
+.lin-re .lin-re-expert__photo {
+	justify-self: end;
+	max-width: 100%;
+	margin: 26px calc(-1 * clamp(0px, (100cqw - 1140px) / 2, 26px)) 26px 0;
+}
+
+.lin-re .lin-re-expert__photo img {
+	display: block;
+	width: 331px;
+	max-width: 100%;
+	height: 529px;
+	border-radius: 12px;
+	object-fit: cover;
+}
+
+.lin-re .lin-re-expert__photo figcaption {
+	margin: 8px 0 16px;
+	color: inherit;
+	font-size: 16px;
+	line-height: 1.7;
+	text-align: right;
+}
+
+/* Rent and sale */
+.lin-re > .lin-re-listings {
+	padding: 112px 40px;
+	border: solid var(--wp--preset--color--line);
+	border-width: 1px 0;
+	background: var(--wp--preset--color--surface);
+}
+
+.lin-re .lin-re-head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: start;
+	gap: 72px;
+	margin: 0 0 48px;
+}
+
+.lin-re .lin-re-head > *,
+.lin-re .lin-re-band h2 {
+	margin: 0;
+}
+
+.lin-re .lin-re-head h2,
+.lin-re .lin-re-band h2 {
+	letter-spacing: -.02em;
+}
+
+.lin-re .lin-re-head h2 {
+	color: var(--wp--preset--color--pine-900);
+	text-transform: capitalize;
+}
+
+.lin-re .lin-re-cards {
+	display: flex;
+	justify-content: center;
+	gap: 48px;
+	margin: 0;
+}
+
+.lin-re .lin-re-card {
+	display: flex;
+	flex: 0 1 48%;
+	flex-direction: column;
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 0 0 28px;
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 12px;
+	background: var(--wp--preset--color--surface);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 1px 2px rgba(22, 40, 31, .04);
+	transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.lin-re .lin-re-card figure {
+	margin: 0 0 48px;
+}
+
+.lin-re .lin-re-card img {
+	display: block;
+	width: 600px;
+	max-width: 100%;
+	height: 400px;
+	object-fit: cover;
+}
+
+.lin-re .lin-re-card > :not(figure) {
+	margin-right: 28px;
+	margin-left: 28px;
+}
+
+.lin-re .lin-re-card h3 {
+	margin-top: 0;
+	margin-bottom: 16px;
+}
+
+.lin-re .lin-re-card p {
+	max-width: 46ch;
+	margin-top: 0;
+	margin-bottom: 28px;
+}
+
+.lin-re .lin-re-card--rent :is(h3, p) {
+	color: var(--wp--preset--color--pine-700);
+}
+
+.lin-re .lin-re-card .lin-re-buttons {
+	margin-bottom: 48px;
+}
+
+/* Have a listing? The photo is set on the block; this adds the tint and grain. */
+.lin-re > .lin-re-band {
+	position: relative;
+	isolation: isolate;
+	padding: 100px 40px;
+	background-color: var(--wp--preset--color--pine-700);
+	background-repeat: no-repeat;
+}
+
+.lin-re-band::before,
+.lin-re-band::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.lin-re-band::before {
+	background: linear-gradient(180deg, rgba(22, 40, 31, .6), rgba(22, 40, 31, .72));
+}
+
+.lin-re-band::after {
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") repeat;
+	background-size: 220px 220px;
+	mix-blend-mode: overlay;
+	opacity: .38;
+}
+
+.lin-re .lin-re-band .lin-re-inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: start;
+	gap: 72px;
+}
+
+.lin-re .lin-re-band__text {
+	margin: 0;
+}
+
+.lin-re .lin-re-band h2 {
+	color: var(--wp--preset--color--canvas);
+}
+
+.lin-re .lin-re-band p {
+	margin: 0 0 32px;
+	color: rgba(251, 250, 246, .88);
+}
+
+.lin-re .lin-re-band .wp-block-button__link {
+	background: var(--wp--preset--color--canvas);
+	color: var(--wp--preset--color--pine-900);
+	transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.lin-re .lin-re-buttons .wp-block-button__link:hover {
+		background: var(--wp--preset--color--pine-600);
+		color: var(--wp--preset--color--canvas);
+	}
+
+	.lin-re .lin-re-band .lin-re-buttons .wp-block-button__link:hover {
+		background: var(--wp--preset--color--pine-100);
+		color: var(--wp--preset--color--pine-900);
+	}
+
+	.lin-re .lin-re-card:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 14px 34px rgba(22, 40, 31, .1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lin-re .lin-re-card {
+		transition: none;
+	}
+
+	.lin-re .lin-re-card:hover {
+		transform: none;
+	}
+}
+
+@media (max-width: 976px) {
+	.lin-re > .lin-re-hero {
+		min-height: 330px;
+		padding: 0 20px;
+	}
+
+	.lin-re > .lin-re-expert {
+		padding: 70px 20px;
+	}
+
+	.lin-re .lin-re-expert .lin-re-inner {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 35px;
+	}
+
+	/* The words run 50 px past their column, over the photo's edge, as before. */
+	.lin-re .lin-re-expert__text {
+		position: relative;
+		z-index: 1;
+		align-self: start;
+		padding: 0;
+		margin-right: -50px;
+	}
+
+	.lin-re .lin-re-expert__photo {
+		align-self: end;
+		margin: 0;
+	}
+
+	.lin-re .lin-re-expert__photo img {
+		width: 359px;
+		height: 435px;
+	}
+
+	.lin-re > .lin-re-listings {
+		padding: 80px 32px;
+	}
+
+	.lin-re .lin-re-head {
+		gap: 40px;
+		margin-bottom: 40px;
+	}
+
+	.lin-re .lin-re-cards {
+		gap: 40px;
+	}
+
+	.lin-re .lin-re-card {
+		flex-basis: 47%;
+	}
+
+	.lin-re .lin-re-card figure {
+		margin-bottom: 24px;
+	}
+
+	.lin-re .lin-re-card img {
+		width: 332px;
+		height: 250px;
+	}
+
+	.lin-re .lin-re-card p {
+		margin-bottom: 24px;
+	}
+
+	.lin-re .lin-re-card .lin-re-buttons {
+		margin-bottom: 24px;
+	}
+
+	.lin-re > .lin-re-band {
+		padding: 80px 32px;
+	}
+
+	.lin-re .lin-re-band .lin-re-inner {
+		gap: 48px;
+	}
+}
+
+@media (max-width: 767px) {
+	.lin-re > .lin-re-expert {
+		padding: 50px 20px;
+	}
+
+	.lin-re .lin-re-expert .lin-re-inner {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 50px;
+	}
+
+	.lin-re .lin-re-expert__text {
+		margin-right: 0;
+	}
+
+	.lin-re .lin-re-expert h4 {
+		font-size: 35px;
+	}
+
+	.lin-re .lin-re-expert__photo img {
+		height: auto;
+		aspect-ratio: 1;
+	}
+
+	.lin-re > .lin-re-listings {
+		padding: 64px 24px;
+	}
+
+	.lin-re .lin-re-head {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 12px;
+		margin-bottom: 36px;
+		text-align: center;
+	}
+
+	.lin-re .lin-re-cards {
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	.lin-re .lin-re-card {
+		flex: none;
+		width: 100%;
+	}
+
+	.lin-re .lin-re-card img {
+		width: 600px;
+		height: 200px;
+	}
+
+	.lin-re .lin-re-card h3 {
+		margin-bottom: 12px;
+	}
+
+	.lin-re .lin-re-card p {
+		margin-bottom: 20px;
+	}
+
+	.lin-re > .lin-re-band {
+		padding: 64px 24px;
+	}
+
+	.lin-re .lin-re-band .lin-re-inner {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 28px;
+	}
+}
+
+@media (max-width: 600px) {
+	.lin-re > .lin-re-hero {
+		display: flex;
+		align-items: center;
+		min-height: 260px;
+		padding: 48px 20px;
+	}
+
+	.lin-re .lin-re-hero h1 {
+		width: 100%;
+		margin-bottom: 20px;
+		font-size: clamp(36px, 10vw, 44px);
+		line-height: 1.05;
+	}
+}

@@ -1,0 +1,118 @@
+/*
+ * Register page (templates/account-register.php). A 1:1 rebuild of the Spectra
+ * version: the wrappers around WP User Manager's form.
+ */
+
+/* The page sets its own side padding. */
+.lin-page-account-register .site-content > .ast-container {
+	max-width: none;
+	padding: 0;
+}
+
+/* Green header of the card */
+.lin-account-register > .lin-account-card-head {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: calc(100% - 72px);
+	max-width: 520px;
+	margin: 32px auto 0;
+	padding: 28px 28px 24px;
+	border-radius: 12px 12px 0 0;
+	background: var(--wp--preset--color--pine-700);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+	color: var(--wp--preset--color--canvas);
+}
+
+.lin-account-register .lin-account-card-head > * {
+	margin: 0;
+	color: inherit;
+}
+
+.lin-account-register .lin-account-card-head h1 {
+	font-size: 30px;
+	line-height: 1.4;
+	letter-spacing: -.02em;
+}
+
+.lin-account-register .lin-account-card-head p {
+	font-size: 15px;
+	line-height: 27.2px;
+	opacity: .88;
+}
+
+/* White card below it: WP User Manager's form, then its links */
+.lin-account-register > .lin-account-card-body {
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	width: 100%;
+	max-width: 1340px;
+	margin: 0 auto;
+	padding: 0 100px 48px;
+}
+
+.lin-account-register .lin-account-card-body > .wp-block-paragraph {
+	margin: 0;
+}
+
+/* WordPress's block spacing would add 24px above the plugins' messages. */
+.lin-account-register .lin-account-card-body > .wpum-message {
+	margin: 0 0 18px;
+}
+
+.lin-account-register .lin-account-card-body > :is(.wpum-form, .wpum-action-links) {
+	box-sizing: border-box;
+	width: calc(100% - 32px);
+	max-width: 520px;
+	margin: 0 auto;
+	border: 1px solid var(--wp--preset--color--line);
+	border-top: 0;
+	background: var(--wp--preset--color--surface);
+	box-shadow: 0 10px 30px rgba(22, 40, 31, .06);
+}
+
+.lin-account-register .lin-account-card-body > .wpum-form {
+	padding: 26px 28px 8px;
+}
+
+.lin-account-register .lin-account-card-body > .wpum-action-links {
+	padding: 6px 28px 22px;
+	border-radius: 0 0 12px 12px;
+	font-size: 14px;
+	list-style: none;
+}
+
+.lin-account-register .wpum-action-links li {
+	margin: 4px 0;
+}
+
+.lin-account-register :is(.wpum-form, .wpum-action-links) a {
+	color: var(--wp--preset--color--pine-700);
+	font-weight: 600;
+}
+
+.lin-account-register .wpum-form input[type="submit"] {
+	width: 100%;
+	min-height: 46px;
+}
+
+@media (max-width: 767px) {
+	.lin-account-register > .lin-account-card-body {
+		padding-right: 16px;
+		padding-left: 16px;
+	}
+}
+
+@media (max-width: 600px) {
+	.lin-account-register > .lin-account-card-head {
+		margin-top: 16px;
+		padding: 22px 18px 18px;
+	}
+
+	.lin-account-register .lin-account-card-body > :is(.wpum-form, .wpum-action-links) {
+		padding-right: 18px;
+		padding-left: 18px;
+	}
+}

@@ -1,0 +1,369 @@
+/*
+ * About page (templates/about.php). A 1:1 rebuild of the Spectra version.
+ * Breakpoints are the ones the old page had: 976 and 767 px for layout,
+ * 921 and 544 px for headings, 600 px for the phone hero and band.
+ */
+
+/* Sections run edge to edge, so the page drops Astra's side padding. */
+.lin-page-about .site-content > .ast-container {
+	max-width: none;
+	padding: 0;
+}
+
+/* Astra sizes .alignfull in vw, which is wider than the page once there's a scrollbar. */
+.lin-page-about .entry-content.lin-about > .alignfull {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.lin-about .lin-about-inner {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1140px;
+	margin: 0 auto;
+}
+
+.lin-about h2,
+.lin-about h3 {
+	letter-spacing: -0.02em;
+	line-height: 1.3;
+}
+
+.lin-about .lin-about-title {
+	margin: 0;
+	color: var(--wp--preset--color--pine-900);
+	font-size: 42px;
+	text-transform: capitalize;
+}
+
+/* Hero */
+.lin-about > .lin-about-hero {
+	position: relative;
+	isolation: isolate;
+	padding: 115px 40px;
+}
+
+.lin-about-hero__photo img {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+.lin-about-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(180deg, rgba(22, 40, 31, .5) 0%, rgba(22, 40, 31, .22) 42%, rgba(22, 40, 31, .72) 100%);
+}
+
+.lin-about .lin-about-hero h1 {
+	max-width: 1140px;
+	margin: 0 auto;
+	color: var(--wp--preset--color--canvas);
+	font-size: 80px;
+	line-height: 1.4;
+	letter-spacing: -.025em;
+	text-align: center;
+	text-transform: capitalize;
+	text-wrap: balance;
+}
+
+/* Intro: heading left, lead right */
+.lin-about > .lin-about-intro {
+	padding: 110px 40px 50px;
+}
+
+.lin-about-intro .lin-about-inner,
+.lin-about-team__head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: start;
+	gap: 72px;
+}
+
+.lin-about-intro .lin-about-inner > *,
+.lin-about .lin-about-team__head > * {
+	margin: 0;
+}
+
+.lin-about .lin-about-intro p {
+	box-sizing: border-box;
+	padding-right: 40px;
+	margin-bottom: 20px;
+	font-size: 18px;
+	line-height: 1.6;
+}
+
+/* Story */
+.lin-about > .lin-about-story {
+	padding: 0 100px;
+}
+
+.lin-page-about .entry-content.lin-about > .lin-about-story {
+	max-width: 1376px;
+	margin: 0 auto 100px;
+}
+
+.lin-about .lin-about-story p {
+	max-width: 68ch;
+	margin: 0 0 1.65em;
+	color: var(--wp--preset--color--ink-900);
+	font-size: 17px;
+	line-height: 1.65;
+}
+
+.lin-about .lin-about-story p:last-child {
+	margin-bottom: 0;
+}
+
+/* Mission and values. The photo is set on the block; this adds the tint and grain. */
+.lin-about > .lin-about-band {
+	position: relative;
+	isolation: isolate;
+	padding: 80px 0;
+	background-color: var(--wp--preset--color--pine-700);
+	background-repeat: no-repeat;
+}
+
+.lin-about-band::before,
+.lin-about-band::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.lin-about-band::before {
+	background: linear-gradient(180deg, rgba(22, 40, 31, .62), rgba(22, 40, 31, .74));
+}
+
+.lin-about-band::after {
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") repeat;
+	background-size: 220px 220px;
+	mix-blend-mode: overlay;
+	opacity: .38;
+}
+
+.lin-about .lin-about-band .lin-about-inner {
+	display: flex;
+	align-items: flex-start;
+	gap: clamp(32px, 6vw, 96px);
+}
+
+.lin-about .lin-about-band .lin-about-inner > * {
+	box-sizing: border-box;
+	flex: 1 1 0;
+	min-width: 0;
+	padding: 0 8%;
+	margin: 0;
+}
+
+.lin-about .lin-about-band h3 {
+	margin: 0 0 15px;
+	color: var(--wp--preset--color--canvas);
+	font-size: 36px;
+}
+
+.lin-about .lin-about-band p {
+	max-width: 44ch;
+	margin: 0;
+	color: rgba(251, 250, 246, .88);
+	font-size: 17px;
+	line-height: 1.6;
+}
+
+/* Team */
+.lin-about > .lin-about-team {
+	padding: 112px 40px;
+	background: var(--wp--preset--color--canvas);
+}
+
+.lin-about .lin-about-team__head {
+	margin: 0 0 48px;
+}
+
+.lin-about .lin-about-team__people {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 30px;
+	margin: 0;
+}
+
+.lin-about .lin-about-person {
+	flex: 0 0 25%;
+	min-width: 0;
+	margin: 0;
+}
+
+.lin-about .lin-about-person figure {
+	margin: 0 0 16px;
+}
+
+.lin-about .lin-about-person img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	border-radius: 12px;
+	object-fit: cover;
+	object-position: center 30%;
+}
+
+.lin-about .lin-about-person p {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.lin-about .lin-about-person .lin-about-person__name {
+	margin-bottom: 4px;
+	color: var(--wp--preset--color--pine-700);
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 1.5;
+}
+
+.lin-about > .lin-about-more {
+	margin: 0;
+	text-align: center;
+}
+
+@media (max-width: 976px) {
+	.lin-about > .lin-about-hero,
+	.lin-about > .lin-about-intro,
+	.lin-about > .lin-about-story {
+		padding: 80px 32px;
+	}
+
+	.lin-about .lin-about-intro p {
+		padding-right: 0;
+		margin-bottom: 16px;
+	}
+
+	.lin-page-about .entry-content.lin-about > .lin-about-story {
+		margin-bottom: 0;
+	}
+
+	.lin-about > .lin-about-band {
+		padding: 60px 48px 80px;
+	}
+
+	.lin-about > .lin-about-team {
+		padding: 80px 24px;
+	}
+
+	.lin-about-team__head {
+		gap: 40px;
+	}
+
+	.lin-about .lin-about-team__people {
+		gap: 24px;
+	}
+
+	.lin-about .lin-about-person {
+		flex-basis: 47%;
+	}
+}
+
+@media (max-width: 921px) {
+	.lin-about .lin-about-title {
+		font-size: 32px;
+	}
+
+	.lin-about .lin-about-band h3 {
+		font-size: 26px;
+	}
+}
+
+@media (max-width: 767px) {
+	.lin-about > .lin-about-hero,
+	.lin-about > .lin-about-intro,
+	.lin-about > .lin-about-story {
+		padding: 64px 24px;
+	}
+
+	.lin-about-intro .lin-about-inner,
+	.lin-about-team__head {
+		display: block;
+	}
+
+	.lin-about .lin-about-intro .lin-about-title,
+	.lin-about .lin-about-team__head .lin-about-title {
+		margin-bottom: 20px;
+	}
+
+	.lin-about .lin-about-intro p {
+		margin-bottom: 14px;
+	}
+
+	.lin-about > .lin-about-band {
+		padding: 10px 10px 50px;
+	}
+
+	.lin-about .lin-about-band .lin-about-inner > * {
+		padding: 0;
+	}
+
+	.lin-about > .lin-about-team {
+		padding: 64px 20px;
+	}
+
+	.lin-about .lin-about-team__head {
+		margin-bottom: 36px;
+	}
+
+	.lin-about .lin-about-team__people {
+		gap: 48px;
+	}
+
+	.lin-about .lin-about-person {
+		flex-basis: 100%;
+	}
+
+	.lin-about .lin-about-person .lin-about-person__name {
+		font-size: 18px;
+	}
+}
+
+@media (max-width: 600px) {
+	.lin-about > .lin-about-hero {
+		padding: 48px 24px;
+	}
+
+	.lin-about .lin-about-hero h1 {
+		margin-bottom: 20px;
+		font-size: clamp(36px, 10vw, 44px);
+		line-height: 1.05;
+	}
+
+	.lin-about > .lin-about-band {
+		padding: 56px 20px;
+	}
+
+	.lin-about .lin-about-band .lin-about-inner {
+		flex-direction: column;
+		gap: 32px;
+	}
+
+	.lin-about .lin-about-band .lin-about-inner > * {
+		flex: none;
+		width: 100%;
+	}
+}
+
+@media (max-width: 544px) {
+	.lin-about .lin-about-title {
+		font-size: 28px;
+	}
+
+	.lin-about .lin-about-band h3 {
+		font-size: 22px;
+	}
+}

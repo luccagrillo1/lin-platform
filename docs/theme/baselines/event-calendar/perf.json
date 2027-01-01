@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/services/event-calendar/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 4550,
+  "cls": 0.0603,
+  "fcpMs": 2424,
+  "tbtMs": 398,
+  "siMs": 2424,
+  "totalBytes": 837445,
+  "requests": 47,
+  "score": 0.71,
+  "samples": [
+    {
+      "score": 0.71,
+      "totalBytes": 838194,
+      "requests": 48,
+      "lcp": 4469.6325,
+      "cls": 0.05822456216405826,
+      "fcp": 2466.6594999999998,
+      "tbt": 403.5,
+      "si": 2466.6594999999998
+    },
+    {
+      "score": 0.72,
+      "totalBytes": 837447,
+      "requests": 47,
+      "lcp": 4508.5092,
+      "cls": 0.05822456216405826,
+      "fcp": 2424.2748,
+      "tbt": 368.4639000000002,
+      "si": 2424.2748
+    },
+    {
+      "score": 0.71,
+      "totalBytes": 837445,
+      "requests": 47,
+      "lcp": 4549.842200000001,
+      "cls": 0.06034926997014989,
+      "fcp": 2375.6459,
+      "tbt": 397.5,
+      "si": 2375.6459
+    },
+    {
+      "score": 0.7,
+      "totalBytes": 837417,
+      "requests": 47,
+      "lcp": 4551.784699999999,
+      "cls": 0.06034926997014989,
+      "fcp": 2414.1505,
+      "tbt": 406,
+      "si": 2414.1505
+    },
+    {
+      "score": 0.71,
+      "totalBytes": 837418,
+      "requests": 47,
+      "lcp": 4662.6755,
+      "cls": 0.06034926997014989,
+      "fcp": 2426.0625999999997,
+      "tbt": 349,
+      "si": 2426.0625999999997
+    }
+  ]
+}

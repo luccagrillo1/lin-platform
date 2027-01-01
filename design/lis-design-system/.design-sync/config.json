@@ -1,0 +1,14 @@
+{
+  "projectId": "2d93c122-aedd-4c78-9382-0f10e2c2ce9c",
+  "shape": "package",
+  "pkg": "lis-design-system",
+  "globalName": "LIS",
+  "cssEntry": "src/tokens.css",
+  "libOverrides": {
+    "source-kit.mjs": "no-dist synth entry only did `export * from <file>` which drops default exports; this repo's components are all `export default function Name()` with no named export"
+  },
+  "overrides": {
+    "Field": { "cardMode": "column" }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}

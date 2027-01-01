@@ -1,0 +1,223 @@
+/*
+ * News and post archives (templates/news.php, inc/news.php). A 1:1 rebuild of
+ * Astra's "classic" blog list with this site's settings, measured on the live
+ * /all-posts/ on 2026-12-22. No breakpoints: the card is the same at every
+ * width; the column width comes from Astra's narrow container (750 px).
+ */
+
+/* Card */
+.lin-news-card {
+	margin: 0 0 40px;
+	padding: 0 0 32px;
+	border-bottom: 1px solid var(--wp--preset--color--pine-100);
+	overflow: hidden;
+	overflow-wrap: break-word;
+}
+
+.lin-news-card:last-child {
+	margin-bottom: 0;
+}
+
+.lin-news-card__photo {
+	display: block;
+	margin: 0 0 24px;
+}
+
+.lin-news-card__photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.lin-news-card__title {
+	margin: 0 0 21px;
+	padding: 0;
+	color: var(--wp--preset--color--ink-900);
+	font-size: 30px;
+	font-weight: 400;
+	line-height: 1.3;
+	letter-spacing: -.75px;
+}
+
+.lin-news-card__title a,
+.lin-news-card__title a:hover,
+.lin-news-card__title a:focus {
+	color: var(--wp--preset--color--ink-900);
+	font-weight: inherit;
+	text-decoration: none;
+}
+
+.lin-news-card__meta {
+	margin: 0 0 19.2px;
+	color: var(--wp--preset--color--pine-700);
+	font-size: 16px;
+	line-height: 1.45;
+}
+
+.lin-news-card__meta a,
+.lin-news-card__more a {
+	color: var(--wp--preset--color--pine-700);
+	text-decoration: none;
+}
+
+.lin-news-card__meta a:is(:focus, :active),
+.lin-news-card__more a:is(:focus, :active) {
+	color: var(--wp--preset--color--pine-900);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.lin-news-card__meta a:hover,
+	.lin-news-card__more a:hover {
+		color: var(--wp--preset--color--pine-900);
+	}
+}
+
+.lin-news-card__excerpt > :last-child {
+	margin-bottom: 0;
+}
+
+.lin-news-card__more {
+	margin: 24px 0 12.8px;
+}
+
+.lin-news-card__more a {
+	display: inline-block;
+}
+
+/* Pagination: Astra's numbered pages with this site's colors. */
+.lin-news-pagination {
+	display: inline-block;
+	width: 100%;
+	padding-top: 2em;
+	text-align: center;
+}
+
+.lin-news-pagination .nav-links {
+	display: inline-block;
+	width: 100%;
+}
+
+.lin-news-pagination .page-numbers {
+	display: inline-block;
+	width: 2.33333em;
+	height: 2.33333em;
+	font-size: 1.06666rem;
+	font-weight: 500;
+	line-height: calc(2.33333em - 3px);
+	text-decoration: none;
+}
+
+.lin-news-pagination a.page-numbers {
+	color: var(--wp--preset--color--pine-700);
+}
+
+.lin-news-pagination a.page-numbers:is(:focus, :active) {
+	color: var(--wp--preset--color--pine-900);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.lin-news-pagination a.page-numbers:hover {
+		color: var(--wp--preset--color--pine-900);
+	}
+}
+
+.lin-news-pagination .page-numbers.current {
+	border-color: var(--wp--preset--color--pine-700);
+	background-color: var(--wp--preset--color--pine-700);
+	color: #fff;
+}
+
+.lin-news-pagination .prev.page-numbers,
+.lin-news-pagination .next.page-numbers {
+	width: auto;
+	height: 2.33333em;
+	padding: 0 1.5em;
+	line-height: calc(2.33333em - 3px);
+}
+
+.lin-news-pagination .prev.page-numbers {
+	float: left;
+}
+
+.lin-news-pagination .next.page-numbers {
+	float: right;
+}
+
+@media (max-width: 420px) {
+	.lin-news-pagination .prev.page-numbers,
+	.lin-news-pagination .next.page-numbers {
+		width: 100%;
+		margin: 0;
+		text-align: center;
+	}
+}
+
+/* Archive heading (category, author, date). Measured on the live
+   /category/sandpoint-brief/ and /author/pinecone/. 922 px is Astra's tablet
+   breakpoint, where the author's picture moves beside the name. */
+.lin-news-archive {
+	max-width: 1280px;
+	margin: 0 0 40px;
+	padding: 48px;
+	border-bottom: 1px solid var(--wp--preset--color--pine-100);
+	text-align: left;
+}
+
+.lin-news-archive__title {
+	margin: 0 0 10px;
+	padding: 0;
+	color: var(--wp--preset--color--ink-900);
+	font-size: 40px;
+	font-weight: 300;
+	line-height: 1.4;
+	letter-spacing: -1px;
+}
+
+.lin-news-archive__title:last-child,
+.lin-news-archive__bio .lin-news-archive__title {
+	margin-bottom: 4px;
+}
+
+.lin-news-archive p {
+	font-size: 1.4285714em;
+	font-weight: 300;
+	line-height: 1.65;
+}
+
+.lin-news-archive > p:last-child,
+.lin-news-archive__bio > p:last-child {
+	margin-bottom: 0;
+}
+
+.lin-news-archive__bio {
+	margin: 0 0 10px;
+}
+
+.lin-news-archive__avatar {
+	margin: 0 5px;
+}
+
+.lin-news-archive__avatar img {
+	width: 30px;
+	height: 30px;
+	max-width: 100%;
+	margin: 20px 0 0;
+	border-radius: 50%;
+	vertical-align: middle;
+}
+
+@media (min-width: 922px) {
+	.lin-news-archive--author {
+		display: flex;
+	}
+
+	.lin-news-archive--author .lin-news-archive__bio {
+		flex: 1;
+		min-width: 0;
+	}
+}
+
+/* Nothing found */
+.lin-news-empty > :last-child {
+	margin-bottom: 0;
+}

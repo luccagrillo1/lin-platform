@@ -1,0 +1,95 @@
+/*
+ * History page (templates/history.php). A 1:1 rebuild of the Spectra version.
+ * Breakpoints are the ones the old page had: 976 and 767 px for layout,
+ * 600 px for the phone heading. Heading sizes in the story come from Astra.
+ */
+
+/* Sections run edge to edge, so the page drops Astra's side padding. */
+.lin-page-history .site-content > .ast-container {
+	max-width: none;
+	padding: 0;
+}
+
+/* Astra sizes .alignfull in vw, which is wider than the page once there's a scrollbar. */
+.lin-page-history .entry-content.lin-history > .alignfull {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+/* Hero: the map is set on the block; this adds the white veil. */
+.lin-history > .lin-history-hero {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 420px;
+}
+
+.lin-history-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--wp--preset--color--surface);
+	opacity: .6;
+}
+
+.lin-history .lin-history-hero h1 {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1140px;
+	margin: 0 auto 30px;
+	color: var(--wp--preset--color--pine-700);
+	font-size: 76px;
+	line-height: 1.4;
+	letter-spacing: -3px;
+	text-align: center;
+	word-break: break-word;
+}
+
+/* Story */
+.lin-history > .lin-history-story {
+	padding: 100px;
+}
+
+.lin-history .lin-history-story > * {
+	max-width: 1140px;
+	margin: 0 auto 20px !important; /* the headings carry inline zero margins */
+}
+
+.lin-history .lin-history-story > :last-child {
+	margin-bottom: 0 !important;
+}
+
+@media (max-width: 976px) {
+	.lin-history > .lin-history-hero {
+		min-height: 0;
+		padding: 100px 20px;
+	}
+
+	.lin-history .lin-history-hero h1 {
+		font-size: 70px;
+	}
+}
+
+@media (max-width: 767px) {
+	.lin-history > .lin-history-hero {
+		min-height: 330px;
+		padding: 50px 20px;
+	}
+
+	.lin-history .lin-history-hero h1 {
+		margin-bottom: 0;
+		font-size: 54px;
+	}
+}
+
+@media (max-width: 600px) {
+	.lin-history .lin-history-hero h1 {
+		font-size: clamp(36px, 11vw, 48px);
+		line-height: 1.05;
+	}
+}

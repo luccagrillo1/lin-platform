@@ -1,0 +1,72 @@
+/*
+ * Phone polish for every front-end page while lin is the theme (plan §3.6,
+ * the `mobile-native` findings in docs/theme/dry-runs/2026-12-21-emil-skills.md).
+ * Loaded by inc/mobile-native.php. Nothing here changes how a page looks at
+ * rest on a desktop: the press states only apply to touch screens, and the
+ * focus ring has zero specificity, so any focus style a page already has wins.
+ *
+ * Not here, and why:
+ * - Hover gating. A rule can't be wrapped from another file; lin's own CSS
+ *   files gate their :hover rules themselves. Astra, Spectra, plugin and
+ *   inline hovers can't be fixed from lin (rule 2).
+ * - Safe areas. env(safe-area-inset-*) is 0 until the viewport meta has
+ *   viewport-fit=cover, and that meta is hardcoded in Astra's header.php.
+ *   The phone tab bar (lis-directory) already pads with env() for when it is.
+ * - Input zoom and text-size-adjust: already fine (every input is 16 px).
+ * - theme-color: one light value is right; the site has no dark mode.
+ */
+
+/* 2. No gray flash on tap. The press states below replace it. */
+html {
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* 5. No double-tap-zoom wait before a tap counts. Pinch zoom still works. */
+:where(a, button, summary, label, select, [role="button"], input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"]) {
+	touch-action: manipulation;
+}
+
+/* 8. A long press on a control doesn't select its label. Controls only:
+   body text, addresses and phone numbers stay selectable. */
+:where(button, .wp-block-button__link, .ast-button, .button, [role="button"], input[type="submit"], input[type="button"]) {
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* Press feedback on touch screens, the moment the finger lands. */
+@media (hover: none), (pointer: coarse) {
+	:where(a):active {
+		opacity: .7;
+	}
+
+	/* After the link rule, so a link styled as a button gets this one. */
+	:where(button, .wp-block-button__link, .ast-button, .button, [role="button"], input[type="submit"], input[type="button"]):active {
+		opacity: .82;
+	}
+}
+
+/* Keyboard focus that is always visible. :where() keeps it at zero
+   specificity, so a page's own focus style takes over. */
+:where(a, button, summary, select, textarea, input, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+	outline: 2px solid var(--wp--preset--color--pine-600, #2c5240);
+	outline-offset: 2px;
+}
+
+/* 3. 100vh on a phone is the height with the browser bars hidden, so these
+   ran under the address bar. dvh follows the bars; browsers without it keep
+   the vh line. The 100vh rules come from the site's Additional CSS and the
+   core image lightbox, which load later, hence the extra specificity. */
+html body #page.site {
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+html body .pum-container {
+	max-height: 100vh;
+	max-height: 100dvh;
+}
+
+html body .wp-lightbox-overlay {
+	height: 100vh;
+	height: 100dvh;
+}

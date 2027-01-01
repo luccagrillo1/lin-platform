@@ -1,0 +1,14 @@
+{
+  "name": "lin-e2e",
+  "private": true,
+  "description": "Money-flow E2E tests (LIN_Theme_Migration_Plan.md §4). Runs against a local WordPress Playground, never a live site.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "site": "node support/start-site.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@wp-playground/cli": "^3.1.71"
+  }
+}

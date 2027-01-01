@@ -1,0 +1,460 @@
+/* Page sponsor slot — includes/sponsors-display.php, assets/js/sponsor-slot.js.
+   0.85.0: a tilted card stack at the right of the page header, like the Local
+   Directory's photo stack (directory-pages.css .lis-v2-stack). A card is a US
+   business card, 7:4. Colours read the site's --lis-* brand tokens with literal
+   fallbacks, like the rest of the plugin (THEMING.md). */
+
+.lis-sponsor-slot {
+	--lis-sp-w: 400px;
+	--lis-sp-pine: var(--lis-pine-700, #2C5240);
+	--lis-sp-pine-dark: var(--lis-pine-900, #16281F);
+	--lis-sp-clay: var(--lis-clay-400, #D07B4F);
+	--lis-sp-clay-dark: var(--lis-clay-600, #A94F2C);
+	--lis-sp-soft: var(--lis-ink-600, #5C6159);
+	--lis-sp-ink: var(--lis-ink-900, #1A1D19);
+	--lis-sp-line: var(--lis-line, #DEDFD8);
+	--lis-sp-ease: cubic-bezier(.22, 1, .36, 1);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	max-width: calc(var(--lis-sp-w) + 80px);
+	margin: 0 auto;
+	padding: 36px 30px 0;
+	box-sizing: border-box;
+	font-family: var(--lis-font-body, 'Source Sans 3', system-ui, sans-serif);
+}
+.lis-sponsor-slot *,
+.lis-sponsor-slot *::before,
+.lis-sponsor-slot *::after {
+	box-sizing: border-box;
+}
+
+.lis-sponsor-slot__stack {
+	position: relative;
+	width: 100%;
+	max-width: var(--lis-sp-w);
+	aspect-ratio: 7 / 4;
+}
+
+/* Every card sits in the same place; data-pos (0 = top) sets the tilt. */
+.lis-sponsor-slot__slide,
+.lis-sponsor-slot__ghost {
+	position: absolute;
+	inset: 0;
+	border-radius: 14px;
+	overflow: hidden;
+	background: var(--lis-surface, #FFFFFF);
+	box-shadow: 0 30px 60px -28px rgba(22, 40, 31, .6), 0 2px 6px rgba(0, 0, 0, .08);
+	transition: transform .7s var(--lis-sp-ease), opacity .45s ease;
+}
+.lis-sponsor-slot [data-pos="0"] { z-index: 4; transform: rotate(-3deg); }
+.lis-sponsor-slot [data-pos="1"] { z-index: 3; transform: translate(8.5%, -13%) rotate(5deg); }
+.lis-sponsor-slot [data-pos="2"] { z-index: 2; transform: translate(-7.5%, -9%) rotate(-9deg); }
+.lis-sponsor-slot [data-pos="3"],
+.lis-sponsor-slot [data-pos="4"],
+.lis-sponsor-slot [data-pos="5"] { z-index: 1; opacity: 0; transform: translateY(-15%); }
+/* The top card leaving: off to the right, then it tucks in at the back. */
+.lis-sponsor-slot .lis-sponsor-slot__slide.is-leaving {
+	z-index: 5;
+	opacity: 0;
+	transform: translate(115%, 5%) rotate(14deg);
+}
+.lis-sponsor-slot__slide.is-current:hover,
+.lis-sponsor-slot__slide.is-current:focus-within {
+	transform: rotate(0deg) translateY(-6px) scale(1.03);
+}
+
+.lis-sponsor-slot__ghost {
+	display: grid;
+	place-items: center;
+	background: repeating-linear-gradient(135deg, #F1EFE8 0 10px, #ECE9E0 10px 20px);
+	border: 2px dashed #C9C6BB;
+	box-shadow: none;
+	color: #8D8F86;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.lis-sponsor-slot .lis-sponsor-card {
+	display: block;
+	width: 100%;
+	height: 100%;
+	text-decoration: none;
+}
+.lis-sponsor-slot .lis-sponsor-card:focus-visible {
+	outline: 3px solid var(--lis-sp-clay);
+	outline-offset: -3px;
+	border-radius: 14px;
+}
+.lis-sponsor-card__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: center;
+}
+
+/* The site's own card. Two classes deep so page and theme link rules (.wh a,
+   .entry-content a) can't recolour it. */
+.lis-sponsor-slot .lis-sponsor-card--house {
+	display: flex;
+	flex-direction: column;
+	padding: 7% 8% 6.5%;
+	background: var(--lis-sp-pine);
+	color: #FFFFFF;
+	transition: background .15s ease;
+}
+.lis-sponsor-slot a.lis-sponsor-card--house:hover,
+.lis-sponsor-slot a.lis-sponsor-card--house:focus {
+	background: var(--lis-sp-pine-dark);
+	color: #FFFFFF;
+}
+.lis-sponsor-slot .lis-sponsor-card__kicker {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: #E8CDBC;
+}
+.lis-sponsor-slot .lis-sponsor-card__title {
+	color: #FFFFFF;
+	margin-top: 10px;
+	font: 800 clamp(22px, 2.3vw, 30px)/1 var(--lis-font-display, 'Gabarito', system-ui, sans-serif);
+	letter-spacing: -.03em;
+}
+.lis-sponsor-slot .lis-sponsor-card__line {
+	color: #FFFFFF;
+	margin-top: auto;
+	font-size: 15px;
+	opacity: .8;
+}
+.lis-sponsor-slot .lis-sponsor-card__cta {
+	margin-top: 6px;
+	font-size: 16px;
+	font-weight: 700;
+	color: #FFFFFF;
+}
+
+.lis-sponsor-slot__foot {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 26px;
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--lis-sp-soft);
+	flex-wrap: wrap;
+}
+.lis-sponsor-slot__caption {
+	text-align: center;
+}
+.lis-sponsor-slot__dots {
+	display: inline-flex;
+}
+.lis-sponsor-slot__dots[hidden] {
+	display: none;
+}
+/* 24px tap target around the dot. */
+.lis-sponsor-slot__dot {
+	all: unset;
+	width: 24px;
+	height: 24px;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.lis-sponsor-slot__dot::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border-radius: 4px;
+	background: #C9C6BB;
+	transition: width .25s ease, background .2s ease;
+}
+.lis-sponsor-slot__dot[aria-pressed="true"]::before {
+	width: 18px;
+	background: var(--lis-sp-clay-dark);
+}
+.lis-sponsor-slot__dot:focus-visible {
+	outline: 2px solid var(--lis-sp-clay);
+	border-radius: 6px;
+}
+
+.lis-sponsor-slot__preview {
+	margin: 10px 0 0;
+	font-size: 12px;
+	text-align: center;
+	color: var(--lis-error, #8E1D33);
+}
+
+@media (max-width: 900px) {
+	.lis-sponsor-slot {
+		--lis-sp-w: 320px;
+		padding: 30px 24px 0;
+	}
+	/* Smaller type so the house card fits its 7:4 box at 320px wide. */
+	.lis-sponsor-slot .lis-sponsor-card--house { padding: 6% 7% 5.5%; }
+	.lis-sponsor-slot .lis-sponsor-card__kicker { font-size: 11px; }
+	.lis-sponsor-slot .lis-sponsor-card__title { margin-top: 6px; font-size: 23px; }
+	.lis-sponsor-slot .lis-sponsor-card__line { font-size: 13px; }
+	.lis-sponsor-slot .lis-sponsor-card__cta { margin-top: 3px; font-size: 14px; }
+}
+/* The script's first layout (random start card) shouldn't animate (0.87.6). */
+.lis-sponsor-slot.is-starting .lis-sponsor-slot__slide,
+.lis-sponsor-slot.is-starting .lis-sponsor-slot__ghost,
+.lis-sponsor-slot.is-starting .lis-sponsor-slot__dot::before {
+	transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.lis-sponsor-slot__slide,
+	.lis-sponsor-slot__dot::before {
+		transition: none;
+	}
+}
+
+/* ---- Placement: Jobs board (includes/work-hub.php) ----
+   In the header, right of "Find work. Find a hand.". Phones: under the intro. */
+.wh-head .wh-sponsor {
+	flex: 0 1 470px;
+	align-self: center;
+	margin-left: auto;
+}
+.wh-head:has(.wh-sponsor) .wh-posts {
+	flex-basis: 100%;
+}
+@media (max-width: 900px) {
+	.wh-head .wh-sponsor {
+		flex-basis: 100%;
+		margin: 0;
+	}
+}
+
+/* ---- [lis_sponsor_offer] (includes/sponsors-checkout.php) ---- */
+.lis-sponsor-offer {
+	display: grid;
+	gap: 28px;
+	max-width: 1040px;
+}
+/* Intro and a preview of the ad (0.87.3). */
+.lis-sponsor-offer__intro {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+	gap: 40px;
+	align-items: center;
+}
+/* The page's own title gives way to the headline below (0.87.4). */
+body:has(.lis-sponsor-offer) .entry-header,
+body:has(.lis-sponsor-offer) .ast-archive-description {
+	display: none;
+}
+/* Padding, not margin: Astra zeroes the last block's bottom margin. */
+.lis-sponsor-offer {
+	padding: 32px 0 80px;
+}
+.lis-sponsor-offer__kick {
+	margin: 0;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: var(--lis-clay-600, #A94F2C);
+}
+.lis-sponsor-offer .lis-sponsor-offer__h1 {
+	margin: 14px 0 18px;
+	font: 800 clamp(44px, 6.4vw, 84px)/.9 'Gabarito', system-ui, sans-serif;
+	letter-spacing: -.045em;
+	color: var(--lis-ink-900, #1A1D19);
+}
+.lis-sponsor-offer__h1 em {
+	font-style: normal;
+	color: #37654F;
+}
+.lis-sponsor-offer__dek {
+	margin: 0;
+	max-width: 540px;
+	font-size: 19px;
+	line-height: 1.45;
+	color: var(--lis-ink-600, #5C6159);
+}
+@media (max-width: 760px) {
+	.lis-sponsor-offer { padding: 16px 0 56px; }
+	.lis-sponsor-offer .lis-sponsor-offer__h1 { font-size: clamp(40px, 12vw, 56px); margin: 12px 0 14px; }
+	.lis-sponsor-offer__dek { font-size: 17px; }
+}
+.lis-sponsor-offer__preview {
+	position: relative;
+	width: min(100%, 360px);
+	aspect-ratio: 1.75;
+	justify-self: center;
+	margin: 12px 0;
+}
+.lis-sponsor-offer__preview-ghost,
+.lis-sponsor-offer__preview-card {
+	position: absolute;
+	inset: 0;
+	border-radius: 14px;
+}
+.lis-sponsor-offer__preview-ghost {
+	background: repeating-linear-gradient(135deg, #F1EFE8 0 10px, #ECE9E0 10px 20px);
+	border: 2px dashed #C9C6BB;
+	transform: rotate(5deg) translate(4%, -4%);
+}
+.lis-sponsor-offer__preview-card {
+	display: flex;
+	flex-direction: column;
+	padding: 7% 8% 6.5%;
+	background: var(--lis-pine-700, #2C5240);
+	color: #FFFFFF;
+	box-shadow: 0 14px 30px rgba(30, 33, 28, .22);
+	transform: rotate(-3deg);
+}
+.lis-sponsor-offer__preview-kicker {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: #E8CDBC;
+}
+.lis-sponsor-offer__preview-title {
+	margin-top: 10px;
+	font: 800 clamp(22px, 2.3vw, 28px)/1.05 var(--lis-font-display, 'Gabarito', system-ui, sans-serif);
+	letter-spacing: -.03em;
+}
+.lis-sponsor-offer__preview-line {
+	margin-top: auto;
+	font-size: 15px;
+	opacity: .8;
+}
+/* The pages side by side on wide screens. */
+.lis-sponsor-offer__pages {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 20px;
+	align-items: start;
+}
+@media (max-width: 760px) {
+	.lis-sponsor-offer__intro {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+	.lis-sponsor-offer__preview {
+		width: min(88%, 320px);
+	}
+}
+/* A listing that can't sponsor yet: a next step with a button (0.87.3). */
+.lis-sponsor-offer__step {
+	margin-top: 14px;
+	padding: 14px 16px;
+	border-radius: var(--lis-radius-control, 6px);
+	background: #F4F2EC;
+}
+.lis-sponsor-offer__step p {
+	margin: 0;
+}
+.lis-sponsor-offer__step .lis-sponsor-offer__buy {
+	margin-top: 10px;
+	font-size: 15px;
+	padding: 10px 16px;
+}
+.lis-sponsor-offer__error {
+	margin: 0;
+	padding: 12px 16px;
+	border-left: 4px solid var(--lis-error, #8E1D33);
+	background: var(--lis-surface, #FFFFFF);
+	color: var(--lis-error, #8E1D33);
+}
+.lis-sponsor-offer__page {
+	padding: 20px 22px;
+	border: 1px solid var(--lis-line, #DEDFD8);
+	border-radius: var(--lis-radius-card, 10px);
+	background: var(--lis-surface, #FFFFFF);
+}
+.lis-sponsor-offer__page.is-picked {
+	border-color: var(--lis-pine-700, #2C5240);
+	box-shadow: 0 0 0 1px var(--lis-pine-700, #2C5240);
+}
+.lis-sponsor-offer__page h2 {
+	margin: 0 0 4px;
+	font-size: 22px;
+}
+.lis-sponsor-offer__page {
+	scroll-margin-top: 24px;
+}
+.lis-sponsor-offer__what {
+	margin: 0 0 10px;
+}
+.lis-sponsor-offer__prices {
+	list-style: none;
+	margin: 0 0 6px;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 18px;
+	font-weight: 700;
+}
+.lis-sponsor-offer__alt {
+	margin: 12px 0 0;
+	font-size: 15px;
+}
+.lis-sponsor-offer__alt a,
+.lis-sponsor-offer__page p a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+.lis-sponsor-offer__spots {
+	margin: 0 0 14px;
+	color: var(--lis-ink-600, #5C6159);
+}
+.lis-sponsor-offer__form {
+	display: grid;
+	gap: 10px;
+	justify-items: start;
+}
+.lis-sponsor-offer__label {
+	font-weight: 700;
+	font-size: 14px;
+	padding: 0;
+}
+.lis-sponsor-offer__billing {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+}
+.lis-sponsor-offer__billing legend {
+	width: 100%;
+	margin-bottom: 4px;
+}
+.lis-sponsor-offer__buy {
+	margin-top: 6px;
+	padding: 12px 20px;
+	border: 0;
+	border-radius: var(--lis-radius-control, 6px);
+	background: var(--lis-pine-700, #2C5240);
+	color: #FFFFFF;
+	font-weight: 700;
+	font-size: 16px;
+	cursor: pointer;
+}
+a.lis-sponsor-offer__buy {
+	display: inline-block;
+	text-decoration: none;
+}
+.lis-sponsor-offer__buy:hover {
+	background: var(--lis-pine-900, #16281F);
+}
+.lis-sponsor-offer__problems {
+	margin: 14px 0 0;
+	padding-left: 18px;
+	font-size: 14px;
+	color: var(--lis-ink-600, #5C6159);
+}

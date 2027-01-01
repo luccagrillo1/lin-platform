@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/listing-category/restaurants/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 3010,
+  "cls": 0.0238,
+  "fcpMs": 2204,
+  "tbtMs": 169,
+  "siMs": 2282,
+  "totalBytes": 2768521,
+  "requests": 80,
+  "score": 0.89,
+  "samples": [
+    {
+      "score": 0.91,
+      "totalBytes": 2769431,
+      "requests": 81,
+      "lcp": 3038.08012,
+      "cls": 0,
+      "fcp": 2219.3704000000002,
+      "tbt": 104.5,
+      "si": 3104.10793841117
+    },
+    {
+      "score": 0.87,
+      "totalBytes": 2768536,
+      "requests": 80,
+      "lcp": 3007.2812999999996,
+      "cls": 0.02380086465004236,
+      "fcp": 2161.4080000000004,
+      "tbt": 266.03834999999935,
+      "si": 2645.926346773254
+    },
+    {
+      "score": 0.71,
+      "totalBytes": 2768513,
+      "requests": 80,
+      "lcp": 8181.779200000001,
+      "cls": 0.02339950374140217,
+      "fcp": 2194.1484,
+      "tbt": 168.98604999999998,
+      "si": 2194.1484
+    },
+    {
+      "score": 0.89,
+      "totalBytes": 2768494,
+      "requests": 80,
+      "lcp": 3007.5965,
+      "cls": 0.02380086465004236,
+      "fcp": 2204.2226,
+      "tbt": 195.38770000000022,
+      "si": 2281.9783632496747
+    },
+    {
+      "score": 0.9,
+      "totalBytes": 2768521,
+      "requests": 80,
+      "lcp": 3010.1090999999997,
+      "cls": 0.032000908839177215,
+      "fcp": 2208.6338,
+      "tbt": 157,
+      "si": 2208.6338
+    }
+  ]
+}

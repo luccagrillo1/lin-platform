@@ -1,0 +1,89 @@
+# Staging speed check (docs/plans/LIN_Theme_Migration_Plan.md §3.5, setup 7.8).
+# After a push to staging, waits until staging serves that commit (the deploy
+# writes themes/lin/build.txt, see wpcom.yml), then runs Lighthouse at mobile
+# settings on every page in tests/baseline/speed-pages.json and compares it with
+# its production baseline in docs/theme/baselines/<slug>/perf.json.
+#
+# Fails on: LCP over 2.5 s or CLS over 0.1 (unless the baseline already was),
+# slower than the baseline by more than run-to-run noise, or page weight above
+# the baseline. A page that fails is measured once more (median of 5 runs, a
+# fresh capture) and fails only if the second measurement also fails, so one
+# slow load doesn't fail the run. Same Lighthouse run and rules as the per-page gate (capture.mjs
+# --perf-only, diff.mjs --only perf), so there's one set of tolerances. Reports
+# stay in this run's artifacts; nothing is uploaded to public report storage.
+# Read-only against staging. Never runs against production.
+name: speed
+
+on:
+  push:
+    branches: [ staging ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: speed-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: tests/baseline
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wait for staging to serve this commit
+        run: |
+          set -euo pipefail
+          base=$(node -p "require('./speed-pages.json').staging")
+          for i in $(seq 1 60); do
+            got=$(curl -fsS "$base/wp-content/themes/lin/build.txt?sha=$GITHUB_SHA" 2>/dev/null | tr -d '[:space:]' || true)
+            if [ "$got" = "$GITHUB_SHA" ]; then echo "staging is on $GITHUB_SHA"; exit 0; fi
+            echo "waiting ($i/60): staging build.txt says '${got:-nothing}'"
+            sleep 20
+          done
+          echo "::error::staging never served $GITHUB_SHA (20 min). Check the deploy in WordPress.com Deployments."
+          exit 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tests/baseline/package-lock.json
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Lighthouse each page and compare with its baseline
+        run: |
+          set -uo pipefail
+          base=$(node -p "require('./speed-pages.json').staging")
+          fail=0
+          for row in $(node -p "require('./speed-pages.json').pages.map(p => p.slug + '|' + p.path).join(' ')"); do
+            slug=${row%%|*}; path=${row#*|}
+            ref=../../docs/theme/baselines/$slug
+            if [ ! -f "$ref/perf.json" ]; then echo "::error::$slug has no baseline at docs/theme/baselines/$slug/perf.json"; fail=1; continue; fi
+            echo "::group::$slug"
+            node capture.mjs "$base$path" --out "out/$slug" --perf-only || { fail=1; echo "::endgroup::"; continue; }
+            if ! node diff.mjs "$ref" "out/$slug" --only perf --out "out/$slug/report.json"; then
+              echo "$slug: measuring once more (5 runs) before failing"
+              node capture.mjs "$base$path" --out "out/$slug-recheck" --perf-only --lh-runs 5 \
+                && node diff.mjs "$ref" "out/$slug-recheck" --only perf --out "out/$slug-recheck/report.json" \
+                || { fail=1; echo "::error::$slug is over its speed budget twice (see the log above)"; }
+            fi
+            echo "::endgroup::"
+          done
+          exit $fail
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: speed
+          path: tests/baseline/out/
+          retention-days: 30
+          if-no-files-found: ignore

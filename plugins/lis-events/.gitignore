@@ -1,0 +1,21 @@
+# Built artifacts — releases are attached to GitHub Releases, not committed
+*.zip
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Never commit the update token or any local secrets.
+# lis-events-token.php is the mu-plugin holding the GitHub PAT — it belongs only
+# on the server, never in this repo or a release zip. Listed by name so that
+# copying it in by accident can't result in a committed credential.
+*.secret
+.env
+lis-events-token.php
+
+# CI workflow left untracked — gh OAuth token lacks "workflow" scope.
+# Add it via the GitHub web UI (Actions tab) when wanted.
+.github/

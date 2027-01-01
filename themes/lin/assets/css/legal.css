@@ -1,0 +1,108 @@
+/*
+ * Legal hub (templates/legal.php). A 1:1 rebuild of the Spectra version.
+ * Breakpoints are the ones the old page had: 976 and 767 px.
+ */
+
+/* Sections run edge to edge, so the page drops Astra's side padding. */
+.lin-page-legal .site-content > .ast-container {
+	max-width: none;
+	padding: 0;
+}
+
+/* Astra sizes .alignfull in vw, which is wider than the page once there's a scrollbar. */
+.lin-page-legal .entry-content.lin-legal > .alignfull {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.lin-legal > .lin-legal-intro,
+.lin-legal > .lin-legal-list {
+	padding: 112px 40px;
+	background: var(--wp--preset--color--canvas);
+}
+
+.lin-legal :is(h1, h4) {
+	color: var(--wp--preset--color--pine-700);
+	letter-spacing: -.5px;
+	overflow-wrap: anywhere;
+}
+
+.lin-legal .lin-legal-intro > *,
+.lin-legal .lin-legal-inner {
+	max-width: 800px;
+	margin: 0 auto;
+}
+
+.lin-legal .lin-legal-intro h1 {
+	margin-bottom: 24px;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.lin-legal .lin-legal-inner {
+	max-width: 1140px;
+}
+
+.lin-legal .lin-legal-item {
+	margin: 0;
+}
+
+.lin-legal .lin-legal-item + .lin-legal-item {
+	margin-top: 54.08px;
+}
+
+.lin-legal .lin-legal-item h4 {
+	margin: 0 0 20px;
+}
+
+.lin-legal .lin-legal-item a {
+	color: var(--wp--preset--color--pine-700);
+	text-decoration: none;
+}
+
+.lin-legal .lin-legal-item a:focus {
+	color: var(--wp--preset--color--pine-900);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.lin-legal .lin-legal-item a:hover {
+		color: var(--wp--preset--color--pine-900);
+	}
+}
+
+.lin-legal .lin-legal-item p {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 976px) {
+	.lin-legal > .lin-legal-intro,
+	.lin-legal > .lin-legal-list {
+		padding: 80px 32px;
+	}
+
+	.lin-legal .lin-legal-intro > * {
+		max-width: 1024px;
+	}
+
+	.lin-legal .lin-legal-intro h1 {
+		margin-bottom: 32px;
+	}
+}
+
+@media (max-width: 767px) {
+	.lin-legal > .lin-legal-intro,
+	.lin-legal > .lin-legal-list {
+		padding: 64px 24px;
+	}
+
+	.lin-legal .lin-legal-intro h1 {
+		margin-bottom: 28px;
+	}
+
+	.lin-legal .lin-legal-item h4 {
+		margin-bottom: 16px;
+	}
+}

@@ -1,0 +1,109 @@
+/* LIS Books — admin screens. */
+
+.lis-books .lis-books-monthbar {
+	margin: 1em 0;
+}
+
+.lis-books-summary {
+	max-width: 640px;
+	margin-bottom: 1.5em;
+}
+
+.lis-books-summary td.amt {
+	text-align: right;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+	width: 200px;
+}
+
+.lis-books-summary tr.total td {
+	border-top: 2px solid #c3c4c7;
+	font-size: 1.05em;
+}
+
+.lis-books-bottomline tr.total td {
+	background: #f0f6fc;
+	border-top: 3px solid #2271b1;
+	font-size: 1.15em;
+}
+
+.lis-books .description {
+	color: #646970;
+	font-weight: 400;
+}
+
+.lis-books table.widefat th.amt,
+.lis-books table.widefat td.amt {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---- Reports ---- */
+.lisb-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 1em 0 1.5em;
+}
+.lisb-stat {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 12px 16px;
+	min-width: 140px;
+}
+.lisb-stat-label {
+	color: #646970;
+	font-size: 0.8em;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+.lisb-stat-val {
+	font-size: 1.5em;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.lisb-stat-val.pos { color: #1a7f37; }
+.lisb-stat-val.neg { color: #b32d2e; }
+
+.lis-books td.amt.pos { color: #1a7f37; }
+.lis-books td.amt.neg { color: #b32d2e; }
+
+.lisb-chart-wrap {
+	max-width: 940px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 12px;
+	margin-bottom: 1.5em;
+}
+.lisb-chart { width: 100%; height: auto; display: block; }
+.lisb-grid { stroke: #e0e0e0; stroke-width: 1; }
+.lisb-axis { fill: #646970; font-size: 12px; }
+.lisb-axis-y { text-anchor: end; }
+.lisb-axis-x { text-anchor: middle; }
+.lisb-line { fill: none; stroke-width: 2.5; }
+.lisb-line-inc { stroke: #1a7f37; }
+.lisb-line-exp { stroke: #b32d2e; }
+.lisb-dot-inc { fill: #1a7f37; }
+.lisb-dot-exp { fill: #b32d2e; }
+
+.lisb-key {
+	display: inline-block;
+	padding-left: 18px;
+	position: relative;
+	margin-right: 12px;
+	font-weight: 600;
+}
+.lisb-key::before {
+	content: "";
+	position: absolute;
+	left: 0; top: 50%;
+	width: 12px; height: 3px;
+	transform: translateY(-50%);
+	border-radius: 2px;
+}
+.lisb-key-inc { color: #1a7f37; }
+.lisb-key-inc::before { background: #1a7f37; }
+.lisb-key-exp { color: #b32d2e; }
+.lisb-key-exp::before { background: #b32d2e; }

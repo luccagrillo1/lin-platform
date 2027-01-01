@@ -1,0 +1,89 @@
+/*
+ * Welcome page (templates/account-welcome.php). A 1:1 rebuild of the Spectra version.
+ * Breakpoints are the ones the old page had: 976 and 767 px.
+ */
+
+/* The page sets its own side padding. */
+.lin-page-account-welcome .site-content > .ast-container {
+	max-width: none;
+	padding: 0;
+}
+
+.lin-account-welcome > .lin-account-hello {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1220px;
+	margin: 0 auto;
+	padding: 112px 40px 0;
+	color: var(--wp--preset--color--pine-700);
+	text-align: center;
+}
+
+.lin-account-welcome .lin-account-hello > * {
+	margin-top: 0;
+	margin-bottom: 0;
+	color: inherit;
+}
+
+.lin-account-welcome .lin-account-hello > .lin-account-hello__eyebrow {
+	margin-bottom: 24px;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+}
+
+.lin-account-welcome .lin-account-hello > h1 {
+	margin-bottom: 20px;
+}
+
+.lin-account-welcome .lin-account-hello > .lin-account-hello__lead {
+	margin: 0 25% 32px;
+}
+
+.lin-account-welcome .lin-account-hello > .wp-block-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+}
+
+@media (max-width: 976px) {
+	.lin-account-welcome > .lin-account-hello {
+		padding: 80px 32px 0;
+	}
+
+	.lin-account-welcome .lin-account-hello > .lin-account-hello__eyebrow {
+		margin-bottom: 20px;
+	}
+
+	.lin-account-welcome .lin-account-hello > h1 {
+		margin-bottom: 16px;
+	}
+
+	.lin-account-welcome .lin-account-hello > .lin-account-hello__lead {
+		margin: 0 10% 24px;
+	}
+}
+
+@media (max-width: 767px) {
+	.lin-account-welcome > .lin-account-hello {
+		padding: 64px 24px 0;
+	}
+
+	.lin-account-welcome .lin-account-hello > .lin-account-hello__eyebrow {
+		margin-bottom: 16px;
+		font-size: 15px;
+	}
+
+	.lin-account-welcome .lin-account-hello > h1 {
+		margin-bottom: 12px;
+	}
+
+	.lin-account-welcome .lin-account-hello > .lin-account-hello__lead {
+		margin-right: 0;
+		margin-left: 0;
+	}
+}

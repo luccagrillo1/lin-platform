@@ -1,0 +1,372 @@
+/*
+ * Jobs board (/jobs/, the work hub) and job category archives (the classic
+ * list), when lin draws them (inc/jobs.php, body.lin-job-archive).
+ *
+ * The plugin templates (plugins/lis-directory/templates/archive-job.php, the
+ * work hub in includes/work-hub.php) and their jobs.css / work-hub.css draw
+ * the board. What they still take from Astra are its base element styles:
+ * the body font, color and line height they inherit, heading font and sizes,
+ * link colors, list margins, the reset, the search form's fields and button,
+ * and .screen-reader-text. These are those Astra rules (main.min.css, the
+ * Customizer CSS and its WooCommerce CSS, Astra 4.14.0 with this site's
+ * settings), plus Code Snippet #36's heading tracking, which loads after
+ * Astra. Found by turning Astra's stylesheets off on staging and comparing
+ * every computed style inside the board.
+ *
+ * Every selector keeps the specificity Astra gave it: the scope sits in
+ * :where(), so the plugin's CSS still wins wherever it set its own value.
+ * Astra's color variables are written as the lis tokens they equal.
+ * Form rules cover only the controls these pages have (button, select, and
+ * search, text and radio inputs).
+ *
+ * Not here: the page frame (header, container, footer) and the fonts
+ * (@font-face is Snippet #38, for the whole site).
+ */
+
+/*
+ * What the board inherits from Astra's body. jobs.css and work-hub.css set the board's font to
+ * "inherit", so this is on body itself, as Astra has it. Same values as
+ * Astra's, so the header and footer don't change either.
+ */
+:where(body.lin-job-archive) {
+	color: var(--lis-ink-600, #5c6159);
+	font-family: "Source Sans 3", sans-serif;
+	font-size: 1rem;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.7em;
+	letter-spacing: 0;
+	-webkit-font-smoothing: antialiased;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) {
+	box-sizing: border-box;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) *,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) *::before,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) *::after {
+	box-sizing: inherit;
+}
+
+/* Reset */
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) :is(address, blockquote, dd, dl, dt, fieldset, figure, h1, h2, h3, h4, h5, h6, hr, iframe, legend, li, ol, p, pre, textarea, ul) {
+	border: 0;
+	font-size: 100%;
+	font-style: inherit;
+	font-weight: inherit;
+	margin: 0;
+	outline: 0;
+	padding: 0;
+	vertical-align: baseline;
+}
+
+/* Text */
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) a {
+	background-color: transparent;
+	color: var(--lis-pine-700, #2c5240);
+	text-decoration: none;
+	transition: all .2s linear;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) a:focus,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) a:hover,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) a:visited {
+	text-decoration: none;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) a:active,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) a:hover {
+	outline: 0;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) a:focus {
+	outline: thin dotted;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) a:hover,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) a:focus {
+	color: var(--lis-pine-900, #16281f);
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) a:focus-visible {
+	outline-style: dotted;
+	outline-color: inherit;
+	outline-width: thin;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) :is(b, strong) {
+	font-weight: 700;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) :is(cite, dfn, em, i) {
+	font-style: italic;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) small {
+	font-size: 80%;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) img {
+	border: 0;
+	height: auto;
+	max-width: 100%;
+	vertical-align: middle;
+}
+
+/* Headings */
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) :is(h1, h2, h3, h4, h5, h6) {
+	clear: both;
+	color: var(--lis-ink-900, #1a1d19);
+	font-family: Gabarito, sans-serif;
+	font-weight: 600;
+	line-height: 1em;
+	text-transform: none;
+	letter-spacing: -.5px;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h1 { font-size: 3.375rem; line-height: 1.4em; }
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h2 { font-size: 2.625rem; line-height: 1.3em; letter-spacing: -2px; }
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h3 { font-size: 2.25rem; line-height: 1.3em; }
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h4 { font-size: 1.5625rem; line-height: 1.25em; }
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h5 { font-size: 1.25rem; line-height: 1.2em; letter-spacing: 0; }
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h6 { font-size: 1.5625rem; line-height: 1.25em; }
+
+@media (max-width: 921px) {
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h1 { font-size: 45px; }
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h2 { font-size: 32px; }
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h3 { font-size: 26px; }
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h4 { font-size: 1.375rem; }
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h5 { font-size: 1.125rem; }
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h6 { font-size: .9375rem; }
+}
+
+@media (max-width: 544px) {
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h1 { font-size: 32px; }
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h2 { font-size: 28px; }
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h3 { font-size: 22px; }
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h4 { font-size: 1.25rem; }
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h5 { font-size: 1.25rem; }
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h6 { font-size: .9375rem; }
+}
+
+/* Astra's WooCommerce CSS: headings get a smaller bottom margin */
+.woocommerce-js :where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) h2 {
+	margin-bottom: .7em;
+}
+
+/* Snippet #36: heading tracking */
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) :is(h1, h2, h3) { letter-spacing: -.025em; }
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) :is(h4, h5, h6) { letter-spacing: -.015em; }
+
+/* Lists */
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) :is(ol, ul) {
+	margin: 0 0 1.5em 3em;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) ul { list-style: disc; }
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) ol { list-style: decimal; }
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) li > :is(ol, ul) {
+	margin-bottom: 0;
+	margin-left: 1.5em;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) dt { font-weight: 600; }
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) dd { margin: 0 1.5em 1em; }
+
+/* Hidden labels */
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) .screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) .screen-reader-text:focus {
+	background-color: #f1f1f1;
+	border-radius: 2px;
+	box-shadow: 0 0 2px 2px rgba(0, 0, 0, .6);
+	clip: auto !important;
+	color: #21759b;
+	display: block;
+	font-size: .875rem;
+	height: auto;
+	left: 5px;
+	line-height: normal;
+	padding: 15px 23px 14px;
+	text-decoration: none;
+	top: 5px;
+	width: auto;
+	z-index: 100000;
+}
+
+/* Form controls: Astra's normalize and form styles, then its Customizer CSS, in its order */
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) select {
+	color: inherit;
+	font: inherit;
+	margin: 0;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) select {
+	text-transform: none;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button {
+	-webkit-appearance: button;
+	cursor: pointer;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="radio"] {
+	box-sizing: border-box;
+	padding: 0;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="search"] {
+	-webkit-appearance: textfield;
+	box-sizing: content-box;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) select {
+	color: #808285;
+	font-weight: 400;
+	font-size: 100%;
+	vertical-align: baseline;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button:focus,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button:hover {
+	color: #fff;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button:active,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button:focus {
+	border-color: var(--lis-pine-100, #e4ebe4);
+	outline: 0;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="search"],
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="text"] {
+	-webkit-appearance: none;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="search"]:focus,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="text"]:focus {
+	color: #111;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) select {
+	line-height: 1;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="search"],
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="text"],
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) select {
+	color: #666;
+	padding: .75em;
+	height: auto;
+	border: 1px solid var(--lis-pine-100, #e4ebe4);
+	border-radius: 2px;
+	background: #fafafa;
+	box-shadow: none;
+	box-sizing: border-box;
+	transition: all .2s linear;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="search"]:focus,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="text"]:focus,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) select:focus {
+	background-color: #fff;
+	border-color: var(--lis-pine-100, #e4ebe4);
+	box-shadow: none;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="search"]:focus {
+	outline: thin dotted;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) select {
+	font-family: "Source Sans 3", sans-serif;
+	font-weight: 400;
+	font-size: 1rem;
+	line-height: 1.7em;
+	letter-spacing: 0;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input:focus,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="text"]:focus,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="search"]:focus {
+	border-color: var(--lis-pine-700, #2c5240);
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="radio"]:checked {
+	border-color: var(--lis-pine-700, #2c5240);
+	background-color: var(--lis-pine-700, #2c5240);
+	box-shadow: none;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input:focus,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="text"]:focus,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="search"]:focus {
+	border-style: dotted;
+	border-color: inherit;
+	border-width: thin;
+}
+
+.woocommerce-js :where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input[type="text"]:focus {
+	outline-style: unset;
+	outline-color: inherit;
+	outline-width: thin;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input {
+	outline: none;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button {
+	border: 2px solid var(--lis-pine-900, #16281f);
+	border-radius: 4px;
+	background-color: var(--lis-pine-900, #16281f);
+	color: #fff;
+	padding: 17px 40px;
+	font-family: inherit;
+	font-weight: 600;
+	font-size: .875rem;
+	line-height: 1em;
+	text-transform: none;
+}
+
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button:focus,
+:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button:hover {
+	color: #fff;
+	background-color: var(--lis-pine-900, #16281f);
+	border-color: #fff;
+}
+
+@media (max-width: 921px) {
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button { padding: 16px 32px; }
+}
+
+@media (max-width: 544px) {
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button { padding: 15px 28px; }
+}
+
+@media (max-width: 921px) {
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) button,
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) input,
+	:where(body.lin-job-archive :is(.lis-job-board, .lis-work-hub)) select { font-size: 1rem; }
+}

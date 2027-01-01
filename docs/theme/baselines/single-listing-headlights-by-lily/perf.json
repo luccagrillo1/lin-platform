@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/listings/headlights-by-lily/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 3909,
+  "cls": 0.0072,
+  "fcpMs": 2195,
+  "tbtMs": 143,
+  "siMs": 2201,
+  "totalBytes": 1017129,
+  "requests": 64,
+  "score": 0.85,
+  "samples": [
+    {
+      "score": 0.79,
+      "totalBytes": 1018242,
+      "requests": 65,
+      "lcp": 4264.765000000001,
+      "cls": 0,
+      "fcp": 2308.8162,
+      "tbt": 209.5,
+      "si": 3290.4032793999577
+    },
+    {
+      "score": 0.63,
+      "totalBytes": 1017152,
+      "requests": 64,
+      "lcp": 4156.4339,
+      "cls": 0.43356355018445736,
+      "fcp": 2177.6874000000003,
+      "tbt": 142.5,
+      "si": 2177.6874000000003
+    },
+    {
+      "score": 0.88,
+      "totalBytes": 1017111,
+      "requests": 64,
+      "lcp": 3385.0323500000004,
+      "cls": 0.00716637009675082,
+      "fcp": 2195.1814,
+      "tbt": 150,
+      "si": 2195.1814
+    },
+    {
+      "score": 0.85,
+      "totalBytes": 1017111,
+      "requests": 64,
+      "lcp": 3909.3230000000003,
+      "cls": 0.006971553478256189,
+      "fcp": 2201.0584000000003,
+      "tbt": 109.5,
+      "si": 2201.0584000000003
+    },
+    {
+      "score": 0.89,
+      "totalBytes": 1017129,
+      "requests": 64,
+      "lcp": 3382.96245,
+      "cls": 0.00716637009675082,
+      "fcp": 2168.2484,
+      "tbt": 121,
+      "si": 2283.214952895066
+    }
+  ]
+}

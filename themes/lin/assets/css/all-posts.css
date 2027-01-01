@@ -1,0 +1,229 @@
+/*
+ * Post lists (templates/all-posts.php). A 1:1 rebuild of the Spectra heading
+ * and the Kadence post grid. Breakpoints are the ones the old pages had:
+ * 976 and 767 px for the intro's spacing, 921 and 544 px for its heading,
+ * 576 and 1025 px for the grid's columns.
+ */
+
+/* Intro */
+.lin-all-posts .lin-posts-intro {
+	padding: 0;
+	margin: 0;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+.lin-all-posts .lin-posts-intro h1 {
+	margin: 0 0 24px;
+	color: var(--wp--preset--color--pine-700);
+	font-size: 54px;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: -.5px;
+}
+
+.lin-all-posts .lin-posts-intro p {
+	margin: 0 0 50px;
+}
+
+/* Pages that show their title above the intro (LIS Up) have a taller card top:
+   Astra's spacing for that title also reached the cards. */
+.ast-normal-title-enabled .lin-all-posts .lin-posts-card__body {
+	padding-top: 62px;
+}
+
+.ast-normal-title-enabled .lin-all-posts .lin-posts-card__meta {
+	margin-bottom: 20px;
+}
+
+/* Grid */
+.lin-all-posts .wp-block-query,
+.lin-all-posts .wp-block-query > p {
+	margin: 0;
+}
+
+.lin-all-posts .wp-block-post-template {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 40px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.lin-all-posts .wp-block-post-template > li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	margin: 0;
+}
+
+/* Card */
+.lin-all-posts .lin-posts-card {
+	margin: 0 0 24px;
+	border-radius: 4px;
+	background: var(--wp--preset--color--surface);
+	box-shadow: 0 15px 25px -10px rgba(0, 0, 0, .05);
+	overflow-wrap: anywhere;
+}
+
+.lin-all-posts .lin-posts-card .wp-block-post-featured-image {
+	margin: 0;
+}
+
+.lin-all-posts .lin-posts-card .wp-block-post-featured-image a {
+	display: block;
+}
+
+.lin-all-posts .lin-posts-card .wp-block-post-featured-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+.lin-all-posts .lin-posts-card__body {
+	padding: 32px;
+}
+
+.lin-all-posts .lin-posts-card__body > * {
+	margin: 0;
+}
+
+.lin-all-posts .lin-posts-card .taxonomy-category {
+	margin-bottom: 10px;
+	font-size: 11.2px;
+	line-height: 27.2px;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+}
+
+.lin-all-posts .lin-posts-card .taxonomy-category a {
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.lin-all-posts .lin-posts-card .wp-block-post-title {
+	font-size: 30px;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -2px;
+}
+
+.lin-all-posts .lin-posts-card .wp-block-post-title a {
+	color: var(--wp--preset--color--ink-900);
+	font-weight: 400;
+	text-decoration: none;
+}
+
+.lin-all-posts .lin-posts-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 12.8px 0 24px;
+	color: var(--wp--preset--color--pine-700);
+	font-size: 12.8px;
+	line-height: 1.45;
+}
+
+.lin-all-posts .lin-posts-card__meta :is(div, p) {
+	flex: none;
+	width: auto;
+	max-width: 100%;
+	margin: 0;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+.lin-all-posts .lin-posts-card__meta .wp-block-post-author__content {
+	display: flex;
+	align-items: center;
+}
+
+.lin-all-posts .lin-posts-card__meta .wp-block-post-author__name {
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
+.lin-all-posts .lin-posts-card__meta .wp-block-post-author__byline {
+	margin-right: 3.2px;
+}
+
+/* The dot between author and date */
+.lin-all-posts .lin-posts-card__meta .wp-block-post-author__content::after {
+	content: "";
+	flex: none;
+	width: 4px;
+	height: 4px;
+	margin: 0 8px;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: .8;
+}
+
+.lin-all-posts .lin-posts-card .wp-block-post-excerpt p {
+	margin: 0 0 16px;
+}
+
+.lin-all-posts .lin-posts-card .wp-block-read-more {
+	display: inline;
+	color: inherit;
+	font-size: 12.8px;
+	font-weight: 700;
+	letter-spacing: .05em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.lin-all-posts .lin-posts-card .wp-block-read-more::after {
+	content: "";
+	position: relative;
+	top: .125em;
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	margin-left: .5em;
+	background: currentColor;
+	-webkit-mask: var(--lin-posts-arrow) center / contain no-repeat;
+	mask: var(--lin-posts-arrow) center / contain no-repeat;
+	--lin-posts-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 28'%3E%3Cpath d='M27 13.953c0 0.141-0.063 0.281-0.156 0.375l-6 5.531c-0.156 0.141-0.359 0.172-0.547 0.094-0.172-0.078-0.297-0.25-0.297-0.453v-3.5h-19.5c-0.281 0-0.5-0.219-0.5-0.5v-3c0-0.281 0.219-0.5 0.5-0.5h19.5v-3.5c0-0.203 0.109-0.375 0.297-0.453s0.391-0.047 0.547 0.078l6 5.469c0.094 0.094 0.156 0.219 0.156 0.359z'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 576px) {
+	.lin-all-posts .wp-block-post-template {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1025px) {
+	.lin-all-posts .wp-block-post-template {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 976px) {
+	.lin-all-posts .lin-posts-intro h1 {
+		margin-bottom: 32px;
+	}
+
+	.lin-all-posts .lin-posts-intro p {
+		margin-bottom: 0;
+	}
+}
+
+@media (max-width: 921px) {
+	.lin-all-posts .lin-posts-intro h1 {
+		font-size: 45px;
+	}
+}
+
+@media (max-width: 767px) {
+	.lin-all-posts .lin-posts-intro h1 {
+		margin-bottom: 28px;
+	}
+}
+
+@media (max-width: 544px) {
+	.lin-all-posts .lin-posts-intro h1 {
+		font-size: 32px;
+	}
+}

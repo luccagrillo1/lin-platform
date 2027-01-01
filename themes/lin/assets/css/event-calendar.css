@@ -1,0 +1,195 @@
+/*
+ * Event Calendar page (templates/event-calendar.php). A 1:1 rebuild of the
+ * Spectra version. Everything between the banner and the closing band is drawn
+ * by the lis-events plugin and styled by its calendar.css.
+ * Breakpoints are the ones the old page had: 976 and 767 px for layout,
+ * 921 and 544 px for headings.
+ */
+
+/* Old photo banner. The plugin's own header replaces it (body.lis-cal-v2), and
+   its rule only hides a Spectra block, so the same rule lives here. It shows
+   again only if the lis_events_calendar_header filter turns that header off. */
+.lis-cal-v2 .lin-event-calendar > .lin-event-calendar-banner {
+	display: none;
+}
+
+.lin-event-calendar > .lin-event-calendar-banner {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	padding: 40px;
+	background-color: var(--wp--preset--color--pine-900);
+}
+
+.lin-event-calendar-banner::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--wp--preset--color--pine-900);
+	opacity: .6;
+}
+
+.lin-event-calendar .lin-event-calendar-banner h1 {
+	max-width: 1140px;
+	margin: 0 auto;
+	color: var(--wp--preset--color--canvas);
+	font-size: clamp(36px, 6vw, 56px);
+	line-height: 1.1;
+	text-align: center;
+	text-transform: capitalize;
+}
+
+/* Closing band. The photo is set on the block; this adds the tint and grain. */
+.lin-event-calendar > .lin-event-calendar-band {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	padding: 100px 40px;
+	margin-top: 0;
+	margin-bottom: 0;
+	background-color: var(--wp--preset--color--pine-700);
+	background-repeat: no-repeat;
+}
+
+.lin-event-calendar-band::before,
+.lin-event-calendar-band::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.lin-event-calendar-band::before {
+	background: linear-gradient(180deg, rgba(22, 40, 31, .6), rgba(22, 40, 31, .72));
+}
+
+.lin-event-calendar-band::after {
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") repeat;
+	background-size: 220px 220px;
+	mix-blend-mode: overlay;
+	opacity: .38;
+}
+
+.lin-event-calendar .lin-event-calendar-band > .lin-event-calendar-band__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: start;
+	gap: 0 72px;
+	width: 100%;
+	max-width: 1140px;
+	margin: 0 auto;
+}
+
+.lin-event-calendar .lin-event-calendar-band__inner > * {
+	min-width: 0;
+	max-width: none;
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.lin-event-calendar .lin-event-calendar-band h2 {
+	color: var(--wp--preset--color--canvas);
+	font-size: 42px;
+	letter-spacing: -.02em;
+	line-height: 1.3;
+}
+
+.lin-event-calendar .lin-event-calendar-band p {
+	margin: 0 0 32px;
+	color: rgba(251, 250, 246, .88);
+}
+
+/* The button sits in a pale tray. */
+.lin-event-calendar .lin-event-calendar-band .wp-block-buttons {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: 4px;
+	margin: 0;
+	border-radius: 12px;
+	background: linear-gradient(180deg, var(--wp--preset--color--pine-100) 0%, #DCE5DD 100%);
+	box-shadow: inset 0 1px 2px rgba(22, 40, 31, .06);
+	vertical-align: top;
+}
+
+.lin-event-calendar .lin-event-calendar-band .wp-block-button {
+	max-width: 100%;
+	margin: 0;
+}
+
+.lin-event-calendar .lin-event-calendar-band .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 48px;
+	padding: 8px 16px;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: var(--wp--preset--color--pine-900);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1;
+	transition: background-color .15s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.lin-event-calendar .lin-event-calendar-band .wp-block-button__link:hover {
+		border: 1px solid transparent;
+		background:
+			linear-gradient(115deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .18) 40%, rgba(255, 255, 255, 0) 62%) padding-box,
+			linear-gradient(180deg, rgba(255, 255, 255, .95) 0%, var(--wp--preset--color--pine-100) 100%) padding-box,
+			linear-gradient(135deg, #FFFFFF 0%, rgba(255, 255, 255, .5) 35%, rgba(22, 40, 31, .1) 55%, rgba(255, 255, 255, .5) 85%, rgba(255, 255, 255, .9) 100%) border-box;
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 1px 3px rgba(22, 40, 31, .08);
+	}
+}
+
+@media (max-width: 976px) {
+	.lin-event-calendar > .lin-event-calendar-band {
+		padding: 80px 32px;
+	}
+
+	.lin-event-calendar .lin-event-calendar-band > .lin-event-calendar-band__inner {
+		max-width: 1024px;
+		gap: 0 48px;
+	}
+}
+
+@media (max-width: 921px) {
+	.lin-event-calendar .lin-event-calendar-band h2 {
+		font-size: 32px;
+	}
+}
+
+@media (max-width: 767px) {
+	.lin-event-calendar > .lin-event-calendar-banner {
+		padding: 18px 24px;
+	}
+
+	.lin-event-calendar .lin-event-calendar-banner h1 {
+		font-size: 34px;
+	}
+
+	.lin-event-calendar > .lin-event-calendar-band {
+		padding: 64px 24px;
+	}
+
+	.lin-event-calendar .lin-event-calendar-band > .lin-event-calendar-band__inner {
+		display: block;
+	}
+
+	.lin-event-calendar .lin-event-calendar-band h2 {
+		margin-bottom: 28px;
+	}
+}
+
+@media (max-width: 544px) {
+	.lin-event-calendar .lin-event-calendar-band h2 {
+		font-size: 28px;
+	}
+}

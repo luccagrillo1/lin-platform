@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/services/real-estate/for-sale/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 2248,
+  "cls": 0.0049,
+  "fcpMs": 2248,
+  "tbtMs": 148,
+  "siMs": 2248,
+  "totalBytes": 732144,
+  "requests": 42,
+  "score": 0.94,
+  "samples": [
+    {
+      "score": 0.94,
+      "totalBytes": 732971,
+      "requests": 43,
+      "lcp": 2248.1349999999998,
+      "cls": 0,
+      "fcp": 2248.1349999999998,
+      "tbt": 169,
+      "si": 2248.1349999999998
+    },
+    {
+      "score": 0.95,
+      "totalBytes": 732143,
+      "requests": 42,
+      "lcp": 2234.4139999999993,
+      "cls": 0.004936953008323515,
+      "fcp": 2234.4139999999993,
+      "tbt": 127.94990000000053,
+      "si": 2234.4139999999993
+    },
+    {
+      "score": 0.95,
+      "totalBytes": 732116,
+      "requests": 42,
+      "lcp": 2242.9840999999997,
+      "cls": 0.0037080237709694857,
+      "fcp": 2242.9840999999997,
+      "tbt": 101,
+      "si": 2242.9840999999997
+    },
+    {
+      "score": 0.94,
+      "totalBytes": 732144,
+      "requests": 42,
+      "lcp": 2289.0737999999997,
+      "cls": 0.004936953008323515,
+      "fcp": 2289.0737999999997,
+      "tbt": 147.9411,
+      "si": 2289.0737999999997
+    },
+    {
+      "score": 0.93,
+      "totalBytes": 732153,
+      "requests": 42,
+      "lcp": 2263.0108,
+      "cls": 0.005440519365422323,
+      "fcp": 2263.0108,
+      "tbt": 204,
+      "si": 2263.0108
+    }
+  ]
+}

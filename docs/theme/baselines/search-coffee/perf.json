@@ -1,0 +1,45 @@
+{
+  "url": "https://livinginsandpoint.com/?s=coffee",
+  "runs": 3,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 2190,
+  "cls": 0.0047,
+  "fcpMs": 2190,
+  "tbtMs": 15,
+  "siMs": 2682,
+  "totalBytes": 910200,
+  "requests": 57,
+  "score": 0.96,
+  "samples": [
+    {
+      "score": 0.95,
+      "totalBytes": 911193,
+      "requests": 57,
+      "lcp": 2295.8729,
+      "cls": 0.004728693358487057,
+      "fcp": 2295.8729,
+      "tbt": 42,
+      "si": 3035.5819325213306
+    },
+    {
+      "score": 0.97,
+      "totalBytes": 910170,
+      "requests": 57,
+      "lcp": 2152.3019999999997,
+      "cls": 0.004324364333342934,
+      "fcp": 2152.3019999999997,
+      "tbt": 0,
+      "si": 2152.3019999999997
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 910200,
+      "requests": 57,
+      "lcp": 2189.7094000000006,
+      "cls": 0.005627652252020419,
+      "fcp": 2189.7094000000006,
+      "tbt": 15,
+      "si": 2681.9818453592934
+    }
+  ]
+}

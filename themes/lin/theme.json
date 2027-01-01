@@ -1,0 +1,217 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"title": "Generated from lis-design-system 2.0.0. Do not edit; run design/lis-design-system/scripts/theme-json.mjs.",
+	"settings": {
+		"appearanceTools": false,
+		"color": {
+			"custom": false,
+			"customDuotone": false,
+			"customGradient": false,
+			"defaultDuotone": false,
+			"defaultGradients": false,
+			"defaultPalette": false,
+			"duotone": [],
+			"gradients": [],
+			"palette": [
+				{
+					"slug": "pine-900",
+					"name": "Pine 900",
+					"color": "#16281F"
+				},
+				{
+					"slug": "pine-700",
+					"name": "Pine 700",
+					"color": "#2C5240"
+				},
+				{
+					"slug": "pine-600",
+					"name": "Pine 600",
+					"color": "#37654F"
+				},
+				{
+					"slug": "pine-200",
+					"name": "Pine 200",
+					"color": "#C3D3C8"
+				},
+				{
+					"slug": "pine-100",
+					"name": "Pine 100",
+					"color": "#E4EBE4"
+				},
+				{
+					"slug": "clay-700",
+					"name": "Clay 700",
+					"color": "#8C3E20"
+				},
+				{
+					"slug": "clay-600",
+					"name": "Clay 600",
+					"color": "#A94F2C"
+				},
+				{
+					"slug": "clay-200",
+					"name": "Clay 200",
+					"color": "#E8CDBC"
+				},
+				{
+					"slug": "clay-100",
+					"name": "Clay 100",
+					"color": "#F6E8DF"
+				},
+				{
+					"slug": "canvas",
+					"name": "Canvas",
+					"color": "#FBFAF6"
+				},
+				{
+					"slug": "surface",
+					"name": "Surface",
+					"color": "#FFFFFF"
+				},
+				{
+					"slug": "line",
+					"name": "Line",
+					"color": "#DEDFD8"
+				},
+				{
+					"slug": "ink-600",
+					"name": "Ink 600",
+					"color": "#5C6159"
+				},
+				{
+					"slug": "ink-900",
+					"name": "Ink 900",
+					"color": "#1A1D19"
+				},
+				{
+					"slug": "error",
+					"name": "Error",
+					"color": "#8E1D33"
+				},
+				{
+					"slug": "info",
+					"name": "Info",
+					"color": "#2A5B78"
+				}
+			]
+		},
+		"typography": {
+			"customFontSize": false,
+			"defaultFontSizes": false,
+			"dropCap": false,
+			"fluid": false,
+			"fontFamilies": [
+				{
+					"slug": "display",
+					"name": "Display",
+					"fontFamily": "Gabarito, system-ui, sans-serif"
+				},
+				{
+					"slug": "body",
+					"name": "Body",
+					"fontFamily": "'Source Sans 3', system-ui, sans-serif"
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "d1",
+					"name": "D1",
+					"size": "2.75rem"
+				},
+				{
+					"slug": "d2",
+					"name": "D2",
+					"size": "2rem"
+				},
+				{
+					"slug": "d3",
+					"name": "D3",
+					"size": "1.3125rem"
+				},
+				{
+					"slug": "body",
+					"name": "Body",
+					"size": "1.03125rem"
+				},
+				{
+					"slug": "small",
+					"name": "Small",
+					"size": "0.84375rem"
+				},
+				{
+					"slug": "label",
+					"name": "Label",
+					"size": "0.6875rem"
+				}
+			]
+		},
+		"spacing": {
+			"customSpacingSize": false,
+			"defaultSpacingSizes": false,
+			"spacingSizes": [
+				{
+					"slug": "1",
+					"name": "Space 1",
+					"size": "4px"
+				},
+				{
+					"slug": "2",
+					"name": "Space 2",
+					"size": "8px"
+				},
+				{
+					"slug": "3",
+					"name": "Space 3",
+					"size": "12px"
+				},
+				{
+					"slug": "4",
+					"name": "Space 4",
+					"size": "16px"
+				},
+				{
+					"slug": "5",
+					"name": "Space 5",
+					"size": "24px"
+				},
+				{
+					"slug": "6",
+					"name": "Space 6",
+					"size": "32px"
+				},
+				{
+					"slug": "7",
+					"name": "Space 7",
+					"size": "48px"
+				},
+				{
+					"slug": "8",
+					"name": "Space 8",
+					"size": "64px"
+				}
+			],
+			"units": [
+				"px",
+				"rem",
+				"%"
+			]
+		},
+		"custom": {
+			"brand": {
+				"clay-400": "#D07B4F"
+			},
+			"fontWeight": {
+				"regular": "400",
+				"medium": "500",
+				"semibold": "600",
+				"bold": "700"
+			},
+			"radius": {
+				"sm": "3px",
+				"md": "4px",
+				"pill": "999px"
+			}
+		}
+	}
+}

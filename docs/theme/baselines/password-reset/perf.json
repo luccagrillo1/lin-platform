@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/account/password-reset/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 3533,
+  "cls": 0,
+  "fcpMs": 2071,
+  "tbtMs": 164,
+  "siMs": 2424,
+  "totalBytes": 696806,
+  "requests": 39,
+  "score": 0.86,
+  "samples": [
+    {
+      "score": 0.86,
+      "totalBytes": 697658,
+      "requests": 40,
+      "lcp": 3423.464,
+      "cls": 0,
+      "fcp": 2070.7275,
+      "tbt": 207.0069999999996,
+      "si": 2709.525536800369
+    },
+    {
+      "score": 0.86,
+      "totalBytes": 696806,
+      "requests": 39,
+      "lcp": 3532.9921500000005,
+      "cls": 0,
+      "fcp": 2115.528,
+      "tbt": 177.9400499999997,
+      "si": 2328.033225667846
+    },
+    {
+      "score": 0.86,
+      "totalBytes": 696779,
+      "requests": 39,
+      "lcp": 3537.0896,
+      "cls": 0,
+      "fcp": 2073.677626669801,
+      "tbt": 164,
+      "si": 2713.7797695228983
+    },
+    {
+      "score": 0.89,
+      "totalBytes": 696797,
+      "requests": 39,
+      "lcp": 3411.5175,
+      "cls": 0,
+      "fcp": 2069.6684999999998,
+      "tbt": 112,
+      "si": 2342.4809041393837
+    },
+    {
+      "score": 0.87,
+      "totalBytes": 696815,
+      "requests": 39,
+      "lcp": 3589.786,
+      "cls": 0,
+      "fcp": 2050.5508,
+      "tbt": 152.44720000000007,
+      "si": 2423.858199035707
+    }
+  ]
+}

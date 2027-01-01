@@ -1,0 +1,390 @@
+/*
+ * Home page (templates/home.php). A 1:1 rebuild of the Spectra version.
+ *
+ * This file holds the layout Spectra used to generate and the parts of the
+ * page skin snippets that named the old blocks. The hero glass, the section
+ * motion and the look of the shared quote and "questions" blocks are still in
+ * the page's own custom HTML blocks, which load after this file and win ties.
+ *
+ * Breakpoints are the ones the old page had: 976 and 767 px for layout,
+ * 768 px for the service cards (swipe row below it), 600 px for phones.
+ */
+
+/* Astra sizes .alignfull in vw, which is wider than the page once there's a scrollbar. */
+.lin-page-home .entry-content.lin-home > .alignfull {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.lin-home .lin-home-inner {
+	position: relative;
+	display: flex;
+	box-sizing: border-box;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	max-width: 1140px;
+	margin: 0 auto;
+}
+
+.lin-home .lin-home-inner > * {
+	position: relative;
+	width: 100%;
+	min-width: 0;
+}
+
+.lin-home .lin-home-inner .wp-block-buttons {
+	margin: 0;
+}
+
+.lin-home .lin-home-inner :is(.wp-block-button, .wp-block-button__link) {
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+
+/* Shortcode output: undo the block gap WordPress adds inside groups. */
+.lin-home .lin-home-vendors__logos > .lis-pv-ticker,
+.lin-home .lin-home-brief .lis-brief-card {
+	margin-top: 0;
+}
+
+.lin-home :is(.lin-home-services__head, .lin-home-card, .lin-home-about__copy) :is(h2, h3, p) {
+	overflow-wrap: anywhere;
+}
+
+/* Hero. The photo is set on the block, its smaller copies in the page's sheet CSS. */
+.lin-home > .lin-home-hero {
+	position: relative;
+	display: flex;
+	padding: 0;
+	background-repeat: no-repeat;
+}
+
+.lin-home-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.lin-home .lin-home-hero > .lin-home-inner {
+	gap: 20px;
+}
+
+.lin-home .lin-home-hero .lin-home-hero__desc {
+	width: auto;
+	text-align: center;
+}
+
+/* Edge light on the hero glass */
+.lin-home .lin-home-hero > .lin-home-inner::before {
+	border: 1px solid transparent !important;
+	background:
+		linear-gradient(115deg, rgba(255, 255, 255, .06) 0%, rgba(255, 255, 255, 0) 45%) padding-box,
+		linear-gradient(rgba(22, 40, 31, .24), rgba(22, 40, 31, .24)) padding-box,
+		linear-gradient(135deg, rgba(255, 255, 255, .60) 0%, rgba(255, 255, 255, .14) 35%, rgba(255, 255, 255, .06) 55%, rgba(255, 255, 255, .22) 85%, rgba(255, 255, 255, .50) 100%) border-box !important;
+}
+
+/* Services */
+.lin-home > .lin-home-services {
+	padding: 100px 40px;
+}
+
+.lin-home .lin-home-services__head {
+	text-align: center;
+}
+
+.lin-home .lin-home-services__title {
+	margin: 0 0 15px;
+	font-size: 40px;
+	letter-spacing: -2px;
+}
+
+.lin-home .lin-home-services__lead {
+	margin: 0 0 15px;
+}
+
+.lin-home .lin-home-cards {
+	display: flex;
+	box-sizing: border-box;
+	align-items: stretch;
+	justify-content: center;
+	gap: 10px;
+	padding: 10px;
+	margin: 10px 0 0;
+}
+
+.lin-home .lin-home-card {
+	position: relative;
+	box-sizing: border-box;
+	align-items: center;
+	width: 100%;
+	max-width: 33%;
+	margin: 0;
+}
+
+.lin-home .lin-home-card > * {
+	width: 100%;
+}
+
+.lin-home .lin-home-card .wp-block-image {
+	aspect-ratio: 4 / 3; /* holds the space if a photo is missing */
+	overflow: hidden;
+	margin: 0 0 20px;
+}
+
+.lin-home .lin-home-card .wp-block-image img {
+	display: block;
+}
+
+.lin-home .lin-home-card h3 {
+	margin: 0 0 10px;
+	color: var(--wp--preset--color--pine-700);
+}
+
+.lin-home .lin-home-card p {
+	margin: 0 0 40px;
+	color: var(--wp--preset--color--ink-900);
+}
+
+.lin-page-home .lin-home .lin-home-card .wp-block-button__link {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	min-height: 40px;
+	padding: 0 16px !important;
+	border: 1px solid var(--wp--preset--color--line) !important;
+	border-radius: 6px !important;
+	background: linear-gradient(180deg, var(--wp--preset--color--surface) 0%, var(--wp--preset--color--canvas) 100%) !important;
+	box-shadow: inset 0 1px 0 var(--wp--preset--color--surface), 0 1px 2px rgba(22, 40, 31, .06) !important;
+	color: var(--wp--preset--color--pine-700) !important;
+	font-size: 15px !important;
+	text-decoration: none !important;
+	transition: background .15s ease, border-color .15s ease;
+}
+
+.lin-page-home .lin-home .lin-home-card .wp-block-button__link::after {
+	content: "";
+	flex: none;
+	width: 12px !important;
+	height: 12px !important;
+	background: var(--wp--preset--color--pine-900);
+	-webkit-mask: var(--lin-home-chevron) center / contain no-repeat;
+	mask: var(--lin-home-chevron) center / contain no-repeat;
+}
+
+.lin-home-cards {
+	--lin-home-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M96 480c-8.188 0-16.38-3.125-22.62-9.375c-12.5-12.5-12.5-32.75 0-45.25L242.8 256L73.38 86.63c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0l192 192c12.5 12.5 12.5 32.75 0 45.25l-192 192C112.4 476.9 104.2 480 96 480z'/%3E%3C/svg%3E");
+}
+
+.lin-page-home .lin-home .lin-home-card .wp-block-button__link:focus-visible {
+	border-color: var(--wp--preset--color--pine-200) !important;
+	background: linear-gradient(180deg, rgba(255, 255, 255, .95) 0%, var(--wp--preset--color--pine-100) 100%) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.lin-page-home .lin-home .lin-home-card .wp-block-button__link:hover {
+		border-color: var(--wp--preset--color--pine-200) !important;
+		background: linear-gradient(180deg, rgba(255, 255, 255, .95) 0%, var(--wp--preset--color--pine-100) 100%) !important;
+	}
+}
+
+@media (hover: none) {
+	.lin-page-home .lin-home .lin-home-card .wp-block-button__link:hover::after {
+		transform: none;
+	}
+}
+
+/* Vendor showcase */
+.lin-home > .lin-home-vendors {
+	padding: 100px 40px;
+	border-color: var(--wp--preset--color--ink-600);
+}
+
+.lin-home .lin-home-vendors > .lin-home-inner {
+	gap: 20px;
+}
+
+.lin-home .lin-home-vendors .lis-pv-heading {
+	color: var(--wp--preset--color--pine-900) !important;
+	font-family: "Gabarito", sans-serif !important;
+	font-size: clamp(26px, 3vw, 34px) !important;
+	font-weight: 600 !important;
+	letter-spacing: -.02em;
+}
+
+.lin-home .lin-home-vendors__logos {
+	box-sizing: border-box;
+	padding: 30px 0 0;
+	margin: 0;
+}
+
+.lin-home .lin-home-vendors .lis-pv-ticker {
+	-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+	mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+/* About */
+.lin-home > .lin-home-about {
+	padding: 100px 0;
+	background-color: var(--wp--preset--color--canvas);
+}
+
+.lin-home .lin-home-about > .lin-home-inner {
+	display: grid;
+	grid-template-columns: minmax(1px, 60%) minmax(1px, 40%);
+	align-items: center;
+	justify-content: stretch;
+}
+
+.lin-home .lin-home-about__copy {
+	box-sizing: border-box;
+	padding: 0 250px 0 25px;
+	margin: 0;
+}
+
+.lin-home .lin-home-about__kicker {
+	margin: 0 0 10px;
+	font-size: 12px;
+	text-transform: uppercase;
+}
+
+.lin-home .lin-home-about__title {
+	margin: 0 0 35px;
+	font-size: 40px;
+	line-height: 44px;
+	letter-spacing: -2px;
+}
+
+.lin-home .lin-home-about__text {
+	margin: 0 0 40px;
+}
+
+.lin-home .lin-home-about .lin-home-about__photo {
+	align-self: end;
+	justify-self: start;
+	width: 100%;
+	max-width: none;
+	margin: 26px;
+}
+
+.lin-home .lin-home-about__photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	contain-intrinsic-size: 350px 467px; /* WordPress's 1500 px leaves a hole if the photo is missing */
+}
+
+/* The photo reaches 26 px past its column. Where that would leave the page and
+   make it scroll sideways, it stays inside. */
+@media (min-width: 977px) and (max-width: 1191px) {
+	.lin-home .lin-home-about .lin-home-about__photo {
+		margin-right: 0;
+		margin-left: 0;
+	}
+}
+
+/* Sandpoint Brief */
+.lin-home > .lin-home-brief {
+	padding: 100px 40px;
+}
+
+@media (max-width: 976px) {
+	.lin-home > .lin-home-hero {
+		padding-top: 70px;
+	}
+
+	.lin-home .lin-home-hero > .lin-home-inner {
+		gap: 0;
+	}
+
+	.lin-home > .lin-home-services {
+		padding: 80px 20px 50px;
+	}
+
+	.lin-home .lin-home-services__title {
+		margin-bottom: 0;
+	}
+
+	.lin-home > .lin-home-vendors,
+	.lin-home > .lin-home-brief {
+		padding: 80px 32px;
+	}
+
+	.lin-home .lin-home-vendors > .lin-home-inner {
+		gap: 40px;
+	}
+
+	.lin-home > .lin-home-about {
+		padding: 70px 20px;
+	}
+
+	.lin-home .lin-home-about > .lin-home-inner {
+		grid-template-columns: minmax(1px, 1fr) minmax(1px, 1fr);
+		align-items: stretch;
+		column-gap: 35px;
+	}
+
+	.lin-home .lin-home-about__copy {
+		padding: 0;
+	}
+
+	.lin-home .lin-home-about .lin-home-about__photo {
+		justify-self: end;
+		width: 359px;
+		max-width: 100%;
+		margin: 0;
+	}
+
+	.lin-home .lin-home-about__photo img {
+		height: 435px;
+		object-fit: cover;
+	}
+}
+
+@media (max-width: 767px) {
+	.lin-home > .lin-home-hero {
+		padding-top: 0;
+	}
+
+	.lin-home > .lin-home-services {
+		padding: 50px 20px;
+	}
+
+	.lin-home > .lin-home-vendors,
+	.lin-home > .lin-home-brief {
+		padding: 64px 24px;
+	}
+
+	.lin-home > .lin-home-about {
+		padding: 50px 20px;
+	}
+
+	.lin-home .lin-home-about > .lin-home-inner {
+		grid-template-columns: minmax(1px, 1fr);
+		row-gap: 50px;
+	}
+
+	.lin-home .lin-home-about__title {
+		font-size: 35px;
+	}
+
+	.lin-home .lin-home-about__photo img {
+		height: auto;
+	}
+}
+
+/* Phones: the vendor logos run edge to edge. */
+@media (max-width: 600px) {
+	.lin-home > .lin-home-vendors {
+		padding: 40px 0 44px;
+	}
+
+	.lin-home .lin-home-vendors .lis-pv-heading {
+		padding: 0 20px !important;
+		margin-bottom: 20px !important;
+	}
+}

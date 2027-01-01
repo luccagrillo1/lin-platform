@@ -1,0 +1,45 @@
+{
+  "url": "https://livinginsandpoint.com/?s=best+breakfast+burrito+and+espresso+near+city+beach+open+early+sunday+morning+with+outdoor+seating+dog+friendly+wifi+and+parking+supercalifragilisticexpialidocious-sandpoint-idaho-coffee-roasters",
+  "runs": 3,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 2145,
+  "cls": 0.0329,
+  "fcpMs": 2145,
+  "tbtMs": 21,
+  "siMs": 2145,
+  "totalBytes": 1126937,
+  "requests": 87,
+  "score": 0.97,
+  "samples": [
+    {
+      "score": 0.95,
+      "totalBytes": 1127716,
+      "requests": 87,
+      "lcp": 2337.1706999999997,
+      "cls": 0.03038857201859655,
+      "fcp": 2337.1706999999997,
+      "tbt": 20,
+      "si": 3155.139683838589
+    },
+    {
+      "score": 0.97,
+      "totalBytes": 1126925,
+      "requests": 87,
+      "lcp": 2144.9582000000005,
+      "cls": 0.032917014218682095,
+      "fcp": 2144.9582000000005,
+      "tbt": 20.5,
+      "si": 2144.9582000000005
+    },
+    {
+      "score": 0.97,
+      "totalBytes": 1126937,
+      "requests": 87,
+      "lcp": 2144.4511999999995,
+      "cls": 0.032917014218682095,
+      "fcp": 2144.4511999999995,
+      "tbt": 22,
+      "si": 2144.4511999999995
+    }
+  ]
+}

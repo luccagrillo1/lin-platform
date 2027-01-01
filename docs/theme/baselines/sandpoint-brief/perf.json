@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/all-posts/latest-from-living-in-sandpoint-facebook/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 2119,
+  "cls": 0.0049,
+  "fcpMs": 2087,
+  "tbtMs": 107,
+  "siMs": 2087,
+  "totalBytes": 740176,
+  "requests": 42,
+  "score": 0.96,
+  "samples": [
+    {
+      "score": 0.94,
+      "totalBytes": 741133,
+      "requests": 43,
+      "lcp": 2132.232,
+      "cls": 0.004889428205481076,
+      "fcp": 2132.232,
+      "tbt": 185.07349999999997,
+      "si": 2132.232
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 740176,
+      "requests": 42,
+      "lcp": 2118.8296,
+      "cls": 0.004889428205481076,
+      "fcp": 2118.8296,
+      "tbt": 128,
+      "si": 2118.8296
+    },
+    {
+      "score": 0.97,
+      "totalBytes": 740161,
+      "requests": 42,
+      "lcp": 2069.7428,
+      "cls": 0.003384735244751419,
+      "fcp": 2069.7428,
+      "tbt": 106.99155000000019,
+      "si": 2069.7428
+    },
+    {
+      "score": 0.86,
+      "totalBytes": 740200,
+      "requests": 42,
+      "lcp": 3937.3500999999997,
+      "cls": 0.006226345147308848,
+      "fcp": 2075.5078,
+      "tbt": 87.5,
+      "si": 2075.5078
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 740146,
+      "requests": 42,
+      "lcp": 2087.3301,
+      "cls": 0.004889428205481076,
+      "fcp": 2087.3301,
+      "tbt": 98.93494999999984,
+      "si": 2087.3301
+    }
+  ]
+}

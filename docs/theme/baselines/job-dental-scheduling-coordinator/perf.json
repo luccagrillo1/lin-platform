@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/jobs/dental-scheduling-coordinator/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 2027,
+  "cls": 0.0025,
+  "fcpMs": 2027,
+  "tbtMs": 127,
+  "siMs": 2027,
+  "totalBytes": 968897,
+  "requests": 47,
+  "score": 0.96,
+  "samples": [
+    {
+      "score": 0.96,
+      "totalBytes": 968174,
+      "requests": 48,
+      "lcp": 2098.2141599999995,
+      "cls": 0.0025011750583427456,
+      "fcp": 2098.2141599999995,
+      "tbt": 142.5,
+      "si": 2098.2141599999995
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 968948,
+      "requests": 47,
+      "lcp": 2025.7187,
+      "cls": 0.003629454406806394,
+      "fcp": 2025.7187,
+      "tbt": 126.5,
+      "si": 2025.7187
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 968897,
+      "requests": 47,
+      "lcp": 2027.3790999999997,
+      "cls": 0.0025011750583427456,
+      "fcp": 2027.3790999999997,
+      "tbt": 135,
+      "si": 2027.3790999999997
+    },
+    {
+      "score": 0.97,
+      "totalBytes": 968897,
+      "requests": 47,
+      "lcp": 2029.5352000000003,
+      "cls": 0.003629454406806394,
+      "fcp": 2029.5352000000003,
+      "tbt": 90.5,
+      "si": 2029.5352000000003
+    },
+    {
+      "score": 0.97,
+      "totalBytes": 968894,
+      "requests": 47,
+      "lcp": 2018.4441999999995,
+      "cls": 0.0025011750583427456,
+      "fcp": 2018.4441999999995,
+      "tbt": 111.5,
+      "si": 2018.4441999999995
+    }
+  ]
+}

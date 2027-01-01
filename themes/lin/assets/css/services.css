@@ -1,0 +1,350 @@
+/*
+ * Services page (templates/services.php). A 1:1 rebuild of the Spectra version.
+ * Breakpoints are the ones the old page had: 976 and 767 px for layout,
+ * 921 and 544 px for headings.
+ */
+
+/* Sections run edge to edge, so the page drops Astra's side padding. */
+.lin-page-services .site-content > .ast-container {
+	max-width: none;
+	padding: 0;
+}
+
+/* Astra sizes .alignfull in vw, which is wider than the page once there's a scrollbar. */
+.lin-page-services .entry-content.lin-services > .alignfull {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.lin-services .lin-services-inner {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1140px;
+	margin: 0 auto;
+}
+
+.lin-services :is(h1, h2, h3, p) {
+	overflow-wrap: anywhere;
+}
+
+/* White buttons, on the cards and on the band */
+.lin-services .lin-services-inner .wp-block-button__link {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: auto;
+	min-height: 48px;
+	padding: 0 28px;
+	border: 0;
+	background: var(--wp--preset--color--canvas);
+	color: var(--wp--preset--color--pine-900);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1;
+	text-align: left;
+	transition: background-color .15s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.lin-services .lin-services-inner .wp-block-button__link:hover {
+		background: var(--wp--preset--color--pine-100);
+	}
+}
+
+/* Heading and lead */
+.lin-services > .lin-services-explore {
+	padding: 100px 40px;
+	background: var(--wp--preset--color--canvas);
+}
+
+.lin-services .lin-services-intro {
+	box-sizing: border-box;
+	padding: 0 15%;
+	margin: 0 0 72px;
+	text-align: center;
+}
+
+.lin-services .lin-services-intro h1 {
+	margin: 0 0 20px;
+	color: var(--wp--preset--color--pine-900);
+	font-size: clamp(32px, 4vw, 44px);
+	line-height: 1.4;
+	letter-spacing: -.025em;
+}
+
+.lin-services .lin-services-intro p {
+	max-width: 56ch;
+	margin: 0 auto;
+	color: var(--wp--preset--color--ink-600);
+	font-size: 17px;
+}
+
+/* Cards */
+.lin-services .lin-services-cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+	margin: 0;
+}
+
+.lin-services .lin-services-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	min-width: 0;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 12px;
+	background: var(--wp--preset--color--pine-700);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 2px rgba(22, 40, 31, .08), 0 10px 28px rgba(22, 40, 31, .12);
+	transition: transform .2s, box-shadow .2s;
+}
+
+.lin-services .lin-services-card--soon {
+	opacity: .78;
+}
+
+.lin-services .lin-services-card figure {
+	max-width: 100%;
+	margin: 0;
+}
+
+.lin-services .lin-services-card img {
+	display: block;
+	width: 384px;
+	max-width: 100%;
+	height: 288px;
+	object-fit: cover;
+}
+
+.lin-services .lin-services-card--soon img {
+	filter: saturate(.6);
+}
+
+.lin-services .lin-services-card h3 {
+	margin: 32px 32px 0;
+	color: var(--wp--preset--color--canvas);
+	font-size: 36px;
+	line-height: 1.3;
+	letter-spacing: -.02em;
+}
+
+.lin-services .lin-services-card--soon h3 {
+	margin-bottom: 16px;
+	font-size: 32px;
+}
+
+.lin-services .lin-services-card p {
+	margin: 16px 32px 0;
+	color: rgba(251, 250, 246, .82);
+	text-wrap: balance;
+}
+
+.lin-services .lin-services-card .wp-block-buttons {
+	margin: 28px 32px 32px;
+}
+
+.lin-services .lin-services-card .wp-block-button__link {
+	min-height: 44px;
+	padding: 0 20px;
+	font-size: 15px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.lin-services .lin-services-card:hover {
+		transform: translateY(-3px);
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 2px 4px rgba(22, 40, 31, .1), 0 16px 38px rgba(22, 40, 31, .18);
+	}
+
+	.lin-services .lin-services-card--soon:hover {
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lin-services .lin-services-card {
+		transition: none;
+	}
+
+	.lin-services .lin-services-card:hover {
+		transform: none;
+	}
+}
+
+/* Join band. The photo is set on the block; this adds the tint and grain. */
+.lin-services > .lin-services-join {
+	position: relative;
+	isolation: isolate;
+	padding: 100px 40px;
+	background-color: var(--wp--preset--color--pine-700);
+	background-repeat: no-repeat;
+}
+
+.lin-services-join::before,
+.lin-services-join::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.lin-services-join::before {
+	background: linear-gradient(180deg, rgba(22, 40, 31, .6), rgba(22, 40, 31, .72));
+}
+
+.lin-services-join::after {
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") repeat;
+	background-size: 220px 220px;
+	mix-blend-mode: overlay;
+	opacity: .38;
+}
+
+.lin-services .lin-services-join .lin-services-inner {
+	display: flex;
+	align-items: flex-start;
+	gap: 72px;
+}
+
+.lin-services .lin-services-join .lin-services-inner > * {
+	flex: 1 1 0;
+	min-width: 0;
+	margin: 0;
+}
+
+.lin-services .lin-services-join h2 {
+	color: var(--wp--preset--color--canvas);
+	font-size: 42px;
+	line-height: 1.3;
+	letter-spacing: -.02em;
+}
+
+.lin-services .lin-services-join p {
+	margin: 0 0 20px;
+	color: rgba(251, 250, 246, .88);
+}
+
+.lin-services .lin-services-join .wp-block-buttons {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+}
+
+@media (max-width: 976px) {
+	.lin-services > .lin-services-explore,
+	.lin-services > .lin-services-join {
+		padding: 80px 32px;
+	}
+
+	.lin-services .lin-services-intro {
+		padding: 0 8%;
+		margin-bottom: 50px;
+	}
+
+	.lin-services .lin-services-intro h1 {
+		margin-bottom: 16px;
+	}
+
+	.lin-services .lin-services-cards {
+		gap: 20px;
+	}
+
+	.lin-services .lin-services-card img {
+		width: 222px;
+		height: 200px;
+	}
+
+	.lin-services .lin-services-card h3 {
+		margin: 24px 24px 0;
+	}
+
+	.lin-services .lin-services-card--soon h3 {
+		margin-bottom: 16px;
+	}
+
+	.lin-services .lin-services-card p {
+		margin: 16px 24px 0;
+	}
+
+	.lin-services .lin-services-card .wp-block-buttons {
+		margin-top: 24px;
+	}
+
+	.lin-services .lin-services-join .lin-services-inner {
+		gap: 48px;
+	}
+
+	.lin-services .lin-services-join .wp-block-buttons {
+		justify-content: center;
+	}
+}
+
+@media (max-width: 921px) {
+	.lin-services .lin-services-card:not(.lin-services-card--soon) h3 {
+		font-size: 26px;
+	}
+
+	.lin-services .lin-services-join h2 {
+		font-size: 32px;
+	}
+}
+
+@media (max-width: 767px) {
+	.lin-services > .lin-services-explore,
+	.lin-services > .lin-services-join {
+		padding: 64px 24px;
+	}
+
+	.lin-services .lin-services-intro {
+		padding: 0;
+		margin-bottom: 40px;
+	}
+
+	.lin-services .lin-services-intro h1 {
+		margin-bottom: 12px;
+	}
+
+	.lin-services .lin-services-cards {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 30px;
+	}
+
+	.lin-services .lin-services-card img {
+		width: 600px;
+	}
+
+	.lin-services .lin-services-card--soon h3 {
+		margin-bottom: 12px;
+	}
+
+	.lin-services .lin-services-card p {
+		margin-top: 12px;
+	}
+
+	.lin-services .lin-services-card .wp-block-buttons {
+		margin-top: 20px;
+	}
+
+	.lin-services .lin-services-join .lin-services-inner {
+		display: block;
+	}
+
+	.lin-services .lin-services-join .lin-services-inner > h2 {
+		margin-bottom: 28px;
+	}
+}
+
+@media (max-width: 544px) {
+	.lin-services .lin-services-card:not(.lin-services-card--soon) h3 {
+		font-size: 22px;
+	}
+
+	.lin-services .lin-services-join h2 {
+		font-size: 28px;
+	}
+}

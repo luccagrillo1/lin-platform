@@ -1,0 +1,165 @@
+/*
+ * Single real-estate listings (plugins/lis-directory/templates/single-real-estate.php,
+ * inc/real-estate-listings.php).
+ *
+ * The plugin's listings.css and directory-skin.css draw these pages. Astra's
+ * CSS still fills a few gaps, listed below with Astra's values, so the page
+ * keeps its look when Astra's CSS is gone. While Astra is the parent both
+ * apply and agree. No Code Snippet styles this content (directory-skin.css
+ * already carries those rules).
+ *
+ * Every selector starts with :where(), so each rule weighs exactly what
+ * Astra's own rule weighs (`p`, `a:hover`, `button`), and this file loads
+ * after listings.css, as Astra's does. The plugin's rules that beat Astra
+ * today still beat these. Scoped to body.lin-listing-re.
+ */
+
+/* Box model: Astra's html { box-sizing: border-box } and *, *::before, *::after { box-sizing: inherit }.
+   inherit, not border-box: inside <details> the browser's own slots pass content-box down. */
+:where(body.lin-listing-re .lis-re-single) {
+	box-sizing: border-box;
+}
+
+:where(body.lin-listing-re .lis-re-single) *,
+:where(body.lin-listing-re .lis-re-single) *::before,
+:where(body.lin-listing-re .lis-re-single) *::after {
+	box-sizing: inherit;
+}
+
+/* Text: Astra's reset, then `p { margin-bottom: 0 }`, `dt { font-weight: 600 }`, heading line-height */
+:where(body.lin-listing-re .lis-re-single) p {
+	margin: 0;
+}
+
+:where(body.lin-listing-re .lis-re-single) h1,
+:where(body.lin-listing-re .lis-re-single) h2 {
+	clear: both;
+}
+
+:where(body.lin-listing-re .lis-re-single) h2 {
+	line-height: 1.3em;
+}
+
+:where(body.lin-listing-re .lis-re-single) dt {
+	font-weight: 600;
+}
+
+/* Media */
+:where(body.lin-listing-re .lis-re-single) img {
+	max-width: 100%;
+	height: auto;
+	border: 0;
+	vertical-align: middle;
+}
+
+:where(body.lin-listing-re .lis-re-single) iframe {
+	max-width: 100%;
+}
+
+/* Links: Astra's link colours (global colours 0 and 1) and focus ring */
+:where(body.lin-listing-re .lis-re-single) a {
+	color: var(--lis-pine-700, #2c5240);
+	background-color: transparent;
+	text-decoration: none;
+	transition: all .2s linear;
+}
+
+:where(body.lin-listing-re .lis-re-single) a:hover,
+:where(body.lin-listing-re .lis-re-single) a:focus {
+	color: var(--lis-pine-900, #16281f);
+}
+
+:where(body.lin-listing-re .lis-re-single) a:focus {
+	outline: thin dotted;
+}
+
+:where(body.lin-listing-re .lis-re-single) a:hover,
+:where(body.lin-listing-re .lis-re-single) a:active {
+	outline: 0;
+}
+
+:where(body.lin-listing-re .lis-re-single) a:focus-visible {
+	outline-style: dotted;
+	outline-color: inherit;
+	outline-width: thin;
+}
+
+/* Buttons: Share, and Submit Report (signed in). Astra's button style */
+:where(body.lin-listing-re .lis-re-single) button {
+	margin: 0;
+	padding: 17px 40px;
+	border: 2px solid var(--lis-pine-900, #16281f);
+	border-radius: 4px;
+	background-color: var(--lis-pine-900, #16281f);
+	color: var(--lis-surface, #fff);
+	font-family: inherit;
+	font-size: .875rem;
+	font-weight: 600;
+	line-height: 1em;
+	text-transform: none;
+	vertical-align: baseline;
+	cursor: pointer;
+	-webkit-appearance: button;
+	appearance: button;
+}
+
+:where(body.lin-listing-re .lis-re-single) button:hover,
+:where(body.lin-listing-re .lis-re-single) button:focus {
+	border-color: var(--lis-surface, #fff);
+	background-color: var(--lis-pine-900, #16281f);
+	color: var(--lis-surface, #fff);
+}
+
+:where(body.lin-listing-re .lis-re-single) button:focus,
+:where(body.lin-listing-re .lis-re-single) button:active {
+	outline: 0;
+}
+
+/* Astra's tablet rules: smaller padding, and its later body/button rule puts the size back to 1rem */
+@media (max-width: 921px) {
+	:where(body.lin-listing-re .lis-re-single) button {
+		padding: 16px 32px;
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 544px) {
+	:where(body.lin-listing-re .lis-re-single) button {
+		padding: 15px 28px;
+	}
+}
+
+/* Report form field (signed in): Astra's text field */
+:where(body.lin-listing-re .lis-re-single) textarea {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding: .75em;
+	overflow: auto;
+	border: 1px solid var(--lis-pine-100, #e4ebe4);
+	border-radius: 2px;
+	background: #fafafa;
+	box-shadow: none;
+	color: #666;
+	font-family: "Source Sans 3", sans-serif;
+	font-size: 1rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.7em;
+	vertical-align: baseline;
+	transition: all .2s linear;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+:where(body.lin-listing-re .lis-re-single) textarea:focus {
+	border-width: thin;
+	border-style: dotted;
+	border-color: inherit;
+	background-color: #fff;
+	box-shadow: none;
+	color: #111;
+	outline-style: unset;
+	outline-color: inherit;
+	outline-width: thin;
+}

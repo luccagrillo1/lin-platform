@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/post-job-opening/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 3309,
+  "cls": 0.0022,
+  "fcpMs": 2124,
+  "tbtMs": 197,
+  "siMs": 2124,
+  "totalBytes": 713189,
+  "requests": 41,
+  "score": 0.87,
+  "samples": [
+    {
+      "score": 0.85,
+      "totalBytes": 713959,
+      "requests": 42,
+      "lcp": 3471.132,
+      "cls": 0.0022339555462907875,
+      "fcp": 2148.9,
+      "tbt": 213.8209999999999,
+      "si": 2148.9
+    },
+    {
+      "score": 0.87,
+      "totalBytes": 713178,
+      "requests": 41,
+      "lcp": 3558.6309,
+      "cls": 0.0022339555462907875,
+      "fcp": 2119.387288937648,
+      "tbt": 152.38724999999977,
+      "si": 2119.387288937648
+    },
+    {
+      "score": 0.87,
+      "totalBytes": 713189,
+      "requests": 41,
+      "lcp": 3305.7559,
+      "cls": 0.0022339555462907875,
+      "fcp": 2084.7128000000002,
+      "tbt": 196.89529999999968,
+      "si": 2084.7128000000002
+    },
+    {
+      "score": 0.83,
+      "totalBytes": 713198,
+      "requests": 41,
+      "lcp": 3308.6697,
+      "cls": 0.0022339555462907875,
+      "fcp": 2155.5940000000005,
+      "tbt": 316,
+      "si": 2155.5940000000005
+    },
+    {
+      "score": 0.88,
+      "totalBytes": 713171,
+      "requests": 41,
+      "lcp": 3306.9378,
+      "cls": 0.00249198425563278,
+      "fcp": 2123.8062,
+      "tbt": 179.83830000000034,
+      "si": 2123.8062
+    }
+  ]
+}

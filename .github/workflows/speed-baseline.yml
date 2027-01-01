@@ -1,0 +1,55 @@
+# Re-capture the production speed baselines on the CI runner (decision 2026-12-23).
+# Runs on a push to the `speed-baseline` branch (manual dispatch needs the file on main). HTTPS GET of production pages with Lighthouse (capture.mjs
+# --perf-only); writes nothing anywhere. The new perf.json files come out as
+# this run's artifact; a person copies them into docs/theme/baselines/<slug>/
+# and commits them, so the staging check (speed.yml) compares Linux with Linux.
+name: speed-baseline
+
+on:
+  push:
+    branches: [ speed-baseline ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: tests/baseline
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tests/baseline/package-lock.json
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Lighthouse each production page
+        run: |
+          set -uo pipefail
+          prod=https://livinginsandpoint.com
+          fail=0
+          for row in $(node -p "require('./speed-pages.json').pages.map(p => p.slug + '|' + p.path).join(' ')"); do
+            slug=${row%%|*}; path=${row#*|}
+            echo "::group::$slug"
+            node capture.mjs "$prod$path" --out "out/$slug" --perf-only --lh-runs 5 || { fail=1; echo "::error::$slug capture failed"; }
+            echo "::endgroup::"
+          done
+          exit $fail
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: speed-baseline
+          path: tests/baseline/out/
+          retention-days: 30
+          if-no-files-found: ignore

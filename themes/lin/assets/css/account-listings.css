@@ -1,0 +1,16 @@
+/*
+ * My Listings (templates/account-listings.php). Only the "Add Listing" button is
+ * styled here: the tabs are a shared block and the list is LIS Directory's.
+ */
+
+.lin-account-listings > .lin-account-add {
+	display: flex;
+	margin-top: 0;
+	margin-bottom: 24px;
+}
+
+@media (max-width: 976px) {
+	.lin-account-listings > .lin-account-add {
+		justify-content: center;
+	}
+}

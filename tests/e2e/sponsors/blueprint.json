@@ -1,0 +1,13 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/wp-admin/",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"steps": [
+		{ "step": "setSiteOptions", "options": { "permalink_structure": "/%postname%/" } },
+		{ "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }, "options": { "activate": true } },
+		{ "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "wp-user-manager" }, "options": { "activate": true } },
+		{ "step": "activatePlugin", "pluginPath": "lis-directory/lis-directory.php" },
+		{ "step": "activatePlugin", "pluginPath": "lis-events/lis-events.php" },
+		{ "step": "login", "username": "admin", "password": "password" }
+	]
+}

@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/history/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 5655,
+  "cls": 0.0257,
+  "fcpMs": 2108,
+  "tbtMs": 183,
+  "siMs": 2152,
+  "totalBytes": 1237773,
+  "requests": 36,
+  "score": 0.74,
+  "samples": [
+    {
+      "score": 0.71,
+      "totalBytes": 1238552,
+      "requests": 37,
+      "lcp": 6574.465499999998,
+      "cls": 0.025740796985290755,
+      "fcp": 2168.5,
+      "tbt": 216,
+      "si": 2168.5
+    },
+    {
+      "score": 0.73,
+      "totalBytes": 1237773,
+      "requests": 36,
+      "lcp": 6234.01055,
+      "cls": 0.02506280789844181,
+      "fcp": 2107.7563,
+      "tbt": 182.50000000000045,
+      "si": 2719.2868479185563
+    },
+    {
+      "score": 0.76,
+      "totalBytes": 1237750,
+      "requests": 36,
+      "lcp": 5575.647800000001,
+      "cls": 0.028090166518419935,
+      "fcp": 2056.2534000000005,
+      "tbt": 152,
+      "si": 2056.2534000000005
+    },
+    {
+      "score": 0.76,
+      "totalBytes": 1237931,
+      "requests": 36,
+      "lcp": 5654.784500000001,
+      "cls": 0.025740796985290755,
+      "fcp": 2080.2772,
+      "tbt": 157.5,
+      "si": 2080.2772
+    },
+    {
+      "score": 0.74,
+      "totalBytes": 1237769,
+      "requests": 36,
+      "lcp": 5652.0131,
+      "cls": 0.025740796985290755,
+      "fcp": 2152.4371,
+      "tbt": 187,
+      "si": 2152.4371
+    }
+  ]
+}

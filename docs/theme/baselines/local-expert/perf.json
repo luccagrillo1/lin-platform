@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/services/real-estate/local-expert-steve-holly/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 5948,
+  "cls": 0.0026,
+  "fcpMs": 2132,
+  "tbtMs": 136,
+  "siMs": 2139,
+  "totalBytes": 1199531,
+  "requests": 43,
+  "score": 0.75,
+  "samples": [
+    {
+      "score": 0.75,
+      "totalBytes": 1200368,
+      "requests": 44,
+      "lcp": 6205.070999999999,
+      "cls": 0.002567224917170726,
+      "fcp": 2171.0485,
+      "tbt": 114.95950000000039,
+      "si": 2171.0485
+    },
+    {
+      "score": 0.75,
+      "totalBytes": 1199564,
+      "requests": 43,
+      "lcp": 6009.3538,
+      "cls": 0.002567224917170726,
+      "fcp": 2132.3453000000004,
+      "tbt": 96.50000000000045,
+      "si": 2450.087942348677
+    },
+    {
+      "score": 0.83,
+      "totalBytes": 1199523,
+      "requests": 43,
+      "lcp": 4250.41365,
+      "cls": 0.0032832011359812,
+      "fcp": 2088.8802000000005,
+      "tbt": 136.06394999999975,
+      "si": 2088.8802000000005
+    },
+    {
+      "score": 0.75,
+      "totalBytes": 1199523,
+      "requests": 43,
+      "lcp": 5948.18405,
+      "cls": 0.002567224917170726,
+      "fcp": 2099.6869,
+      "tbt": 144.37670000000026,
+      "si": 2099.6869
+    },
+    {
+      "score": 0.82,
+      "totalBytes": 1199531,
+      "requests": 43,
+      "lcp": 4234.0447,
+      "cls": 0.002567224917170726,
+      "fcp": 2139.1295,
+      "tbt": 149,
+      "si": 2139.1295
+    }
+  ]
+}

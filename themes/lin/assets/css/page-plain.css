@@ -1,0 +1,11 @@
+/*
+ * Plain pages (templates/page-plain.php): Terms, Privacy, Security, Refund,
+ * Data deletion, Sitemap and Vendor Showcase.
+ *
+ * No rules yet, on purpose. The template prints Astra's page.php markup, so
+ * Astra's CSS still lays these pages out exactly as before, and the Vendor
+ * Showcase logos keep Snippet #44's .lis-pv-* rules (they don't depend on the
+ * page or its template). This file exists so inc/templates.php loads the shared
+ * .lin-page phone-tap rules here too. Page rules go here when Astra's base CSS
+ * moves into lin (plan §8, step 2).
+ */

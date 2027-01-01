@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/services/real-estate/list-a-property/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 3607,
+  "cls": 0.0026,
+  "fcpMs": 2242,
+  "tbtMs": 191,
+  "siMs": 2243,
+  "totalBytes": 731198,
+  "requests": 43,
+  "score": 0.85,
+  "samples": [
+    {
+      "score": 0.86,
+      "totalBytes": 731969,
+      "requests": 43,
+      "lcp": 3473.6779999999994,
+      "cls": 0,
+      "fcp": 2241.9404999999997,
+      "tbt": 164.1244999999999,
+      "si": 3106.571087938066
+    },
+    {
+      "score": 0.85,
+      "totalBytes": 731162,
+      "requests": 43,
+      "lcp": 3606.6783000000005,
+      "cls": 0.002567224917170726,
+      "fcp": 2283.0612,
+      "tbt": 191.27765000000045,
+      "si": 2283.0612
+    },
+    {
+      "score": 0.81,
+      "totalBytes": 731195,
+      "requests": 43,
+      "lcp": 4172.262000000001,
+      "cls": 0.002567224917170726,
+      "fcp": 2242.5604,
+      "tbt": 176.35030000000006,
+      "si": 2242.5604
+    },
+    {
+      "score": 0.86,
+      "totalBytes": 731198,
+      "requests": 43,
+      "lcp": 3458.5771999999997,
+      "cls": 0.002567224917170726,
+      "fcp": 2232.6,
+      "tbt": 203.95209999999997,
+      "si": 2232.6
+    },
+    {
+      "score": 0.81,
+      "totalBytes": 731198,
+      "requests": 43,
+      "lcp": 4153.0548499999995,
+      "cls": 0.002567224917170726,
+      "fcp": 2233.7180000000003,
+      "tbt": 207,
+      "si": 2233.7180000000003
+    }
+  ]
+}

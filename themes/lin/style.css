@@ -1,0 +1,16 @@
+/*
+Theme Name:   Living in Network
+Description:  Hybrid theme for Living in Network sites: classic PHP templates plus a theme.json generated from Design System v2.0. Child of Astra until every page has moved.
+Author:       Lucca Grillo
+Template:     astra
+Version:      0.3.10
+Requires at least: 6.6
+Requires PHP: 8.1
+Text Domain:  lin
+Update URI:   false
+*/
+
+/*
+ * Empty on purpose. Pages move one at a time (LIN_Theme_Migration_Plan.md §1),
+ * and each migrated page brings its own CSS. Until then Astra renders everything.
+ */

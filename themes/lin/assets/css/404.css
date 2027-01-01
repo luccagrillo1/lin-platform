@@ -1,0 +1,9 @@
+/*
+ * 404 page (templates/404.php, inc/posts.php).
+ *
+ * No rules yet, on purpose. The template prints Astra's 404 layout 1 markup,
+ * so Astra's CSS still lays the page out exactly as before (no Code Snippet
+ * styles it). While this file has no rules, inc/posts.php doesn't load it, so
+ * the page makes no extra request. Rules go here when Astra's base CSS moves
+ * into lin (plan §8, step 2).
+ */

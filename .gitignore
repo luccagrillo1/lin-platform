@@ -1,0 +1,31 @@
+# Build output and archives: never committed
+*.zip
+build/
+wpcom-artifact/
+node_modules/
+
+# Regenerable graph cache
+graphify-out/
+
+# Secrets: never committed
+.env
+.env.*
+*.secret
+*.pem
+*.key
+*-token.php
+credentials.json
+token.json
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+test-results/
+playwright-report/
+
+# Speed check / capture output
+tests/baseline/out/

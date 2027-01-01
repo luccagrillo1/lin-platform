@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/legal/refund-policy/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 2098,
+  "cls": 0.0165,
+  "fcpMs": 2098,
+  "tbtMs": 111,
+  "siMs": 2098,
+  "totalBytes": 691311,
+  "requests": 33,
+  "score": 0.96,
+  "samples": [
+    {
+      "score": 0.95,
+      "totalBytes": 692122,
+      "requests": 34,
+      "lcp": 2163.7870000000003,
+      "cls": 0.016525159802093563,
+      "fcp": 2163.7870000000003,
+      "tbt": 136.5,
+      "si": 2163.7870000000003
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 691300,
+      "requests": 33,
+      "lcp": 2104.2906000000003,
+      "cls": 0.015243845128173145,
+      "fcp": 2104.2906000000003,
+      "tbt": 93.5,
+      "si": 2104.2906000000003
+    },
+    {
+      "score": 0.97,
+      "totalBytes": 691535,
+      "requests": 33,
+      "lcp": 2078.3341000000005,
+      "cls": 0.016525159802093563,
+      "fcp": 2078.3341000000005,
+      "tbt": 91,
+      "si": 2078.3341000000005
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 691273,
+      "requests": 33,
+      "lcp": 2095.8388,
+      "cls": 0.016525159802093563,
+      "fcp": 2095.8388,
+      "tbt": 111,
+      "si": 2095.8388
+    },
+    {
+      "score": 0.96,
+      "totalBytes": 691311,
+      "requests": 33,
+      "lcp": 2098.0867999999996,
+      "cls": 0.016525159802093563,
+      "fcp": 2098.0867999999996,
+      "tbt": 114.5,
+      "si": 2098.0867999999996
+    }
+  ]
+}

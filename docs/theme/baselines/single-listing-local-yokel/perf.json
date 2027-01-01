@@ -1,0 +1,65 @@
+{
+  "url": "https://livinginsandpoint.com/listings/local-yokel/",
+  "runs": 5,
+  "settings": "lighthouse mobile (simulated throttling), real user agent",
+  "lcpMs": 2178,
+  "cls": 0.0405,
+  "fcpMs": 2178,
+  "tbtMs": 365,
+  "siMs": 2728,
+  "totalBytes": 1419179,
+  "requests": 128,
+  "score": 0.86,
+  "samples": [
+    {
+      "score": 0.86,
+      "totalBytes": 1421817,
+      "requests": 129,
+      "lcp": 2264.8425000000007,
+      "cls": 0.03761868327114183,
+      "fcp": 2264.8425000000007,
+      "tbt": 364.5,
+      "si": 3802.2192557223893
+    },
+    {
+      "score": 0.86,
+      "totalBytes": 1419588,
+      "requests": 128,
+      "lcp": 2172.5893999999994,
+      "cls": 0.04046595616753454,
+      "fcp": 2172.5893999999994,
+      "tbt": 413,
+      "si": 2867.081217210778
+    },
+    {
+      "score": 0.88,
+      "totalBytes": 1419104,
+      "requests": 128,
+      "lcp": 2176.5271,
+      "cls": 0.04046595616753454,
+      "fcp": 2176.5271,
+      "tbt": 357.5,
+      "si": 2728.0738699347867
+    },
+    {
+      "score": 0.88,
+      "totalBytes": 1419149,
+      "requests": 128,
+      "lcp": 2199.6949999999997,
+      "cls": 0.04046595616753454,
+      "fcp": 2199.6949999999997,
+      "tbt": 355,
+      "si": 2597.298509758367
+    },
+    {
+      "score": 0.85,
+      "totalBytes": 1419179,
+      "requests": 128,
+      "lcp": 2178.4406999999997,
+      "cls": 0.04046595616753454,
+      "fcp": 2178.4406999999997,
+      "tbt": 435,
+      "si": 2509.3891824656357
+    }
+  ]
+}
