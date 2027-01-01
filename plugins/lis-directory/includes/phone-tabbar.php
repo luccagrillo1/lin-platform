@@ -8,6 +8,17 @@
  * box. Picked from mockup 38: pill, tabs a, glass 2, hides on scroll.
  * Hidden while typing in a field and on pages with the event form's sticky
  * step buttons (0.70.1). Filter lis_directory_phone_tabbar_enabled turns it off.
+ * Also hidden on the Add Listing wizard, whose Back/Continue row would sit under it
+ * (0.88.7). The space it needs at the end of the page is kept inside the footer
+ * (0.88.7): body is one screen tall here, so padding on body ended mid-page.
+ * Phone audit L1: tab labels are 12 px from 340 px wide (11 px below that, where
+ * "Directory" wouldn't fit six tabs).
+ * The same <style> also fixes Astra's breadcrumb bar on phones (≤600px), since it
+ * prints on every page: each crumb shrinks with an ellipsis instead of the bar
+ * cutting the row off mid-word (L4), and each link's tap area is 44 px tall (M4): it
+ * fills the bar's 10 px top padding (the header above would cover more) and reaches
+ * 21 px below the text.
+ * The row is one flex line there, as the live site's page skin (Code Snippets) already makes it.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -76,16 +87,16 @@ add_action( 'wp_footer', function () {
 <style id="lis-tabbar-css">
 .lis-tabbar,.lis-tabbar-sheet{display:none}
 @media (max-width:767px){
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body:not(.lis-tabbar-off):not(:has(.lis-st-nav,.lis-listing-wizard)) :is(#colophon.lin-footer,#colophon:not(.lin-footer)>:last-child)::after,body:not(.lis-tabbar-off):not(:has(.lis-st-nav,.lis-listing-wizard,#colophon)) #page::after{content:"";display:block;height:calc(84px + env(safe-area-inset-bottom))}
 .lis-tabbar{display:flex;position:fixed;z-index:9990;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:4px 8px;border-radius:999px;background:rgba(36,84,60,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(251,250,246,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 16px 40px -14px rgba(10,20,15,.45);font:600 11px/1.1 'Source Sans 3',system-ui,sans-serif;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .lis-tabbar.is-hidden{transform:translateY(140%)}
 .lis-tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1;min-height:50px;color:rgba(255,255,255,.72)!important;text-decoration:none!important;text-shadow:0 1px 3px rgba(10,20,15,.45);position:relative;-webkit-tap-highlight-color:transparent;letter-spacing:0}
 .lis-tabbar a svg{width:23px;height:23px}
+@media (min-width:340px){.lis-tabbar{font-size:12px}}
 .lis-tabbar a[aria-current]{color:#fff!important}
 .lis-tabbar a[aria-current]::before{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:#D07B4F}
 .lis-tabbar a:active{transform:scale(.94)}
-body:has(.ast-mobile-popup-drawer.active) .lis-tabbar,body:has(.lis-st-nav) .lis-tabbar,body.lis-tabbar-off .lis-tabbar,.lis-tabbar.is-typing{display:none}
-body:has(.lis-st-nav){padding-bottom:0}
+body:has(.ast-mobile-popup-drawer.active) .lis-tabbar,body:has(.lis-st-nav) .lis-tabbar,body:has(.lis-listing-wizard) .lis-tabbar,body.lis-tabbar-off .lis-tabbar,.lis-tabbar.is-typing{display:none}
 body:has(.lis-tabbar) .lis-save-toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 .lis-tabbar-sheet:not([hidden]){display:block;position:fixed;inset:0;z-index:99980}
 .lis-tabbar-sheet-bg{position:absolute;inset:0;background:rgba(10,18,14,.45)}
@@ -98,6 +109,14 @@ body:has(.lis-tabbar) .lis-save-toast{bottom:calc(84px + env(safe-area-inset-bot
 @keyframes lisTabUp{from{transform:translateY(100%)}to{transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.lis-tabbar{transition:none}.lis-tabbar-sheet-panel{animation:none}}
+@media (max-width:600px){
+.ast-breadcrumbs-wrapper .ast-breadcrumbs .trail-items{display:flex;flex-wrap:nowrap;overflow-x:clip;overflow-y:visible}
+.ast-breadcrumbs-wrapper .ast-breadcrumbs .trail-items .trail-item{display:flex;flex:0 1 auto;min-width:0;overflow:visible;white-space:nowrap}
+.ast-breadcrumbs-wrapper .ast-breadcrumbs .trail-items .trail-begin{flex-shrink:0}
+.ast-breadcrumbs-wrapper .ast-breadcrumbs .trail-items .trail-item>a,.ast-breadcrumbs-wrapper .ast-breadcrumbs .trail-items .trail-item>span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ast-breadcrumbs-wrapper .ast-breadcrumbs .trail-items .trail-item>a{padding:10px 0 21px;margin:-10px 0 -21px}
+.ast-breadcrumbs-wrapper .ast-breadcrumbs .trail-items .trail-item::after{flex:none}
+}
 </style>
 <script id="lis-tabbar-js">
 ( function () {

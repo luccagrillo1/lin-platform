@@ -4,7 +4,7 @@ Tags: events, calendar, custom post type
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.28.4
+Stable tag: 1.28.11
 
 Lean custom event calendar for Living in Sandpoint. Built to eventually replace EventON.
 

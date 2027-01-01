@@ -68,8 +68,60 @@ function lis_directory_archive_meta_current() {
 		}
 	} elseif ( is_post_type_archive( 'lis_job' ) ) {
 		$desc = lis_directory_jobs_meta_desc();
+	} elseif ( is_post_type_archive( 'lis_listing' ) ) {
+		$desc = lis_directory_listings_meta_desc();
+	} elseif ( is_tax( 'lis_job_category' ) ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term && '' === trim( (string) get_term_meta( $term->term_id, '_seopress_titles_desc', true ) ) ) {
+			$desc = lis_directory_job_category_meta_desc( $term );
+		}
+	} elseif ( is_category() ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term && '' === trim( (string) get_term_meta( $term->term_id, '_seopress_titles_desc', true ) ) ) {
+			$desc = lis_directory_post_category_meta_desc( $term );
+		}
+	} elseif ( is_singular( 'page' ) ) {
+		$post = get_post();
+		if ( $post && has_shortcode( $post->post_content, 'lis_directory_index' ) && '' === trim( (string) get_post_meta( $post->ID, '_seopress_titles_desc', true ) ) ) {
+			$desc = lis_directory_index_meta_desc();
+		}
 	}
 	return $desc;
+}
+
+/*
+ * More pages our code draws that had no description (SEO audit 2026-12-23, F3):
+ * /listings/, job categories (/job-category/healthcare/), post categories
+ * (/category/sandpoint-brief/, drawn by lin) and the A–Z Index page. Same rule:
+ * a description typed into SEOPress wins, and SEOPress builds og:description
+ * from this one.
+ */
+function lis_directory_listings_meta_desc() {
+	return (string) apply_filters(
+		'lis_directory_listings_meta_desc',
+		'Local businesses in Sandpoint, Idaho: restaurants, shops, trades and services, with hours, phone numbers and directions, in the Living in Sandpoint directory.'
+	);
+}
+
+function lis_directory_job_category_meta_desc( $term ) {
+	$name = html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' );
+	return lis_directory_archive_meta_trim( $name . ' jobs in Sandpoint, Idaho, on the free Living in Sandpoint work board: openings, local gigs and people looking for work.' );
+}
+
+function lis_directory_post_category_meta_desc( $term ) {
+	$own = trim( wp_strip_all_tags( (string) term_description( $term ) ) );
+	if ( '' !== $own ) {
+		return lis_directory_archive_meta_trim( html_entity_decode( $own, ENT_QUOTES, 'UTF-8' ) );
+	}
+	$name = html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' );
+	return lis_directory_archive_meta_trim( $name . ': every post from Living in Sandpoint, news and what\'s going on in Sandpoint, Idaho.' );
+}
+
+function lis_directory_index_meta_desc() {
+	return (string) apply_filters(
+		'lis_directory_index_meta_desc',
+		'Every local business in the Living in Sandpoint directory, A to Z, with addresses and phone numbers. Know the name? Find any Sandpoint business fast.'
+	);
 }
 
 $GLOBALS['lis_directory_archive_meta_done'] = false;
@@ -88,7 +140,7 @@ add_filter( 'seopress_titles_desc', function ( $desc ) {
 } );
 
 add_action( 'wp_head', function () {
-	if ( $GLOBALS['lis_directory_archive_meta_done'] ) {
+	if ( $GLOBALS['lis_directory_archive_meta_done'] || defined( 'SEOPRESS_VERSION' ) ) {
 		return;
 	}
 	$desc = lis_directory_archive_meta_current();

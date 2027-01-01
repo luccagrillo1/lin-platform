@@ -82,8 +82,8 @@ function lis_events_get_meta_schema() {
 		// name, -1 = don't link, otherwise a lis_listing ID. Admin-only.
 		'_lis_venue_listing_id'   => [ 'type' => 'integer', 'sanitize' => 'intval',                  'private' => true ],
 		'_lis_organizer_name'     => [ 'type' => 'string',  'sanitize' => 'sanitize_text_field' ],
-		'_lis_organizer_email'    => [ 'type' => 'string',  'sanitize' => 'sanitize_email' ],
-		'_lis_organizer_phone'    => [ 'type' => 'string',  'sanitize' => 'sanitize_text_field' ],
+		'_lis_organizer_email'    => [ 'type' => 'string',  'sanitize' => 'sanitize_email', 'private' => true ], // On the event page, not in REST (security review #5).
+		'_lis_organizer_phone'    => [ 'type' => 'string',  'sanitize' => 'sanitize_text_field', 'private' => true ], // On the event page, not in REST (security review #5).
 		'_lis_event_url'          => [ 'type' => 'string',  'sanitize' => 'esc_url_raw' ],
 		'_lis_ticket_url'         => [ 'type' => 'string',  'sanitize' => 'esc_url_raw' ],
 		'_lis_price'              => [ 'type' => 'string',  'sanitize' => 'lis_events_sanitize_price' ],

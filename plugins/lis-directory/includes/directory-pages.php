@@ -53,6 +53,33 @@ function lis_directory_v2_body_class( $classes ) {
 }
 add_filter( 'body_class', 'lis_directory_v2_body_class' );
 
+/**
+ * Pages whose shortcode prints its own visible h1 while our CSS hides the
+ * theme's title (.entry-header): the directory pages above and the sponsor
+ * page ([lis_sponsor_offer], sponsor-slot.css). The hidden title was a second
+ * h1 in the HTML (SEO audit 2026-12-23, F4: Sponsor, A–Z, Local Business).
+ */
+function lis_directory_page_hides_theme_title() {
+	$post = get_post();
+	if ( ! is_singular( 'page' ) || ! $post ) {
+		return false;
+	}
+	$content = (string) $post->post_content;
+	return has_shortcode( $content, 'lis_directory_home' )
+		|| has_shortcode( $content, 'lis_directory_index' )
+		|| has_shortcode( $content, 'lis_sponsor_offer' )
+		|| ( has_shortcode( $content, 'lis_listing_grid' ) && false !== strpos( $content, 'layout="photo"' ) );
+}
+
+/**
+ * On those pages the theme prints no title at all, so the visible heading is
+ * the page's one h1. Nothing looks different: the title was display:none.
+ * Astra reads this filter; so does lin's templates/page-plain.php.
+ */
+add_filter( 'astra_the_title_enabled', function ( $on ) {
+	return lis_directory_page_hides_theme_title() ? false : $on;
+}, 20 );
+
 /* ---------- small pieces ---------- */
 
 /** Stroke paths for lis_directory_v2_svg(), one per name (20 × 20 box). */

@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 // the top, and it says so itself; the other photos are further down.
 add_filter( 'wp_omit_loading_attr_threshold', '__return_zero' );
 
-get_header();
+lin_get_header();
 ?>
 	<div id="primary" class="content-area primary">
 		<main id="main" class="site-main">
@@ -32,4 +32,4 @@ get_header();
 		</main>
 	</div>
 <?php
-get_footer();
+lin_get_footer();

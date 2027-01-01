@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 // background, so every image in the content is below the first screen.
 add_filter( 'wp_omit_loading_attr_threshold', '__return_zero' );
 
-get_header();
+lin_get_header();
 ?>
 	<div id="primary" class="content-area primary">
 		<main id="main" class="site-main">
@@ -34,4 +34,4 @@ get_header();
 		</main>
 	</div>
 <?php
-get_footer();
+lin_get_footer();

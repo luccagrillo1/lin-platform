@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-get_header();
+lin_get_header();
 ?>
 	<div id="primary" class="content-area primary">
 		<main id="main" class="site-main">
@@ -66,4 +66,4 @@ get_header();
 		</main><!-- #main -->
 	</div><!-- #primary -->
 <?php
-get_footer();
+lin_get_footer();

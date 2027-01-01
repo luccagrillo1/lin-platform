@@ -39,6 +39,9 @@
 		return d[ a.length ][ b.length ];
 	}
 	function allow( t ) { return t.length < 5 ? 0 : t.length < 8 ? 1 : 2; }
+	// One letter is too little to search: the drawer and the results page both say so (flow audit M2).
+	function tooShort( q ) { return norm( q ).replace( / /g, '' ).length < 2; }
+	var SHORT = 'Type 2 or more letters to search.';
 
 	/* ---------- dates in the site's time zone ---------- */
 	var TZ = 'America/Los_Angeles', FD = null, FM = null;
@@ -221,6 +224,8 @@
 	}
 	function weekend() { return search( 'this weekend' ).groups.ev; }
 	function resultsUrl( q ) { return C.results + '?s=' + encodeURIComponent( q ); }
+	// "Show all N": the results page with that group opened, so the link lands on the same N (flow audit M1).
+	function allUrl( k, q ) { return resultsUrl( q ) + '&all=' + k + '#lis-ss-' + k; }
 
 	/* ---------- dropdown under the header field: suggested words, then top matches ---------- */
 	function dropHTML( q ) {
@@ -231,13 +236,18 @@
 			if ( pick.length ) return '<section class="lis-ss-i-sec"><div class="lis-ss-gh"><h3>This weekend</h3><a href="' + esc( CFG.links.weekend ) + '">All ' + w.length + '</a></div>' + pick.map( function ( it ) { return card( it, '', 1 ); } ).join( '' ) + '</section>';
 			return '<section class="lis-ss-i-sec"><div class="lis-ss-gh"><h3>Popular right now</h3></div><div class="lis-ss-chips">' + CFG.popular.map( function ( p ) { return '<button type="button" class="lis-ss-chip" data-q="' + esc( p ) + '">' + esc( p ) + '</button>'; } ).join( '' ) + '</div></section>';
 		}
+		function words( sg, base ) {
+			return sg.length ? '<section class="lis-ss-i-sec lis-ss-words">' + sg.map( function ( p ) {
+				var i = p.toLowerCase().indexOf( base.toLowerCase() ), b = i < 0 ? '<b>' + esc( p ) + '</b>' : esc( p.slice( 0, i + base.length ) ) + '<b>' + esc( p.slice( i + base.length ) ) + '</b>';
+				return '<button type="button" role="option" id="lis-ss-o' + ( ++uid ) + '" class="lis-ss-s" data-q="' + esc( p ) + '">' + ICON + '<span>' + b + '</span><i aria-hidden="true">↖</i></button>';
+			} ).join( '' ) + '</section>' : '';
+		}
+		// One letter: the suggested words still help, but no matches and no "Search everything", since Enter won't search.
+		if ( tooShort( q ) ) return words( suggest( q, 3 ), q ) + '<p class="lis-ss-i-pad lis-ss-short" role="status">' + SHORT + '</p>';
 		var r = search( q ), base = r.fixed || r.q;
 		if ( r.fixed ) h += '<p class="lis-ss-fixed lis-ss-i-pad">Did you mean <b>' + esc( r.fixed ) + '</b>? <button type="button" data-q="' + esc( r.fixed ) + '">Use it</button></p>';
 		var sg = suggest( base, 3 );
-		if ( sg.length ) h += '<section class="lis-ss-i-sec lis-ss-words">' + sg.map( function ( p ) {
-			var i = p.toLowerCase().indexOf( base.toLowerCase() ), b = i < 0 ? '<b>' + esc( p ) + '</b>' : esc( p.slice( 0, i + base.length ) ) + '<b>' + esc( p.slice( i + base.length ) ) + '</b>';
-			return '<button type="button" role="option" id="lis-ss-o' + ( ++uid ) + '" class="lis-ss-s" data-q="' + esc( p ) + '">' + ICON + '<span>' + b + '</span><i aria-hidden="true">↖</i></button>';
-		} ).join( '' ) + '</section>';
+		h += words( sg, base );
 		var rr = r.total ? r : ( sg.length ? search( sg[ 0 ] ) : r ); // short input: matches for the first suggestion
 		if ( rr.total ) {
 			if ( rr.best ) h += '<section class="lis-ss-i-sec"><div class="lis-ss-gh"><h3>Best match</h3></div>' + card( rr.best, base, 1 ) + '</section>';
@@ -275,7 +285,7 @@
 			list.innerHTML = dropHTML( inp.value.trim() );
 			sel = -1; inp.removeAttribute( 'aria-activedescendant' ); inp.setAttribute( 'aria-expanded', 'true' );
 		}
-		function go( q ) { q = q.trim(); if ( ! q ) return; if ( IDX ) track( search( q ), 'header' ); location.href = resultsUrl( q ); }
+		function go( q ) { q = q.trim(); if ( ! q ) return; if ( tooShort( q ) ) { draw(); return; } if ( IDX ) track( search( q ), 'header' ); location.href = resultsUrl( q ); }
 		inp.addEventListener( 'input', function () { clearTimeout( t ); t = setTimeout( draw, 90 ); } );
 		inp.addEventListener( 'keydown', function ( e ) {
 			var os = opts();
@@ -288,7 +298,7 @@
 				e.preventDefault();
 				if ( sel > -1 && os[ sel ] ) { os[ sel ].click(); return; }
 				go( inp.value );
-			} else if ( e.key === 'Escape' ) { close(); }
+			} else if ( e.key === 'Escape' ) { close( true ); }
 		} );
 		ui.querySelector( 'form' ).addEventListener( 'submit', function ( e ) { e.preventDefault(); go( inp.value ); } );
 		clear.addEventListener( 'click', function () { inp.value = ''; draw(); inp.focus(); } );
@@ -297,7 +307,7 @@
 			var all = e.target.closest( '.lis-ss-all' ); if ( all ) { e.preventDefault(); go( inp.value ); return; }
 			var a = e.target.closest( 'a' ); if ( a && inp.value.trim() && IDX ) track( search( inp.value.trim() ), 'header' );
 		} );
-		ui.querySelector( '.lis-ss-close' ).addEventListener( 'click', close );
+		ui.querySelector( '.lis-ss-close' ).addEventListener( 'click', function () { close( true ); } );
 		document.addEventListener( 'pointerdown', function ( e ) { if ( isOpen() && ! ui.contains( e.target ) && ! ( e.target.closest && e.target.closest( SEL ) ) ) close(); } );
 		addEventListener( 'resize', function () { if ( isOpen() ) place(); } );
 
@@ -320,7 +330,16 @@
 			ui.style.setProperty( '--clip-l', Math.max( 0, Math.min( wd - 52, ico.left - l - 4 ) ) + 'px' );
 			ui.style.setProperty( '--clip-r', Math.max( 0, l + wd - ico.right - 4 ) + 'px' );
 		}
+		// Escape and Cancel give focus back to the search icon that opened it (flow audit L7).
+		var opener = null;
+		function toggle() {
+			var phone = innerWidth < 922, list = [].slice.call( document.querySelectorAll( phone ? '.lis-m-search-btn, .lis-tabbar-search, .astra-search-icon' : '#masthead .astra-search-icon, #masthead .lin-header__search, .ast-header-search a' ) );
+			if ( opener && opener.isConnected ) list.unshift( opener );
+			for ( var i = 0; i < list.length; i++ ) if ( list[ i ].getClientRects().length && ! list[ i ].closest( '.lis-ss' ) && ! list[ i ].matches( 'form, input' ) ) return list[ i ];
+			return null;
+		}
 		function open( trigger, q ) {
+			opener = trigger && trigger.nodeType === 1 ? trigger : null;
 			place( trigger );
 			if ( ! isOpen() ) { if ( supportsPop ) ui.showPopover(); else ui.classList.add( 'is-open' ); }
 			document.documentElement.classList.add( 'lis-ss-on' );
@@ -328,11 +347,19 @@
 			draw();
 			inp.focus( { preventScroll: true } );
 		}
-		function close() {
+		function close( restore ) {
 			if ( ! isOpen() ) return;
+			var had = ui.contains( document.activeElement );
 			if ( supportsPop ) ui.hidePopover(); else ui.classList.remove( 'is-open' );
 			document.documentElement.classList.remove( 'lis-ss-on' );
 			inp.setAttribute( 'aria-expanded', 'false' );
+			if ( restore === true && had ) {
+				var back = toggle();
+				if ( back ) {
+					if ( ! back.matches( 'a[href], button, [tabindex]' ) ) back.setAttribute( 'tabindex', '-1' );
+					back.focus( { preventScroll: true } );
+				}
+			}
 		}
 		H = { open: open, close: close };
 		return H;
@@ -344,6 +371,7 @@
 	function moreUrl( k, q ) { return k === 'art' ? CFG.links.art : CFG.links[ k ] + encodeURIComponent( q ); }
 	function headHTML( r ) {
 		var ks = r.order.filter( function ( k ) { return r.groups[ k ].length; } ), m = '';
+		if ( r.q && tooShort( r.q ) ) return '<p class="lis-ss-sum lis-ss-short">' + SHORT + '</p>';
 		if ( r.fixed ) m += '<p class="lis-ss-fixed">Showing results for <b>' + esc( r.fixed ) + '</b>.</p>';
 		if ( r.total ) {
 			m += '<p class="lis-ss-sum"><b>' + r.total + ' result' + ( r.total > 1 ? 's' : '' ) + '</b> for “' + esc( r.q ) + '”' + ( ks.length > 1 ? ': ' + ks.map( function ( k ) { var n = r.groups[ k ].length; return n + ' ' + ( n === 1 ? ONE[ k ] : KIND[ k ].toLowerCase() ); } ).join( ', ' ) : '' ) + '</p>';
@@ -363,7 +391,7 @@
 			'<li><a href="' + esc( L.suggest ) + '"><b>Know someone good?</b><span>Tell us who\'s missing and we\'ll add them.</span></a></li></ul></div>';
 	}
 	function bodyHTML( r ) {
-		if ( ! r.q ) return wkHTML( 6 );
+		if ( ! r.q || tooShort( r.q ) ) return wkHTML( 6 );
 		if ( ! r.total ) return '<div class="lis-ss-zero-wrap">' + zeroHTML( r.q ) + wkHTML( 4 ) + '</div>';
 		var h = '', b = r.best;
 		if ( b ) h += '<section class="lis-ss-best"><p class="lis-ss-best-k">Best match</p><a href="' + esc( b.u ) + '" class="lis-ss-best-c">' + thumb( b, 'lis-ss-best-img' ) + '<span><b>' + esc( b.t ) + '</b>' + meta( b ) + ( b.x ? '<span class="lis-ss-best-x">' + esc( b.x.slice( 0, 170 ) ) + '</span>' : '' ) + '<span class="lis-ss-best-a">Hours, map and contact →</span></span></a></section>';
@@ -381,7 +409,7 @@
 				} );
 				h += '</div></div>';
 			} else h += '<div class="lis-ss-list">' + shown.map( row ).join( '' ) + '</div>';
-			if ( items.length > LIMIT[ k ] ) h += '<a class="lis-ss-more" data-more="' + k + '" href="' + esc( moreUrl( k, r.q ) ) + '">Show all ' + items.length + ' ' + KIND[ k ].toLowerCase() + '</a>';
+			if ( items.length > LIMIT[ k ] ) h += '<a class="lis-ss-more" data-more="' + k + '" data-n="' + items.length + '" href="' + esc( allUrl( k, r.q ) ) + '">Show all ' + items.length + ' ' + KIND[ k ].toLowerCase() + '</a>';
 			h += '</section>';
 		} );
 		return h;
@@ -432,7 +460,7 @@
 				shown = v;
 			}
 			clearTimeout( idleT );
-			var r2 = function () { if ( v ) track( search( v ), 'results' ); };
+			var r2 = function () { if ( v && ! tooShort( v ) ) track( search( v ), 'results' ); };
 			if ( commit ) r2(); else idleT = setTimeout( r2, 2000 ); // typed and stopped: counts as a search
 		}
 		inp.addEventListener( 'input', function () { clear.hidden = ! inp.value; clearTimeout( liveT ); liveT = setTimeout( function () { run( inp.value, false ); }, 200 ); } );
@@ -441,12 +469,13 @@
 		addEventListener( 'popstate', function ( e ) { var v = ( e.state && e.state.lisq != null ) ? e.state.lisq : ( new URLSearchParams( location.search ).get( 's' ) || '' ); inp.value = v; committed = false; run( v, true ); } );
 		PAGE.addEventListener( 'click', function ( e ) {
 			var m = e.target.closest( '[data-more]' );
-			if ( m ) { e.preventDefault(); var sec = m.closest( 'section' ); [].forEach.call( sec.querySelectorAll( '.lis-ss-x' ), function ( x ) { x.hidden = false; x.classList.add( 'is-in' ); } ); m.remove(); return; }
+			// Opens the rows in place; past the 60 the page holds, the link loads them all.
+			if ( m && m.closest( 'section' ).querySelectorAll( '[data-in]' ).length >= +( m.getAttribute( 'data-n' ) || 0 ) ) { e.preventDefault(); var sec = m.closest( 'section' ); [].forEach.call( sec.querySelectorAll( '.lis-ss-x' ), function ( x ) { x.hidden = false; x.classList.add( 'is-in' ); } ); m.remove(); return; }
 			var j = e.target.closest( '.lis-ss-jump a' );
 			if ( j ) { e.preventDefault(); var t = document.querySelector( j.getAttribute( 'href' ) ); if ( t ) t.scrollIntoView( { behavior: REDUCED ? 'auto' : 'smooth', block: 'start' } ); return; }
 			if ( e.target.closest( '.lis-ss-body a' ) && shown ) { clearTimeout( idleT ); if ( IDX ) track( search( shown ), 'results' ); }
 		} );
-		fetchIndex().then( function () { if ( shown ) track( search( shown ), 'results' ); } );
+		fetchIndex().then( function () { if ( shown && ! tooShort( shown ) ) track( search( shown ), 'results' ); } );
 		return {
 			focus: function ( q ) {
 				if ( q != null ) { inp.value = q; run( q, true ); }

@@ -117,3 +117,46 @@ function lin_account_tabs_style() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'lin_account_tabs_style', 30 );
+
+/** A URL's path, lower case, without the trailing slash: how tab links are matched. */
+function lin_account_tabs_path( $url ) {
+	return strtolower( untrailingslashit( (string) wp_parse_url( (string) $url, PHP_URL_PATH ) ) );
+}
+
+/**
+ * Account tabs: mark the tab for the page being viewed with aria-current="page"
+ * (account-tabs.css gives it the raised look). The Spectra version marked none,
+ * so on every account page no tab said where you were. Matched on the path only,
+ * so /account/?lis_view=profile still marks Overview; a page with no tab of its
+ * own (/account/orders/) marks none.
+ */
+function lin_account_tabs_current( $html, $block ) {
+	$class = isset( $block['attrs']['className'] ) ? ' ' . $block['attrs']['className'] . ' ' : '';
+	if ( false === strpos( $class, ' lin-account-tabs ' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $html;
+	}
+	$here = lin_account_tabs_path( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared only.
+	$tags = new WP_HTML_Tag_Processor( $html );
+	while ( $tags->next_tag( 'a' ) ) {
+		$href = $tags->get_attribute( 'href' );
+		if ( is_string( $href ) && lin_account_tabs_path( $href ) === $here ) {
+			$tags->set_attribute( 'aria-current', 'page' );
+			break;
+		}
+	}
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/buttons', 'lin_account_tabs_current', 10, 2 );
+
+/**
+ * Phones: the tab row scrolls sideways and fades at its right edge, so a current
+ * tab past the fade (Settings at 390 px) is scrolled into view once on load, and
+ * the row gets .is-end (no fade) while it is scrolled all the way right.
+ */
+function lin_account_tabs_scroll_script() {
+	if ( ! wp_style_is( 'lin-account-tabs', 'done' ) ) {
+		return;
+	}
+	wp_print_inline_script_tag( "document.querySelectorAll('.lin-account-tabs').forEach(function(r){if(r.scrollWidth<=r.clientWidth)return;var e=function(){r.classList.toggle('is-end',r.scrollLeft+r.clientWidth>=r.scrollWidth-2);};var a=r.querySelector('[aria-current=\"page\"]');if(a){var b=r.getBoundingClientRect(),t=a.getBoundingClientRect(),o=t.right-(b.left+b.width*.88);if(o>0)r.scrollLeft+=o+8;}e();r.addEventListener('scroll',e,{passive:true});});" );
+}
+add_action( 'wp_footer', 'lin_account_tabs_scroll_script', 20 );

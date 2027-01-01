@@ -3,7 +3,7 @@
  * Plugin Name:       LIS Events
  * Plugin URI:        https://livinginsandpoint.com
  * Description:       Lean custom event calendar for Living in Sandpoint. Public submissions, admin approval, frontend display. Built to eventually replace EventON.
- * Version:           1.28.4
+ * Version:           1.28.11
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Lucca Grillo
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LIS_EVENTS_VERSION', '1.28.4' );
+define( 'LIS_EVENTS_VERSION', '1.28.11' );
 define( 'LIS_EVENTS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'LIS_EVENTS_URL', plugin_dir_url( __FILE__ ) );
 define( 'LIS_EVENTS_FILE', __FILE__ );

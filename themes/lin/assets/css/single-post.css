@@ -118,6 +118,18 @@ body.lin-single .jp-relatedposts-post-img {
 	border-radius: 12px !important;
 }
 
+/* Jetpack's script caps each related-post excerpt at max-height 100px, which
+   cut it mid-line with no ellipsis (phone audit 2026-12-23 L3). Four whole
+   lines and an ellipsis instead. */
+body.lin-single .jp-relatedposts-post-excerpt {
+	max-height: none !important;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 4;
+	line-clamp: 4;
+	overflow: hidden;
+}
+
 body.lin-single .post-navigation a {
 	color: var(--lis-pine-700, #2c5240) !important;
 	font-weight: 600;

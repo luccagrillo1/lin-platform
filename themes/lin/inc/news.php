@@ -149,7 +149,8 @@ add_action(
 /**
  * Jetpack Infinite Scroll (on for this site; Astra registers it) appends the
  * next page with the theme's render callback. Where lin draws the list, append
- * lin cards; everywhere else keep the callback that was there.
+ * lin cards; everywhere else keep the callback that was there. Its fixed footer
+ * strip is turned off.
  */
 add_action(
 	'after_setup_theme',
@@ -160,6 +161,11 @@ add_action(
 		}
 		$args     = $support[0];
 		$previous = isset( $args['render'] ) ? $args['render'] : null;
+
+		// No Infinite Scroll footer strip ("Proudly powered by WordPress", fixed
+		// to the bottom of the screen on archives, under the phone tab bar). The
+		// site footer is already there. Phone audit 2026-12-23 M3.
+		$args['footer'] = false;
 
 		$args['render'] = static function () use ( $previous ) {
 			if ( ! lin_news_on() ) {

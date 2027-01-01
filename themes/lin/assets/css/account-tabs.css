@@ -58,6 +58,17 @@
 	}
 }
 
+/* The tab for the page you're on (aria-current, set by lin_account_tabs_current()):
+   the same raised glass as hover, kept at rest. The Spectra version had no current
+   tab, so nothing said which account page this was. */
+.lin-account-tabs.lin-account-tabs .wp-block-button__link[aria-current="page"] {
+	padding: 7px 15px;
+	border: 1px solid transparent;
+	background: linear-gradient(115deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .18) 40%, rgba(255, 255, 255, 0) 62%) padding-box, linear-gradient(180deg, rgba(255, 255, 255, .95) 0%, var(--wp--preset--color--pine-100) 100%) padding-box, linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, .5) 35%, rgba(22, 40, 31, .1) 55%, rgba(255, 255, 255, .5) 85%, rgba(255, 255, 255, .9) 100%) border-box;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 1px 3px rgba(22, 40, 31, .08);
+	color: var(--wp--preset--color--ink-900);
+}
+
 /* Phones: one row that scrolls sideways, faded at the edge. */
 @media (max-width: 600px) {
 	.wp-block-buttons.lin-account-tabs.lin-account-tabs {
@@ -66,5 +77,12 @@
 		scrollbar-width: none;
 		-webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
 		mask-image: linear-gradient(90deg, #000 88%, transparent);
+	}
+
+	/* Scrolled to the end (lin_account_tabs_scroll_script()): nothing more to the
+	   right, so no fade over the last tab. */
+	.wp-block-buttons.lin-account-tabs.lin-account-tabs.is-end {
+		-webkit-mask-image: none;
+		mask-image: none;
 	}
 }

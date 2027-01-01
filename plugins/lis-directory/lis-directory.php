@@ -3,7 +3,7 @@
  * Plugin Name:       LIS Directory
  * Plugin URI:        https://livinginsandpoint.com
  * Description:       Vendor Showcase + a self-hosted listings framework (replacing Directorist over time, same approach as LIS Events replacing EventON) for Living in Sandpoint.
- * Version:           0.88.8
+ * Version:           0.88.15
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Lucca Grillo
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LIS_DIRECTORY_VERSION', '0.88.8' );
+define( 'LIS_DIRECTORY_VERSION', '0.88.15' );
 define( 'LIS_DIRECTORY_PATH', plugin_dir_path( __FILE__ ) );
 define( 'LIS_DIRECTORY_URL', plugin_dir_url( __FILE__ ) );
 define( 'LIS_DIRECTORY_FILE', __FILE__ );
@@ -42,6 +42,7 @@ function lis_directory_normalize_url( $url ) {
 
 require_once LIS_DIRECTORY_PATH . 'includes/account-security.php';
 require_once LIS_DIRECTORY_PATH . 'includes/login-url.php';
+require_once LIS_DIRECTORY_PATH . 'includes/login-prompt.php';
 require_once LIS_DIRECTORY_PATH . 'includes/cpt.php';
 require_once LIS_DIRECTORY_PATH . 'includes/enforcement.php';
 require_once LIS_DIRECTORY_PATH . 'includes/meta.php';
@@ -100,6 +101,7 @@ require_once LIS_DIRECTORY_PATH . 'includes/phone-tabbar.php';
 require_once LIS_DIRECTORY_PATH . 'includes/site-search.php';
 require_once LIS_DIRECTORY_PATH . 'includes/owner-visibility.php';
 require_once LIS_DIRECTORY_PATH . 'includes/redirects.php';
+require_once LIS_DIRECTORY_PATH . 'includes/security-headers.php';
 
 register_activation_hook( __FILE__, function () {
 	lis_directory_register_cpt();

@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 // The portrait is in the first screen, so WordPress's own rule for the first
 // image (eager, high priority) is the right one here.
-get_header();
+lin_get_header();
 ?>
 	<div id="primary" class="content-area primary">
 		<main id="main" class="site-main">
@@ -30,4 +30,4 @@ get_header();
 		</main>
 	</div>
 <?php
-get_footer();
+lin_get_footer();

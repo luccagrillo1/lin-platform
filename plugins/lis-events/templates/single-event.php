@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-get_header();
+function_exists( 'lin_get_header' ) ? lin_get_header() : get_header();
 
 while ( have_posts() ) :
 	the_post();
@@ -277,4 +277,4 @@ while ( have_posts() ) :
 	<?php
 endwhile;
 
-get_footer();
+function_exists( 'lin_get_footer' ) ? lin_get_footer() : get_footer();

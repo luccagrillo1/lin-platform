@@ -17,6 +17,14 @@ name: speed
 on:
   push:
     branches: [ staging ]
+    # Only when what staging serves or what it is measured against changes
+    # (Actions minutes, 2026-12-24). Run it by hand any time with workflow_dispatch.
+    paths:
+      - 'plugins/**'
+      - 'themes/**'
+      - 'tests/baseline/**'
+      - 'docs/theme/baselines/**'
+      - '.github/workflows/speed.yml'
   workflow_dispatch:
 
 permissions:

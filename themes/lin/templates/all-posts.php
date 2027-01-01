@@ -42,16 +42,39 @@ add_filter(
 	}
 );
 
-// The line Kadence showed for an empty category. Not in the page content, because
-// SEOPress builds the page's description from the text there.
+// An empty category says so and points to the latest posts (flow audit L1; it
+// was Kadence's bare "No posts"). Not in the page content, because SEOPress
+// builds the page's description from the text there.
 add_filter(
 	'render_block_core/query',
 	static function ( $html ) {
-		return false === strpos( $html, '<li' ) ? str_replace( '</div>', '<p>' . esc_html__( 'No posts', 'lin' ) . '</p></div>', $html ) : $html;
+		if ( false !== strpos( $html, '<li' ) ) {
+			return $html;
+		}
+		$posts = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/all-posts/' );
+		$line  = '<p class="lin-posts-empty">' . esc_html__( 'Nothing posted here yet.', 'lin' ) . ' <a href="' . esc_url( $posts ) . '">' . esc_html__( 'Read the latest posts', 'lin' ) . '</a></p>';
+		return str_replace( '</div>', $line . '</div>', $html );
 	}
 );
 
-get_header();
+// A page that shows its title (LIS Up) prints that h1 above the intro, whose
+// heading is an h1 too. The intro's heading becomes an h2 there, styled the same
+// (all-posts.css), so the page has one h1 (SEO audit 2026-12-23, F4).
+if ( 'disabled' !== get_post_meta( get_queried_object_id(), 'site-post-title', true ) ) {
+	add_filter(
+		'render_block_core/heading',
+		static function ( $html, $block ) {
+			if ( 1 !== (int) ( $block['attrs']['level'] ?? 0 ) ) {
+				return $html;
+			}
+			return preg_replace( array( '#^(\s*)<h1\b#', '#</h1>(\s*)$#' ), array( '$1<h2', '</h2>$1' ), $html );
+		},
+		10,
+		2
+	);
+}
+
+lin_get_header();
 ?>
 	<div id="primary" class="content-area primary">
 		<main id="main" class="site-main">
@@ -73,4 +96,4 @@ get_header();
 		</main>
 	</div>
 <?php
-get_footer();
+lin_get_footer();

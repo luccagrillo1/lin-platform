@@ -137,6 +137,8 @@
 .admin-bar .lis-v2-rail{top:32px}
 .lis-v2-rail a{color:var(--v2-pine-7)!important;padding:4px 6px;border-radius:6px}.lis-v2-rail a:hover{background:var(--v2-pine-1)}
 .lis-v2-rail span{color:#C8CAC2;padding:4px 6px}
+/* Phone audit M4: each letter's tap area is 45 px tall and meets its neighbours' (draws nothing). */
+.lis-v2-rail a{position:relative}.lis-v2-rail a::before{content:"";position:absolute;inset:-11px -1px}
 .lis-v2-az-sec{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--v2-line);scroll-margin-top:70px}
 .lis-v2 .lis-v2-az-sec h2{font:800 72px/1 var(--v2-disp);color:var(--v2-clay);letter-spacing:-.04em;padding:14px 0;position:sticky;top:56px;align-self:start;margin:0}
 .lis-v2-az-sec li+li{border-top:1px solid var(--v2-line)}
@@ -177,6 +179,8 @@
   .lis-v2-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.lis-v2 .lis-v2-chips button{flex:none}
 }
 @media (hover:none){.lis-v2-stack-ph:hover{transform:rotate(var(--r,0deg))}}
+/* 0.88.7: 16px on touch screens so iOS doesn't zoom in on the sort menu (phone audit M5: 14px in landscape). */
+@media (pointer:coarse){.lis-v2 .lis-v2-bar select{font-size:16px}}
 /* ---------- 0.75: section bands + motion ---------- */
 /* full-bleed band without horizontal overflow: shadow paints the sides, clip-path keeps top/bottom clean */
 .lis-v2-band{--band:#EDF1EA;position:relative;margin-top:48px;padding:8px 0 88px;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
@@ -228,3 +232,5 @@
 .lis-v2-card-top .lis-v2-card-badge{font-size:0;letter-spacing:0;overflow:visible}
 /* Keyboard focus ring (0.88.3): the hero Search button resets with all:unset, which dropped the ring above. */
 .lis-v2 .lis-v2-search button:focus-visible{outline:2px solid var(--v2-clay-6);outline-offset:3px}
+/* Keyboard focus ring (flow audit L4): the search fields reset with all:unset, and the pill's faint focus shadow was hard to see. The ring goes on the pill. */
+.lis-v2 .lis-v2-q:focus-within{outline:2px solid var(--v2-pine-7);outline-offset:2px}

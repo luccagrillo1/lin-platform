@@ -723,6 +723,21 @@ function lis_directory_render_account_overview_shortcode() {
 		return ob_get_clean();
 	}
 
+	// WooCommerce's account endpoints (/account/orders/, /account/view-order/<id>/,
+	// …) are served by this page, WooCommerce's My Account page, which has this
+	// shortcode instead of [woocommerce_my_account]. Without this the Overview
+	// showed there under an "Orders" heading and no order was ever listed (0.88.13).
+	if ( function_exists( 'is_account_page' ) && function_exists( 'is_wc_endpoint_url' ) && is_account_page() && is_wc_endpoint_url() ) {
+		ob_start();
+		echo '<div class="woocommerce lis-account-wc">';
+		if ( function_exists( 'woocommerce_output_all_notices' ) ) {
+			woocommerce_output_all_notices();
+		}
+		do_action( 'woocommerce_account_content' );
+		echo '</div>';
+		return ob_get_clean();
+	}
+
 	$user    = wp_get_current_user();
 	$user_id = (int) $user->ID;
 

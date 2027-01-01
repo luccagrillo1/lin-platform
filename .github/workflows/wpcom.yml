@@ -6,6 +6,8 @@ name: wpcom
 on:
   push:
     branches: [ main, staging ]
+  # No pull_request: the repo is public, and a stranger's PR must never build an
+  # artifact named "wpcom". lint.yml and e2e.yml cover pull requests.
   workflow_dispatch:
 
 permissions:

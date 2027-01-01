@@ -60,10 +60,13 @@
 		menu.hidden = ! open;
 		toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 	}
-	toggle.addEventListener( 'click', function () {
+	toggle.addEventListener( 'click', function ( e ) {
 		var open = menu.hidden;
 		setOpen( open );
-		if ( open ) {
+		// Move focus into the menu only for the keyboard (Enter/Space give a
+		// click with detail 0). After a tap or mouse click, focusing the first
+		// item drew a focus ring as if the keyboard were used (audit flows L8).
+		if ( open && e.detail === 0 ) {
 			var first = menu.querySelector( '.lis-ics-item' );
 			if ( first ) first.focus();
 		}

@@ -2,10 +2,51 @@
  * Plain pages (templates/page-plain.php): Terms, Privacy, Security, Refund,
  * Data deletion, Sitemap and Vendor Showcase.
  *
- * No rules yet, on purpose. The template prints Astra's page.php markup, so
+ * Two rules: WP User Manager's notice (Password reset is a plain page) and
+ * the phone gap above the footer. The template prints Astra's page.php markup, so
  * Astra's CSS still lays these pages out exactly as before, and the Vendor
  * Showcase logos keep Snippet #44's .lis-pv-* rules (they don't depend on the
  * page or its template). This file exists so inc/templates.php loads the shared
  * .lin-page phone-tap rules here too. Page rules go here when Astra's base CSS
  * moves into lin (plan §8, step 2).
  */
+
+/* WP User Manager's info notice ("You are currently logged in as …", shown in
+   place of the form when signed in): its own #3a87ad text on #d9edf7 was 3.3:1
+   and its links differed from the text by colour alone. Info #2A5B78 (Design
+   System v2.0) is 6:1 there; links take the text colour and an underline. */
+.lin-plain .wpum-message.info {
+	color: #2A5B78;
+}
+
+.lin-plain .wpum-message.info a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/* 0.3.22, phone gutter (mobile L5; Lucca's pick in the 2026-12-25 mockup,
+   design/phone-gutter-mock): on phones a plain page ended right on the footer
+   (Terms, Privacy, For Rent 0 px, Password reset 8). 48 px (--lis-space-7)
+   under the content. The plugin blocks that brought their own bottom padding
+   (Sponsor's offer 56, the sitemap 32, the directory lists 24) drop it here, so
+   the gap is 48 there too. Pages whose last block already ends with room of
+   its own (a full-width band, Get verified's form section (.d6, 60 px), My Events, Saved
+   listings, the job form and dashboard, the listing form) get nothing more:
+   with 48 on top they reached 88-175 px (measured on staging, 26 pages). */
+@media (max-width: 600px) {
+	body.lin-page-page-plain #content #primary {
+		padding-bottom: 48px;
+	}
+
+	body.lin-page-page-plain #content #primary:has(.entry-content > :is(.alignfull, .lis-saved-listings, .lis-job-formwrap, .lis-job-dashboard, .lis-listing-submit-form):last-child),
+	body.lin-page-page-plain #content #primary:has(.entry-content > .lis-vf-full .d6),
+	body.lin-page-page-plain #content #primary:has(.lis-my-events) {
+		padding-bottom: 0;
+	}
+
+	body.lin-page-page-plain #primary .entry-content > :is(.lis-sponsor-offer, .lis-sitemap, .lis-v2):last-child {
+		padding-bottom: 0;
+		margin-bottom: 0;
+	}
+}

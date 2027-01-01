@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 $lis_ss_q = trim( get_search_query( false ) );
 $lis_ss_r = lis_directory_site_search_run( $lis_ss_q );
-get_header();
+function_exists( 'lin_get_header' ) ? lin_get_header() : get_header();
 ?>
 <div id="primary" class="content-area primary lis-ss lis-ss-page" data-q="<?php echo esc_attr( $lis_ss_q ); ?>" data-total="<?php echo (int) $lis_ss_r['total']; ?>">
 	<header class="lis-ss-head"><div class="lis-ss-wrap">
@@ -28,4 +28,4 @@ get_header();
 	<div class="lis-ss-wrap lis-ss-body"><?php echo lis_directory_site_search_body_html( $lis_ss_r ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 </div>
 <?php
-get_footer();
+function_exists( 'lin_get_footer' ) ? lin_get_footer() : get_footer();

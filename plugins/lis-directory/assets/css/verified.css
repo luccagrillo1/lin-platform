@@ -425,6 +425,9 @@ html{-webkit-tap-highlight-color:transparent}
 .d10.is-still .d10-wed{height:auto}
 .d10.is-still .d10-wed .d10-stick{position:relative;height:auto;padding:120px 20px}
 .d10.is-still .v-tick-row{animation:none}
+/* Phone audit L7: a phone held sideways (under 500 px tall) gets no sticky runway for the hero,
+   which would otherwise pin a full screen over the page; verified.js keeps its photos still there. */
+@media (orientation:landscape) and (max-height:500px){.d10-hero{height:auto}.d10-hero .d10-stick{position:relative}}
 .d10.is-still .d10-perk-viz{transform:none!important;opacity:1!important}
 /* ---------- phones ---------- */
 @media (max-width:767px){

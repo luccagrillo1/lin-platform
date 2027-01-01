@@ -76,6 +76,11 @@
 			$( '.wh-n', col ).textContent = vis;
 			empty( col, key, vis );
 		} );
+		// Phone tabs: a search with nothing in the open tab moves to the tab with the most matches (flow audit M4).
+		if ( state.q && ! n[ root.getAttribute( 'data-col' ) ] ) {
+			var best = Object.keys( n ).filter( function ( k ) { return $( '[data-sec="' + k + '"]' ); } ).sort( function ( a, b ) { return n[ b ] - n[ a ]; } )[ 0 ];
+			if ( best && n[ best ] ) { tab( best ); }
+		}
 		var out = $( '.wh-counts' );
 		if ( out ) {
 			out.innerHTML = state.q ? '<b>' + n.jobs + '</b> ' + ( n.jobs === 1 ? 'job' : 'jobs' ) + ' · <b>' + n.gigs + '</b> ' + ( n.gigs === 1 ? 'gig' : 'gigs' ) +

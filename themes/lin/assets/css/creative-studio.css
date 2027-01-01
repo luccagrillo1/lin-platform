@@ -217,3 +217,12 @@
 		font-size: 22px;
 	}
 }
+
+/* The quote form's phone field (SureForms, third-party): its country search box
+   is 14px, so iOS zooms in when it opens on a touch screen held sideways
+   (phone audit 2026-12-23 M5). One step more specific than SureForms' rule. */
+@media (pointer: coarse) {
+	body .iti .iti__dropdown-content .iti__search-input {
+		font-size: 16px;
+	}
+}

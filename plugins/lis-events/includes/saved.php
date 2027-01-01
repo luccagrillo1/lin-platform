@@ -170,6 +170,12 @@ function lis_events_saved_shortcode() {
 		<h2 class="lis-saved-events-title">Your weekend</h2>
 		<?php if ( $weekend ) : ?>
 			<?php echo lis_events_saved_list_html( $weekend, $now, $back ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
+		<?php elseif ( ! $later ) : ?>
+			<?php // 1.28.11: nothing to show at all: the account's empty state, as under Saved listings and My Listings. ?>
+			<div class="lis-account-empty lis-saved-events-none">
+				<p class="lis-listing-empty">Nothing saved for this weekend yet.<?php echo $ids ? '' : ' Tap <strong>☆ Save</strong> on any event to keep it here.'; ?></p>
+				<p class="lis-account-empty-actions"><a class="lis-listing-thankyou-btn" href="<?php echo esc_url( add_query_arg( 'when', 'weekend', $calendar ) ); ?>">See what&rsquo;s on</a></p>
+			</div>
 		<?php else : ?>
 			<p class="lis-saved-events-empty">Nothing saved for this weekend yet. <a href="<?php echo esc_url( add_query_arg( 'when', 'weekend', $calendar ) ); ?>">See what&rsquo;s on &rarr;</a></p>
 		<?php endif; ?>
@@ -177,8 +183,6 @@ function lis_events_saved_shortcode() {
 		<?php if ( $later ) : ?>
 			<h2 class="lis-saved-events-title">Coming up</h2>
 			<?php echo lis_events_saved_list_html( $later, $now, $back ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
-		<?php elseif ( ! $weekend && ! $ids ) : ?>
-			<p class="lis-saved-events-hint">Tap <strong>☆ Save</strong> on any event to keep it here.</p>
 		<?php endif; ?>
 	</div>
 	<?php

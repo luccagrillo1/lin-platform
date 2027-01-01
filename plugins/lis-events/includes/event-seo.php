@@ -166,6 +166,15 @@ function lis_events_seo_venue( $post_id ) {
 	return [ trim( $name ), trim( $address ), $listing ];
 }
 
+/** Whether the venue is the internet: "Online", "Virtual", "Zoom", "Livestream", "Webinar", or a web address. */
+function lis_events_seo_is_online( $venue, $address ) {
+	$venue = strtolower( trim( (string) $venue ) );
+	if ( '' !== trim( (string) $address ) && ! preg_match( '#^https?://#i', trim( (string) $address ) ) ) {
+		return false;
+	}
+	return (bool) preg_match( '#^(?:online|virtual|zoom|livestream|live stream|webinar|online event|virtual event)$|^https?://#', $venue );
+}
+
 function lis_events_event_jsonld( $post_id ) {
 	list( $start, $end ) = lis_events_seo_dates( $post_id );
 	if ( ! $start ) {
@@ -200,13 +209,27 @@ function lis_events_event_jsonld( $post_id ) {
 		$ld['description'] = html_entity_decode( wp_trim_words( $text, 60, '…' ), ENT_QUOTES, 'UTF-8' );
 	}
 
+	// Google needs a location on every Event (SEO audit 2026-12-23, F5). An
+	// online event ("Online", "Zoom", a web address as the venue) gets a
+	// VirtualLocation; one with no venue at all gets the town it's listed in.
 	list( $venue, $address, $listing ) = lis_events_seo_venue( $post_id );
-	if ( $venue || $address ) {
+	if ( lis_events_seo_is_online( $venue, $address ) ) {
+		$link                       = (string) get_post_meta( $post_id, '_lis_event_url', true );
+		$ld['eventAttendanceMode']  = 'https://schema.org/OnlineEventAttendanceMode';
+		$ld['location']             = [ '@type' => 'VirtualLocation', 'url' => $link ?: get_permalink( $post_id ) ];
+	} elseif ( $venue || $address ) {
 		$place = [ '@type' => 'Place', 'name' => $venue ?: $address, 'address' => lis_events_seo_postal_address( $address ) ];
 		if ( $listing && 'publish' === get_post_status( $listing ) ) {
 			$place['url'] = get_permalink( $listing );
 		}
 		$ld['location'] = $place;
+	} else {
+		$town           = lis_events_category_place();
+		$ld['location'] = [
+			'@type'   => 'Place',
+			'name'    => $town . ', Idaho',
+			'address' => [ '@type' => 'PostalAddress', 'addressLocality' => $town, 'addressRegion' => 'ID', 'addressCountry' => 'US' ],
+		];
 	}
 
 	$images = [];

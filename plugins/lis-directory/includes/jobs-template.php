@@ -410,7 +410,59 @@ function lis_directory_job_output_meta() {
 	$json   = lis_directory_get_job_jsonld( $job_id );
 	if ( $json ) {
 		echo '<script type="application/ld+json">' . wp_json_encode( $json ) . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON-encoded; wp_json_encode escapes "</".
-	} else {
-		echo '<meta name="robots" content="noindex, follow" />' . "\n";
 	}
 }
+
+/*
+ * A job page without JobPosting markup (someone looking for work, a one-time
+ * gig, a filled or closed posting) is noindex. That used to be a second robots
+ * tag after SEOPress's "index, follow", and the pages stayed in the sitemap
+ * (SEO audit 2026-12-23, F5: 11 of 13 job pages). Now the noindex goes into
+ * SEOPress's own robots tag (or core's, without SEOPress), so there's one, and
+ * those jobs are left out of the SEOPress lis_job sitemap.
+ */
+function lis_directory_job_is_noindex() {
+	static $cache = array();
+	if ( ! is_singular( 'lis_job' ) ) {
+		return false;
+	}
+	$id = (int) get_queried_object_id();
+	if ( ! isset( $cache[ $id ] ) ) {
+		$cache[ $id ] = ! lis_directory_get_job_jsonld( $id );
+	}
+	return $cache[ $id ];
+}
+
+add_filter( 'seopress_titles_robots', function ( $tag ) {
+	return lis_directory_job_is_noindex() ? '<meta name="robots" content="noindex, follow">' . "\n" : $tag;
+}, 20 );
+
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( ! defined( 'SEOPRESS_VERSION' ) && lis_directory_job_is_noindex() ) {
+		unset( $robots['index'] );
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+	}
+	return $robots;
+} );
+
+/** Only indexable jobs in the sitemap: hiring, open (not filled). */
+function lis_directory_job_sitemap_query( $args, $post_type = '' ) {
+	if ( 'lis_job' !== $post_type && ( ! isset( $args['post_type'] ) || 'lis_job' !== $args['post_type'] ) ) {
+		return $args;
+	}
+	$args['meta_query']   = isset( $args['meta_query'] ) && is_array( $args['meta_query'] ) ? $args['meta_query'] : array(); // phpcs:ignore WordPress.DB.SlowDBQuery
+	$args['meta_query'][] = array(
+		'relation' => 'OR',
+		array( 'key' => '_lis_job_kind', 'compare' => 'NOT EXISTS' ),
+		array( 'key' => '_lis_job_kind', 'value' => array( 'seeking', 'gig' ), 'compare' => 'NOT IN' ),
+	);
+	$args['meta_query'][] = array(
+		'relation' => 'OR',
+		array( 'key' => '_lis_job_filled', 'compare' => 'NOT EXISTS' ),
+		array( 'key' => '_lis_job_filled', 'value' => array( '', '0' ), 'compare' => 'IN' ),
+	);
+	return $args;
+}
+add_filter( 'seopress_sitemaps_single_query', 'lis_directory_job_sitemap_query', 10, 2 );
+add_filter( 'wp_sitemaps_posts_query_args', 'lis_directory_job_sitemap_query', 10, 2 );

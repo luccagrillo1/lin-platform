@@ -610,8 +610,27 @@ function lis_ss_kind_count( $k, $n ) {
 	}
 }
 
+/**
+ * One letter is too little to search (flow audit M2): the results page says so,
+ * as the header drawer does, instead of "No results". Twin of tooShort() in site-search.js.
+ */
+function lis_ss_too_short( $q ) {
+	return '' !== trim( (string) $q ) && strlen( str_replace( ' ', '', lis_ss_norm( $q ) ) ) < 2;
+}
+
+/**
+ * The results page with one group opened in full: where "Show all N" points, so
+ * the link lands on those N (flow audit M1). The page's script opens the rows in place instead.
+ */
+function lis_ss_all_url( $k, $q ) {
+	return add_query_arg( array( 's' => rawurlencode( $q ), 'all' => $k ), home_url( '/' ) ) . '#lis-ss-' . $k;
+}
+
 function lis_directory_site_search_head_html( $r ) {
 	$h = '';
+	if ( lis_ss_too_short( $r['q'] ) ) {
+		return '<p class="lis-ss-sum lis-ss-short">Type 2 or more letters to search.</p>';
+	}
 	if ( $r['fixed'] ) {
 		$h .= '<p class="lis-ss-fixed">Showing results for <b>' . esc_html( $r['fixed'] ) . '</b>.</p>';
 	}
@@ -660,7 +679,7 @@ function lis_directory_site_search_zero_html( $q ) {
 }
 
 function lis_directory_site_search_body_html( $r ) {
-	if ( '' === $r['q'] ) {
+	if ( '' === $r['q'] || lis_ss_too_short( $r['q'] ) ) {
 		return lis_directory_site_search_weekend_html( 6 );
 	}
 	if ( ! $r['total'] ) {
@@ -671,6 +690,7 @@ function lis_directory_site_search_body_html( $r ) {
 	$more  = array( 'biz' => 'Open in the directory', 'ev' => 'Open in the calendar', 'job' => 'Open the work board', 'art' => 'All Briefs' );
 	$h     = '';
 	$b     = $r['best'];
+	$open  = isset( $_GET['all'] ) ? sanitize_key( wp_unslash( $_GET['all'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view switch.
 	if ( $b ) {
 		$h .= '<section class="lis-ss-best"><p class="lis-ss-best-k">Best match</p><a href="' . esc_url( $b['u'] ) . '" class="lis-ss-best-c">' . lis_ss_thumb( $b, 'lis-ss-best-img' ) .
 			'<span><b>' . esc_html( $b['t'] ) . '</b>' . lis_ss_meta( $b ) . ( $b['x'] ? '<span class="lis-ss-best-x">' . esc_html( mb_substr( $b['x'], 0, 170 ) ) . '</span>' : '' ) . '<span class="lis-ss-best-a">Hours, map and contact →</span></span></a></section>';
@@ -682,7 +702,9 @@ function lis_directory_site_search_body_html( $r ) {
 		}
 		$all  = 'art' === $k ? $links['art'] : $links[ $k ] . rawurlencode( $r['q'] );
 		$h   .= '<section class="lis-ss-sec lis-ss-sec--' . $k . '" id="lis-ss-' . $k . '"><div class="lis-ss-sh"><h2>' . esc_html( lis_ss_kind_label( $k ) ) . ' <span>' . count( $items ) . '</span></h2><a href="' . esc_url( $all ) . '">' . esc_html( $more[ $k ] ) . ' →</a></div>';
-		$shown = array_slice( $items, 0, 60 );
+		$full  = $open === $k; // "Show all N" without the script: every row, none hidden.
+		$shown = $full ? $items : array_slice( $items, 0, 60 );
+		$cap   = $full ? PHP_INT_MAX : $limit[ $k ];
 		if ( 'ev' === $k ) {
 			$cur = null;
 			foreach ( $shown as $i => $it ) {
@@ -691,18 +713,18 @@ function lis_directory_site_search_body_html( $r ) {
 					$h  .= ( null === $cur ? '' : '</div></div>' ) . '<div class="lis-ss-day"><h3>' . esc_html( $d ) . '</h3><div class="lis-ss-day-l">';
 					$cur = $d;
 				}
-				$h .= '<div data-in' . ( $i >= $limit[ $k ] ? ' hidden class="lis-ss-x"' : '' ) . '>' . lis_ss_card( $it, $r['q'] ) . '</div>';
+				$h .= '<div data-in' . ( $i >= $cap ? ' hidden class="lis-ss-x"' : '' ) . '>' . lis_ss_card( $it, $r['q'] ) . '</div>';
 			}
 			$h .= '</div></div>';
 		} else {
 			$h .= '<div class="lis-ss-list">';
 			foreach ( $shown as $i => $it ) {
-				$h .= '<div data-in' . ( $i >= $limit[ $k ] ? ' hidden class="lis-ss-x"' : '' ) . '>' . lis_ss_card( $it, $r['q'] ) . '</div>';
+				$h .= '<div data-in' . ( $i >= $cap ? ' hidden class="lis-ss-x"' : '' ) . '>' . lis_ss_card( $it, $r['q'] ) . '</div>';
 			}
 			$h .= '</div>';
 		}
-		if ( count( $items ) > $limit[ $k ] ) {
-			$h .= '<a class="lis-ss-more" data-more="' . $k . '" href="' . esc_url( $all ) . '">Show all ' . count( $items ) . ' ' . esc_html( strtolower( lis_ss_kind_label( $k ) ) ) . '</a>';
+		if ( ! $full && count( $items ) > $limit[ $k ] ) {
+			$h .= '<a class="lis-ss-more" data-more="' . $k . '" data-n="' . count( $items ) . '" href="' . esc_url( lis_ss_all_url( $k, $r['q'] ) ) . '">Show all ' . count( $items ) . ' ' . esc_html( strtolower( lis_ss_kind_label( $k ) ) ) . '</a>';
 		}
 		$h .= '</section>';
 	}

@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-get_header();
+lin_get_header();
 ?>
 	<div id="primary" class="content-area primary">
 		<main id="main" class="site-main">
@@ -25,9 +25,16 @@ get_header();
 				the_post();
 				?>
 				<article id="post-<?php the_ID(); ?>" <?php post_class( 'ast-article-single' ); ?> itemtype="https://schema.org/CreativeWork" itemscope="itemscope">
+					<?php
+					// Astra's own switch for its title. lis-directory turns it off on pages whose
+					// shortcode prints the visible h1 (the sponsor and directory pages), so the
+					// hidden title isn't a second h1 (SEO audit 2026-12-23, F4).
+					if ( apply_filters( 'astra_the_title_enabled', true ) ) : // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Astra's filter.
+						?>
 					<header class="entry-header">
 						<h1 class="entry-title" itemprop="headline"><?php the_title(); ?></h1>
 					</header>
+					<?php endif; ?>
 					<div class="entry-content clear lin-plain"<?php echo has_blocks() ? ' data-ast-blocks-layout="true"' : ''; ?> itemprop="text">
 						<?php the_content(); ?>
 					</div>
@@ -36,4 +43,4 @@ get_header();
 		</main>
 	</div>
 <?php
-get_footer();
+lin_get_footer();

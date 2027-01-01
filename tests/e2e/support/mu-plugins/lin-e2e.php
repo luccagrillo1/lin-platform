@@ -21,6 +21,12 @@
  *   /?lin_e2e=long_names  flow 13 (length limits): an owner with a listing and an
  *                    event whose names are over the new limits (made before them),
  *                    and the event submit and My Events pages. Needs LIS Events on.
+ *   /?lin_e2e=phone_audit  flow 17 (phone audit 2026-12-23): an [lis_events] list
+ *                    page and a page on lin's Creative Studio template. Needs LIS
+ *                    Events on.
+ *   /?lin_e2e=is_support  the 'infinite-scroll' theme support after the theme has
+ *                    changed it (Jetpack isn't installed here; this request
+ *                    registers the support Astra registers on the live site first)
  *   /?lin_e2e=find&title=T[&type=lis_event]  ids of listings (or events) titled T
  *   /?lin_e2e=removed_pages  the three pages migrations/2026-12-23-remove-pages.php
  *                    removes (staging's content, lin-e2e/page-<id>.html), their
@@ -30,8 +36,8 @@
  *   /?lin_e2e=removed_state  md5 of those pages' rows and meta, the Sitemap and
  *                    the redirect option, to check a dry run writes nothing and a
  *                    rollback puts everything back
- *   /?lin_e2e=auth_block&email=E  an `authenticate` filter turns that account away (empty: nobody); flow 17
- *   /?lin_e2e=private_meta&id=N[&set=1]  the listing meta kept out of REST (set: fill it); flow 17
+ *   /?lin_e2e=auth_block&email=E  an `authenticate` filter turns that account away (empty: nobody); flow 18
+ *   /?lin_e2e=private_meta&id=N[&set=1]  the listing meta kept out of REST (set: fill it); flow 18
  *   /?lin_e2e=header&use=astra|lin  Astra with its header (default), or the
  *                    lin child theme with lin_header_enabled = '1' and menus in
  *                    its header, phone menu and footer locations
@@ -71,6 +77,11 @@ add_filter( 'authenticate', function ( $user ) {
 	}
 	return $user;
 }, 99 );
+
+// Flow 21: the filter that turns the security headers off.
+add_filter( 'lis_directory_security_headers', function ( $headers ) {
+	return get_option( 'lin_e2e_sec_headers_off' ) ? array() : $headers;
+} );
 
 /* ---------- Live-site settings the flows depend on ---------- */
 
@@ -153,6 +164,21 @@ add_action( 'init', function () {
 	if ( 'focus_pages' === $do ) {
 		wp_send_json( lin_e2e_focus_pages() );
 	}
+	if ( 'phone_audit' === $do ) {
+		wp_send_json( lin_e2e_phone_audit() );
+	}
+	if ( 'phone_headers' === $do ) {
+		wp_send_json( lin_e2e_phone_headers() );
+	}
+	if ( 'sec_headers' === $do ) {
+		// Flow 21: ?lin_e2e=sec_headers&off=1 makes lis_directory_security_headers return none.
+		update_option( 'lin_e2e_sec_headers_off', empty( $_GET['off'] ) ? 0 : 1, false ); // phpcs:ignore
+		wp_send_json( array( 'off' => (bool) get_option( 'lin_e2e_sec_headers_off' ) ) );
+	}
+	if ( 'is_support' === $do ) {
+		$support = get_theme_support( 'infinite-scroll' );
+		wp_send_json( array( 'stylesheet' => get_stylesheet(), 'args' => is_array( $support ) && isset( $support[0] ) && is_array( $support[0] ) ? array_diff_key( $support[0], array( 'render' => 1 ) ) : null ) );
+	}
 	if ( 'seed' === $do ) {
 		wp_send_json( lin_e2e_seed() );
 	}
@@ -191,6 +217,15 @@ add_action( 'init', function () {
 		wp_send_json( lin_e2e_header( $use ) );
 	}
 }, 99 );
+
+// Jetpack Infinite Scroll isn't installed here. On the live site Astra registers
+// its theme support (container, footer, render); stand in for that on this one
+// request, before the theme's priority-99 hook changes it (flow 17, M3).
+add_action( 'after_setup_theme', function () {
+	if ( isset( $_GET['lin_e2e'] ) && 'is_support' === $_GET['lin_e2e'] ) { // phpcs:ignore
+		add_theme_support( 'infinite-scroll', array( 'container' => 'main', 'footer' => 'page', 'render' => '__return_null' ) );
+	}
+}, 10 );
 
 /* ---------- Header (LIN_E2E_HEADER) ---------- */
 
@@ -432,7 +467,7 @@ function lin_e2e_seed() {
 	// An imported listing (owned by the admin, not verified) for "Verify existing listing instead".
 	$claimer              = lin_e2e_user( 'e2e_claimer', 'claimer@example.test', 'Cam Claimer' );
 	$buyer                = lin_e2e_user( 'e2e_buyer', 'buyer@example.test', 'Bo Buyer' );
-	lin_e2e_user( 'e2e_editor', 'editor@example.test', 'Ed Editor', 'editor' ); // flow 17: refused by Get verified's sign-in
+	lin_e2e_user( 'e2e_editor', 'editor@example.test', 'Ed Editor', 'editor' ); // flow 18: refused by Get verified's sign-in
 	$listings['imported'] = lin_e2e_listing( 'E2E Imported Cafe', 1, $cats['bakeries'], array( '_lis_listing_verified' => '' ) );
 	wp_update_post( array( 'ID' => $listings['imported'], 'post_author' => 1 ) );
 	foreach ( get_posts( array( 'post_type' => 'lis_listing', 'post_status' => 'any', 'author__in' => array( $claimer, $buyer ), 'fields' => 'ids', 'posts_per_page' => -1 ) ) as $old ) {
@@ -500,6 +535,34 @@ function lin_e2e_focus_pages() {
 		'calendar'  => get_permalink( $cal ),
 		'directory' => get_permalink( $home ),
 		'jobs'      => get_post_type_archive_link( 'lis_job' ),
+	);
+}
+
+/** Pages for flow 17 (phone audit 2026-12-23). */
+function lin_e2e_phone_audit() {
+	$list = lin_e2e_page( 'e2e-events-list', 'E2E Events List', '[lis_events]' );
+	$cs   = lin_e2e_page( 'e2e-creative-studio', 'E2E Creative Studio', '<p>Tell us about your project.</p>' );
+	update_post_meta( $cs, '_wp_page_template', 'templates/creative-studio.php' );
+	return array(
+		'events_list'    => get_permalink( $list ),
+		'creative_studio' => get_permalink( $cs ),
+	);
+}
+
+/** Pages for flow 21 (phone audit M4/L1/L2/L6): A to Z index, weekend strip, calendar. Needs LIS Events on. */
+function lin_e2e_phone_headers() {
+	if ( ! function_exists( 'lis_events_weekend_bounds' ) ) {
+		return array( 'error' => 'LIS Events is not active (call ?lin_e2e=events&on=1 first)' );
+	}
+	lin_e2e_weekend_event( 'E2E Weekend Contra Dance', 2 );
+	$az   = lin_e2e_page( 'e2e-a-z', 'E2E A to Z', '[lis_directory_index]' );
+	$wk   = lin_e2e_page( 'e2e-weekend', 'E2E Weekend', '<p>Above the strip.</p>[lis_events_weekend]<div style="height:1600px"></div>' );
+	$cal  = lin_e2e_page( 'e2e-calendar-21', 'E2E Calendar 21', '[lis_events_calendar submit_url="/submit-event/"]' );
+	delete_option( 'rewrite_rules' );
+	return array(
+		'az'       => get_permalink( $az ),
+		'weekend'  => get_permalink( $wk ),
+		'calendar' => get_permalink( $cal ),
 	);
 }
 

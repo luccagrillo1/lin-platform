@@ -62,6 +62,10 @@
 	font-weight: 600; font-size: 1rem; text-decoration: none; transition: background 0.15s, border-color 0.15s, color 0.15s; }
 .lis-btn-primary { background: var(--lis-ev-btn-primary-bg, var(--lis-ev-accent, var(--lis-clay-600, #A94F2C))); color: var(--lis-ev-btn-primary-text, var(--lis-ev-on-accent, #FFFFFF)); }
 .lis-btn-primary:hover { background: var(--lis-ev-btn-primary-hover-bg, var(--lis-ev-accent-hover, var(--lis-clay-700, #8C3E20))); color: var(--lis-ev-btn-primary-text, var(--lis-ev-on-accent, #FFFFFF)); }
+/* 1.28.10: My Events' empty-state "Submit an event" is Pine like the same button on
+   the account Overview. Submitting an event is free: Clay stays for paid steps. */
+.lis-my-events-empty-actions .lis-btn-primary { background: var(--lis-pine-700, #2C5240); color: var(--lis-surface, #FFFFFF); }
+.lis-my-events-empty-actions .lis-btn-primary:hover { background: var(--lis-pine-900, #16281F); color: var(--lis-surface, #FFFFFF); }
 .lis-btn-secondary { background: var(--lis-ev-btn-secondary-bg, var(--lis-ev-text, var(--lis-ink-900, #1A1D19))); color: var(--lis-ev-btn-secondary-text, var(--lis-ev-on-accent, #FFFFFF)); }
 .lis-btn-secondary:hover { background: var(--lis-ev-btn-secondary-hover-bg, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159))); color: var(--lis-ev-btn-secondary-text, var(--lis-ev-on-accent, #FFFFFF)); }
 .lis-btn-outline { background: transparent; color: var(--lis-ev-btn-outline-text, var(--lis-ev-text, var(--lis-ink-900, #1A1D19))); border: 1px solid var(--lis-ev-btn-outline-border, var(--lis-ev-text, var(--lis-ink-900, #1A1D19))); }
@@ -77,7 +81,7 @@
 
 /* ---------- Event list cards ([lis_events]) ---------- */
 
-.lis-events-list { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: 2rem 0; }
+.lis-events-list { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); margin: 2rem 0; }
 .lis-event-card { border: 1px solid var(--lis-ev-card-border, var(--lis-ev-line, var(--lis-line, #DEDFD8))); border-radius: var(--lis-ev-card-radius, var(--lis-ev-radius-container, var(--lis-radius-container, 12px))); overflow: hidden; background: var(--lis-ev-card-bg, var(--lis-ev-surface, var(--lis-surface, #FFFFFF)));
 	display: flex; flex-direction: column; transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
 .lis-event-card:hover {
@@ -165,7 +169,21 @@
 .lis-single-cats { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.85rem; }
 .lis-save-event[aria-pressed="true"] { border-color: var(--lis-ev-brand, var(--lis-pine-700, #2C5240)); color: var(--lis-ev-brand, var(--lis-pine-700, #2C5240)); }
 .lis-saved-events-title { margin: 1.5rem 0 0.75rem; }
+/* 1.28.9: the empty state's "See what's on" link differed from its text by colour alone. */
+.lis-saved-events p.lis-saved-events-empty a { text-decoration: underline; text-underline-offset: 2px; }
 .lis-saved-events-title:first-child { margin-top: 0; }
+/* 1.28.9: the next section (Saved listings) started right under the last line. */
+.lis-saved-events { margin-bottom: 48px; }
+.lis-saved-events-empty { margin: 0 0 4px; }
+/* 1.28.11: nothing saved at all: the account's empty state (lis-directory's
+   .lis-account-empty, as under Saved listings and My Listings), copied here so it
+   holds on a page without lis-directory's stylesheet. */
+.lis-saved-events-none { text-align: center; padding: 24px 0 8px; }
+.lis-saved-events-none .lis-listing-empty { margin: 0 0 16px; padding: 16px 0 8px; color: var(--lis-ink-600, #5C6159); }
+.lis-saved-events-none .lis-account-empty-actions { margin: 0; }
+.lis-saved-events-none .lis-listing-thankyou-btn { display: inline-block; padding: 12px 26px; border-radius: var(--lis-radius-control, 6px); border: 1px solid var(--lis-pine-700, #2C5240); background: var(--lis-pine-700, #2C5240); color: var(--lis-surface, #FFFFFF); font-weight: 600; text-decoration: none; }
+.lis-saved-events-none .lis-listing-thankyou-btn:hover { background: var(--lis-pine-900, #16281F); border-color: var(--lis-pine-900, #16281F); color: var(--lis-surface, #FFFFFF); }
+.lis-saved-events-none .lis-listing-thankyou-btn:focus-visible { outline: 2px solid var(--lis-pine-700, #2C5240); outline-offset: 2px; }
 .lis-saved-events-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .lis-saved-event { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--lis-ev-line, var(--lis-line, #DEDFD8)); border-radius: var(--lis-ev-radius, 10px); background: var(--lis-ev-surface, var(--lis-surface, #fff)); }
 .lis-saved-event-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -265,6 +283,12 @@
 .lis-term-archive-back { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--lis-ev-divider, var(--lis-ev-line, var(--lis-line, #DEDFD8))); }
 .lis-term-archive-back a { color: var(--lis-ev-link, var(--lis-pine-700, #2C5240)); text-decoration: none; font-weight: 600; }
 .lis-term-archive-back a:hover { color: var(--lis-ev-link-hover, var(--lis-pine-600, #37654F)); text-decoration: underline; }
+
+/* 1.28.5: 16px on touch screens so iOS doesn't zoom in on focus (phone audit 2026-12-23 M5). */
+@media (pointer: coarse) {
+	.lis-list-search-input,
+	.lis-list-filter-select select { font-size: 16px; }
+}
 
 @media (max-width: 600px) {
 	.lis-events-submit-form .lis-form-row { flex-direction: column; gap: 0; }

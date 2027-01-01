@@ -6,7 +6,8 @@
 .lin-account-settings > .lin-account-data {
 	display: flex;
 	margin-top: 0;
-	margin-bottom: 0;
+	/* 0.3.20: the button sat right on the footer (signed-in check, 2026-12-25). */
+	margin-bottom: 48px;
 }
 
 /* 1px, not the theme's 2px. The old border was #333, which isn't in the palette. */

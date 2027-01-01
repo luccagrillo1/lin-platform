@@ -52,6 +52,12 @@ html {
 	outline-offset: 2px;
 }
 
+/* Astra's scroll-to-top turns its ring off, so it needs the ring by ID (flow audit L4). */
+html body #ast-scroll-top:focus-visible {
+	outline: 2px solid var(--wp--preset--color--pine-600, #2c5240);
+	outline-offset: 2px;
+}
+
 /* 3. 100vh on a phone is the height with the browser bars hidden, so these
    ran under the address bar. dvh follows the bars; browsers without it keep
    the vh line. The 100vh rules come from the site's Additional CSS and the

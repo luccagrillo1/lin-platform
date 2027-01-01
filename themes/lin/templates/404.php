@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-get_header();
+lin_get_header();
 ?>
 	<div id="primary" class="content-area primary">
 		<section class="error-404 not-found">
@@ -35,4 +35,4 @@ get_header();
 		</section><!-- .error-404 -->
 	</div><!-- #primary -->
 <?php
-get_footer();
+lin_get_footer();

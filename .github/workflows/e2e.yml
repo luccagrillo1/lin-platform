@@ -5,6 +5,14 @@ name: e2e
 on:
   push:
     branches: [ staging ]
+    # Skip pushes that change only docs, decisions or design (Actions minutes,
+    # 2026-12-24). The pull request to main and the wpcom call still always run.
+    paths:
+      - 'plugins/**'
+      - 'themes/**'
+      - 'migrations/**'
+      - 'tests/e2e/**'
+      - '.github/workflows/e2e.yml'
   pull_request:
     branches: [ main ]
   workflow_dispatch:

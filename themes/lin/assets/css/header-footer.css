@@ -545,6 +545,17 @@ body.lis-cart-empty .lin-header__cart {
 		color: var(--search-fg);
 	}
 
+	/* Phone audit M4: a 44 px tap area around the 40 px button; it draws nothing. */
+	.lin-header .lin-header__search {
+		position: relative;
+	}
+
+	.lin-header .lin-header__search::after {
+		content: "";
+		position: absolute;
+		inset: -2px;
+	}
+
 	.lin-header {
 		--search-fg: var(--pine-900);
 		--menu-fg: var(--pine-700);
@@ -894,6 +905,17 @@ html:has(.lin-drawer[open]) {
 	background: var(--canvas);
 	-webkit-mask: var(--icon) center/contain no-repeat;
 	mask: var(--icon) center/contain no-repeat;
+}
+
+/* Phone audit M4: a 44 px tap area around the 40 px icon (inside the 10 px gap); it draws nothing. */
+.lin-footer__social-link {
+	position: relative;
+}
+
+.lin-footer__social-link::after {
+	content: "";
+	position: absolute;
+	inset: -3px;
 }
 
 .lin-footer__social-link--facebook {

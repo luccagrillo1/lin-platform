@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 wp_enqueue_style( 'lis-directory-jobs', LIS_DIRECTORY_URL . 'assets/css/jobs.css', array(), LIS_DIRECTORY_VERSION );
 
-get_header();
+function_exists( 'lin_get_header' ) ? lin_get_header() : get_header();
 
 while ( have_posts() ) :
 	the_post();
@@ -147,4 +147,4 @@ while ( have_posts() ) :
 	<?php
 endwhile;
 
-get_footer();
+function_exists( 'lin_get_footer' ) ? lin_get_footer() : get_footer();

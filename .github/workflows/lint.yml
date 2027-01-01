@@ -4,6 +4,12 @@ name: lint
 
 on:
   push:
+    # Docs-only pushes have nothing to lint (Actions minutes, 2026-12-24).
+    paths-ignore:
+      - 'docs/**'
+      - 'decisions/**'
+      - 'design/**'
+      - '**.md'
   pull_request:
 
 permissions:

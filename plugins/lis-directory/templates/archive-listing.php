@@ -48,7 +48,7 @@ if ( $lis_paged > 1 && ! $lis_query->have_posts() ) {
 	return;
 }
 
-get_header();
+function_exists( 'lin_get_header' ) ? lin_get_header() : get_header();
 
 $title = is_tax( 'lis_listing_category' ) ? single_term_title( '', false ) : 'Listings';
 ?>
@@ -80,8 +80,18 @@ $title = is_tax( 'lis_listing_category' ) ? single_term_title( '', false ) : 'Li
 
 		<div class="lis-listing-grid" data-lis-listing-results>
 			<?php
+			// Cards come from $lis_query, not the main loop, so WordPress marked
+			// none of the 36 photos lazy and a phone fetched them all up front
+			// (/listings/ LCP 2.7 -> 3.3 s, +380 KB, 2026-12-23). The first row
+			// (up to 4 cards) stays eager, the first keeps fetchpriority high.
+			$lis_card_i = 0;
 			while ( $lis_query->have_posts() ) :
 				$lis_query->the_post();
+				$lis_img_attr = array( 'class' => 'lis-listing-card-thumb' );
+				if ( $lis_card_i++ >= 4 ) {
+					$lis_img_attr['loading']       = 'lazy';
+					$lis_img_attr['fetchpriority'] = 'auto';
+				}
 				$post_id     = get_the_ID();
 				$type        = lis_directory_get_listing_type( $post_id );
 				$address     = get_post_meta( $post_id, '_lis_listing_address', true );
@@ -106,7 +116,7 @@ $title = is_tax( 'lis_listing_category' ) ? single_term_title( '', false ) : 'Li
 				?>
 				<a class="lis-listing-card" href="<?php the_permalink(); ?>" <?php echo $address ? 'data-address="' . esc_attr( $address ) . '" data-title="' . esc_attr( get_the_title() ) . '"' : ''; ?>>
 					<?php if ( $thumb_id ) : ?>
-						<?php echo wp_get_attachment_image( $thumb_id, 'medium', false, array( 'class' => 'lis-listing-card-thumb', 'alt' => lis_directory_listing_image_alt( $thumb_id, $post_id ) ) ); ?>
+						<?php echo wp_get_attachment_image( $thumb_id, 'medium', false, $lis_img_attr + array( 'alt' => lis_directory_listing_image_alt( $thumb_id, $post_id ) ) ); ?>
 					<?php else : ?>
 						<?php echo lis_directory_render_listing_fallback_image( $post_id, 'card' ); // phpcs:ignore -- escaped inside helper. ?>
 					<?php endif; ?>
@@ -169,4 +179,4 @@ $title = is_tax( 'lis_listing_category' ) ? single_term_title( '', false ) : 'Li
 	<?php endif; ?>
 </div>
 <?php
-get_footer();
+function_exists( 'lin_get_footer' ) ? lin_get_footer() : get_footer();

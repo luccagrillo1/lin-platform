@@ -14,3 +14,9 @@
 		justify-content: center;
 	}
 }
+
+/* 0.3.21: with no listings the dashboard's empty state has its own "Add a
+   listing" button right below, so this one is hidden then: one add button. */
+.lin-account-listings:has(.lis-account-empty) > .lin-account-add {
+	display: none;
+}

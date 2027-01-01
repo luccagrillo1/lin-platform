@@ -580,6 +580,8 @@
     var stages = [].slice.call(root.querySelectorAll('[data-stage]')), items = [].slice.call(root.querySelectorAll('[data-p]'));
     var planes = [].slice.call(root.querySelectorAll('.d10-hero [data-k]')), tickRow = root.querySelector('.v-tick-row'), raf = 0;
     function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    /* Held sideways on a phone the hero isn't sticky (verified.css), so its photos stay put. */
+    var shortLand = matchMedia('(orientation: landscape) and (max-height: 500px)');
     if (reduced) {
       root.querySelector('.d10').classList.add('is-still');
       items.concat(stages).forEach(function (el) { el.style.setProperty('--p', 1); el.style.setProperty('--sp', 1); });
@@ -588,7 +590,7 @@
     function frame() {
       raf = 0; var vh = innerHeight;
       stages.forEach(function (s) { var r = s.getBoundingClientRect(); s.style.setProperty('--sp', clamp(-r.top / Math.max(1, r.height - vh)).toFixed(4)); });
-      var hr = stages[0].getBoundingClientRect(), hp = clamp(-hr.top / Math.max(1, hr.height - vh));
+      var hr = stages[0].getBoundingClientRect(), hp = shortLand.matches ? 0 : clamp(-hr.top / Math.max(1, hr.height - vh));
       planes.forEach(function (p) { p.style.transform = 'translate3d(0,' + (-hp * vh * parseFloat(p.dataset.k)).toFixed(1) + 'px,0)'; });
       items.forEach(function (el) { var r = el.getBoundingClientRect(); el.style.setProperty('--p', clamp((vh - r.top) / (vh * 0.75)).toFixed(4)); });
       var tr = tickRow.getBoundingClientRect(); tickRow.classList.toggle('run', tr.top < vh && tr.bottom > 0);

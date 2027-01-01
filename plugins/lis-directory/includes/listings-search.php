@@ -113,6 +113,12 @@ function lis_directory_disable_infinite_scroll_on_listings( $supported ) {
 	if ( is_post_type_archive( 'lis_listing' ) || is_tax( array( 'lis_listing_category', 'lis_listing_feature' ) ) ) {
 		return false;
 	}
+	// The job board shows every open job on one page and draws its own lists,
+	// so Infinite Scroll has nothing to add; its script threw a TypeError
+	// looking for a post container there (production flows audit L6).
+	if ( is_post_type_archive( 'lis_job' ) || is_tax( 'lis_job_category' ) ) {
+		return false;
+	}
 	return $supported;
 }
 

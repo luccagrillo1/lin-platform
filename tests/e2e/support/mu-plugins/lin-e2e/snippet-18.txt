@@ -1,0 +1,71 @@
+
+/**
+ * LIS v2.1 - REST API Login Endpoint
+ * Handles AJAX login requests from the custom login form
+ */
+
+// Register REST API endpoint
+add_action('rest_api_init', function() {
+    register_rest_route('lis/v1', '/login', array(
+        'methods' => 'POST',
+        'callback' => 'lis_rest_login_handler',
+        'permission_callback' => '__return_true',
+    ));
+});
+
+// Handle login requests
+function lis_rest_login_handler($request) {
+    // Verify nonce
+    $nonce = $request->get_param('lis_nonce');
+    if (!wp_verify_nonce($nonce, 'lis_ajax_login')) {
+        return new WP_Error('invalid_nonce', 'Security check failed', array('status' => 403));
+    }
+    
+    // Get credentials
+    $username = sanitize_text_field($request->get_param('username'));
+    $password = $request->get_param('password');
+    $remember = $request->get_param('remember') === true || $request->get_param('remember') === 'true';
+    
+    // Validate
+    if (empty($username) || empty($password)) {
+        return new WP_REST_Response(array(
+            'success' => false,
+            'data' => array('message' => 'Username and password are required.')
+        ), 200);
+    }
+    
+    // Attempt login
+    $creds = array(
+        'user_login' => $username,
+        'user_password' => $password,
+        'remember' => $remember
+    );
+    
+    $user = wp_signon($creds, is_ssl());
+    
+    if (is_wp_error($user)) {
+        return new WP_REST_Response(array(
+            'success' => false,
+            'data' => array('message' => 'Invalid username or password.')
+        ), 200);
+    }
+    
+    // Success
+    return new WP_REST_Response(array(
+        'success' => true,
+        'data' => array(
+            'message' => 'Login successful!',
+            'redirect' => home_url()
+        )
+    ), 200);
+}
+
+// Output AJAX config to frontend
+add_action('wp_head', function() {
+    if (is_user_logged_in()) return;
+    
+    $nonce = wp_create_nonce('lis_ajax_login');
+    $ajax_url = rest_url('lis/v1/login');
+    
+    echo "<script>var lisAjax = { url: '" . esc_js($ajax_url) . "', nonce: '" . esc_js($nonce) . "' };</script>\n";
+});

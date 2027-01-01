@@ -199,6 +199,23 @@ function lis_events_taxonomy_template( $template ) {
 add_filter( 'taxonomy_template', 'lis_events_taxonomy_template' );
 
 /**
+ * Organizer, venue and category pages draw their own event list (above), not
+ * the main loop, so Jetpack Infinite Scroll has nothing to append and its
+ * script threw "Cannot read properties of null (reading 'children')" there
+ * (production flows audit L6). Turn it off on these pages and the events archive.
+ *
+ * @param bool $supported Whether Infinite Scroll runs on this page.
+ * @return bool
+ */
+function lis_events_disable_infinite_scroll( $supported ) {
+	if ( is_post_type_archive( 'lis_event' ) || is_tax( [ 'lis_event_organizer', 'lis_event_venue', 'lis_event_category' ] ) ) {
+		return false;
+	}
+	return $supported;
+}
+add_filter( 'infinite_scroll_archive_supported', 'lis_events_disable_infinite_scroll', 99 );
+
+/**
  * Category pages for search (v1.13.0, idea 32): "Arts & Culture events in
  * Sandpoint" as the heading, and — unless the category has its own SEOPress
  * title/description — a matching title and a factual description naming the
@@ -212,7 +229,7 @@ function lis_events_category_heading( $term ) {
 	return lis_events_decode_entities( $term->name ) . ' events in ' . lis_events_category_place();
 }
 
-function lis_events_category_upcoming_titles( $term, $limit = 3 ) {
+function lis_events_category_upcoming_titles( $term, $limit = 3, $taxonomy = 'lis_event_category' ) {
 	$q = new WP_Query( [
 		'post_type'      => 'lis_event',
 		'post_status'    => 'publish',
@@ -223,7 +240,7 @@ function lis_events_category_upcoming_titles( $term, $limit = 3 ) {
 		'order'          => 'ASC',
 		'no_found_rows'  => true,
 		'meta_query'     => [ [ 'key' => '_lis_end_unix', 'value' => time(), 'compare' => '>=', 'type' => 'NUMERIC' ] ],
-		'tax_query'      => [ [ 'taxonomy' => 'lis_event_category', 'field' => 'term_id', 'terms' => $term->term_id, 'include_children' => true ] ],
+		'tax_query'      => [ [ 'taxonomy' => $taxonomy, 'field' => 'term_id', 'terms' => $term->term_id, 'include_children' => true ] ],
 	] );
 	$titles = [];
 	foreach ( $q->posts as $id ) {
@@ -261,3 +278,58 @@ add_filter( 'seopress_titles_desc', function ( $desc ) {
 	}
 	return sprintf( '%d upcoming %s event%s in %s, Idaho, including %s. Dates, times and venues.', $count, $name, 1 === $count ? '' : 's', lis_events_category_place(), implode( ', ', $titles ) );
 }, 20 );
+
+/**
+ * Organizer and venue pages ("Events by Sandi", "Events at Barrel 33") had no
+ * meta or og description (SEO audit 2026-12-23, F3). Unless the term has its
+ * own SEOPress description, SEOPress gets a factual one naming the next few
+ * events; SEOPress builds og:description from it. Without SEOPress the same
+ * text is printed in wp_head, once.
+ */
+function lis_events_org_venue_meta_desc() {
+	if ( ! is_tax( [ 'lis_event_organizer', 'lis_event_venue' ] ) ) {
+		return '';
+	}
+	$term = get_queried_object();
+	if ( ! $term instanceof WP_Term || '' !== trim( (string) get_term_meta( $term->term_id, '_seopress_titles_desc', true ) ) ) {
+		return '';
+	}
+	$name  = lis_events_decode_entities( $term->name );
+	$place = lis_events_category_place();
+	$lead  = 'lis_event_venue' === $term->taxonomy ? 'at ' . $name . ' in ' . $place : 'by ' . $name . ' in ' . $place;
+	list( $count, $titles ) = lis_events_category_upcoming_titles( $term, 3, $term->taxonomy );
+	if ( ! $count ) {
+		$desc = 'Events ' . $lead . ', Idaho, on the Living in Sandpoint event calendar, with dates, times and venues.';
+	} else {
+		$desc = sprintf( '%d upcoming event%s %s, Idaho, including %s. Dates, times and venues.', $count, 1 === $count ? '' : 's', $lead, implode( ', ', $titles ) );
+	}
+	if ( mb_strlen( $desc ) > 158 ) {
+		$cut  = mb_substr( $desc, 0, 155 );
+		$sp   = mb_strrpos( $cut, ' ' );
+		$desc = rtrim( $sp > 100 ? mb_substr( $cut, 0, $sp ) : $cut, ' ,.;:-' ) . '…';
+	}
+	return $desc;
+}
+
+$GLOBALS['lis_events_org_venue_desc_done'] = false;
+
+add_filter( 'seopress_titles_desc', function ( $desc ) {
+	$GLOBALS['lis_events_org_venue_desc_done'] = true;
+	if ( '' === trim( (string) $desc ) ) {
+		$ours = lis_events_org_venue_meta_desc();
+		if ( '' !== $ours ) {
+			return $ours;
+		}
+	}
+	return $desc;
+}, 20 );
+
+add_action( 'wp_head', function () {
+	if ( $GLOBALS['lis_events_org_venue_desc_done'] || defined( 'SEOPRESS_VERSION' ) ) {
+		return;
+	}
+	$desc = lis_events_org_venue_meta_desc();
+	if ( '' !== $desc ) {
+		echo '<meta name="description" content="' . esc_attr( $desc ) . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped.
+	}
+}, 99 );

@@ -113,7 +113,7 @@ function lis_events_render_calendar_hero( $submit_url ) {
 				<?php endforeach; ?>
 			</p>
 			<?php if ( $submit_url ) : ?>
-				<p class="lis-cal-hero__line">Putting something on? <a href="<?php echo esc_url( $submit_url ); ?>">Add your event free <span aria-hidden="true">&rarr;</span></a></p>
+				<p class="lis-cal-hero__line">Putting something on? <a href="<?php echo esc_url( $submit_url ); ?>">Add your event free&nbsp;<span aria-hidden="true">&rarr;</span></a></p>
 			<?php endif; ?>
 		</div>
 		<?php if ( $slot ) : ?>
@@ -296,6 +296,40 @@ function lis_events_redirect_archive_to_calendar() {
 	exit;
 }
 add_action( 'template_redirect', 'lis_events_redirect_archive_to_calendar' );
+
+/**
+ * Astra's breadcrumbs on single events and event term pages link "Events" to
+ * the post-type archive (/events/), which 301s to the calendar page. Point the
+ * link straight at the calendar (SEO audit 2026-12-23, F2). Only the link
+ * changes; /events/ keeps its 301, and get_post_type_archive_link() is left
+ * alone so /events/feed/ still works.
+ */
+function lis_events_breadcrumb_calendar_link( $items ) {
+	$archive = get_post_type_archive_link( 'lis_event' );
+	$target  = lis_events_calendar_page_url();
+	if ( ! $archive || ! $target || ! is_array( $items ) ) {
+		return $items;
+	}
+	$from = 'href="' . esc_url( $archive ) . '"';
+	$to   = 'href="' . esc_url( $target ) . '"';
+	foreach ( $items as $i => $item ) {
+		if ( is_string( $item ) && false !== strpos( $item, $from ) ) {
+			$items[ $i ] = str_replace( $from, $to, $item );
+		}
+	}
+	return $items;
+}
+add_filter( 'astra_breadcrumb_trail_items', 'lis_events_breadcrumb_calendar_link' );
+
+/**
+ * Keep /events/ (the post-type archive, which 301s to the calendar) out of
+ * SEOPress's lis_event sitemap; the calendar page is already in the page
+ * sitemap (SEO audit 2026-12-23, F2). No URL changes.
+ */
+function lis_events_sitemap_no_archive( $url_xml, $post_type = '' ) {
+	return 'lis_event' === $post_type ? '' : $url_xml;
+}
+add_filter( 'seopress_sitemaps_no_archive_link', 'lis_events_sitemap_no_archive', 10, 2 );
 
 function lis_events_find_submit_page_url() {
 	static $cached = null;
@@ -565,6 +599,29 @@ function lis_events_calendar_body_class( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'lis_events_calendar_body_class' );
+
+/**
+ * With our header on, the page's old photo banner (everything in the content
+ * before the header) is hidden by CSS (calendar.css on the Spectra page, lin's
+ * event-calendar.css on the lin one), but its "event calendar" h1 was still a
+ * second h1 next to the header's (SEO audit 2026-12-23, F4). Those hidden
+ * headings become h2, so the visible headline is the page's one h1. Nothing
+ * a visitor sees changes; the stored page content isn't touched.
+ */
+function lis_events_calendar_demote_banner_h1( $content ) {
+	$post = get_post();
+	if ( ! is_singular() || ! $post || ! in_the_loop() || ! is_main_query() || (int) get_queried_object_id() !== (int) $post->ID
+		|| ! has_shortcode( $post->post_content, 'lis_events_calendar' ) || ! lis_events_calendar_header_on() ) {
+		return $content;
+	}
+	$at = strpos( $content, '<section class="lis-cal-hero' );
+	if ( false === $at || false === stripos( substr( $content, 0, $at ), '<h1' ) ) {
+		return $content;
+	}
+	$banner = preg_replace( '#<h1(\s[^>]*)?>(.*?)</h1>#is', '<h2$1>$2</h2>', substr( $content, 0, $at ) );
+	return $banner . substr( $content, $at );
+}
+add_filter( 'the_content', 'lis_events_calendar_demote_banner_h1', 20 );
 
 /**
  * Shorter page hero on the calendar page (v1.14.0, idea 39): the page's first

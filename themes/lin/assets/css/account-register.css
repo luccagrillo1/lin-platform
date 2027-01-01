@@ -116,3 +116,30 @@
 		padding-left: 18px;
 	}
 }
+
+/* Signed in, WP User Manager prints its "You are currently logged in" notice in
+   place of the form, so the "By creating an account, you agree…" line under it
+   had no form to belong to. Hidden only when that notice is there. */
+.lin-account-register .lin-account-card-body:has(> .wpum-already-logged-in) > .wp-block-paragraph {
+	display: none;
+}
+
+/* WP User Manager's info notice ("You are currently logged in as …", shown in
+   place of the form when signed in): its own #3a87ad text on #d9edf7 was 3.3:1
+   and its links differed from the text by colour alone. Info #2A5B78 (Design
+   System v2.0) is 6:1 there; links take the text colour and an underline. */
+.lin-account-register .wpum-message.info {
+	color: #2A5B78;
+}
+
+.lin-account-register .wpum-message.info a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/* The terms line's two links differed from its text by colour alone (1.4:1). */
+.lin-account-register .lin-account-card-body > .wp-block-paragraph a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}

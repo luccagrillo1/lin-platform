@@ -34,7 +34,7 @@ body.lis-post-page .entry-header{display:none}
 .lp-main{min-width:0}
 
 /* what are you posting: three tiles */
-.lp .lis-job-form .lis-job-kind{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 22px;padding:0;border:0;background:none;border-radius:0}
+.lp .lis-job-form .lis-job-kind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;margin:0 0 22px;padding:0;border:0;background:none;border-radius:0}
 .lp .lis-job-kind legend{float:none;width:auto;margin:0 0 12px;padding:0;font:700 13px/1 inherit;letter-spacing:.12em;text-transform:uppercase;color:var(--lp-soft)}
 .lp .lis-job-kind legend::before{content:none}
 .lp .lis-job-form .lp-tile{position:relative;display:grid;gap:5px;align-content:start;margin:0;padding:18px 18px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--lp-line);cursor:pointer;transition:box-shadow .2s,transform .2s var(--lp-ease),background .2s}

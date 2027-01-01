@@ -15,10 +15,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LIN_THEME_VERSION', '0.3.10' );
+define( 'LIN_THEME_VERSION', '0.3.22' );
 
 require_once __DIR__ . '/inc/templates.php';
 require_once __DIR__ . '/inc/header-footer.php';
+require_once __DIR__ . '/inc/shell.php';
+require_once __DIR__ . '/inc/setup.php';
+require_once __DIR__ . '/inc/palette.php';
+require_once __DIR__ . '/inc/scroll-to-top.php';
+require_once __DIR__ . '/inc/breadcrumbs.php';
 require_once __DIR__ . '/inc/shared-blocks.php';
 require_once __DIR__ . '/inc/news.php';
 require_once __DIR__ . '/inc/posts.php';

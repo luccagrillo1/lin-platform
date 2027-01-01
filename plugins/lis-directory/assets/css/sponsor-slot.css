@@ -335,7 +335,7 @@ body:has(.lis-sponsor-offer) .ast-archive-description {
 /* The pages side by side on wide screens. */
 .lis-sponsor-offer__pages {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 	gap: 20px;
 	align-items: start;
 }

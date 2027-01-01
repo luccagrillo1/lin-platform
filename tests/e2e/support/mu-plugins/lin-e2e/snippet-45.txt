@@ -1,0 +1,108 @@
+/**
+ * LIS Login Prompt v3.2 (LIS v2.17.0) - replaces "LIS Content Gate v2.1" (#17).
+ * Non-blocking frosted card: logged-out only,
+ * v3.1 (2026-11-16): no auto-open; opens only on gated clicks, window.lisOpenLoginCard() or a lis:login-required event. Not printed on home. No overlay.
+ * v3.2 (2026-11-16): on the WPUM login page the card renders inline in place of the WPUM form (form stays as the no-JS fallback).
+ * Posts to /wp-json/lis/v1/login via lisAjax (Snippet #18). Admin preview: ?lis_prompt_preview=1
+ */
+add_action( 'wp_footer', function () {
+	$inline = function_exists( 'wpum_get_core_page_id' ) && (int) wpum_get_core_page_id( 'login' ) && is_page( (int) wpum_get_core_page_id( 'login' ) );
+	$preview = isset( $_GET['lis_prompt_preview'] ) && current_user_can( 'manage_options' );
+	if ( is_user_logged_in() && ! $preview ) { return; }
+	if ( is_front_page() && ! $preview ) { return; }
+	?><style id="lis-login-card-css">
+#lis-login-card{position:fixed;right:20px;bottom:20px;z-index:99990;width:360px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:22px 22px 18px;border-radius:12px;border:1px solid transparent;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.15) 40%,rgba(255,255,255,0) 62%) padding-box,linear-gradient(rgba(251,250,246,.32),rgba(251,250,246,.32)) padding-box,linear-gradient(135deg,#FFFFFF 0%,rgba(255,255,255,.55) 35%,rgba(22,40,31,.12) 55%,rgba(255,255,255,.5) 85%,rgba(255,255,255,.95) 100%) border-box;-webkit-backdrop-filter:blur(5px) saturate(140%);backdrop-filter:blur(5px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 20px 50px rgba(22,40,31,.20),0 2px 6px rgba(22,40,31,.08);font-family:'Source Sans 3',sans-serif;color:var(--lis-ink-900,#1A1D19);opacity:0;transform:translateY(16px);transition:opacity .25s ease,transform .3s cubic-bezier(.22,1,.36,1);}
+#lis-login-card.is-in{opacity:1;transform:none;}
+#lis-login-card[hidden]{display:none !important;}
+#lis-login-card .lis-lc-close{position:absolute;top:10px;right:10px;width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:var(--lis-ink-600,#5C6159);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
+#lis-login-card .lis-lc-close:hover{background:var(--lis-pine-100,#E4EBE4);color:var(--lis-pine-900,#16281F);}
+#lis-login-card .lis-lc-eyebrow{margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--lis-ink-600,#5C6159);}
+#lis-login-card h2{margin:0 0 6px;font-family:'Gabarito',sans-serif;font-weight:600;font-size:22px;letter-spacing:-.015em;color:var(--lis-pine-900,#16281F);line-height:1.15;}
+#lis-login-card .lis-lc-sub{margin:0 0 16px;font-size:14.5px;line-height:1.45;color:var(--lis-ink-600,#5C6159);}
+#lis-login-card label.lis-lc-field{display:block;margin:0 0 10px;font-size:13px;font-weight:600;color:var(--lis-ink-900,#1A1D19);}
+#lis-login-card label.lis-lc-field input{display:block;width:100%;box-sizing:border-box;margin-top:4px;height:44px;padding:0 12px;border:1px solid var(--lis-line,#DEDFD8);border-radius:6px;background:rgba(255,255,255,.86);font:400 16px 'Source Sans 3',sans-serif;color:var(--lis-ink-900,#1A1D19);box-shadow:none;transition:border-color .15s ease,box-shadow .15s ease;}
+#lis-login-card label.lis-lc-field input:focus{outline:none;border-color:var(--lis-pine-700,#2C5240);box-shadow:0 0 0 3px var(--lis-pine-100,#E4EBE4);}
+#lis-login-card .lis-lc-row{display:flex;align-items:center;justify-content:space-between;margin:2px 0 12px;font-size:13.5px;}
+#lis-login-card .lis-lc-check{display:inline-flex;align-items:center;gap:6px;color:var(--lis-ink-600,#5C6159);cursor:pointer;}
+#lis-login-card .lis-lc-check input{accent-color:var(--lis-pine-700,#2C5240);width:15px;height:15px;margin:0;}
+#lis-login-card a{color:var(--lis-pine-700,#2C5240);font-weight:600;text-decoration:none;}
+#lis-login-card a:hover{text-decoration:underline;text-underline-offset:3px;}
+#lis-login-card .lis-lc-msg{min-height:0;margin:0 0 10px;font-size:13.5px;color:var(--lis-error,#8E1D33);}
+#lis-login-card .lis-lc-msg:empty{display:none;}
+#lis-login-card .lis-lc-msg.is-ok{color:var(--lis-pine-700,#2C5240);}
+#lis-login-card .lis-lc-submit{width:100%;height:44px;border:0;border-radius:6px;background:var(--lis-pine-700,#2C5240);color:var(--lis-canvas,#FBFAF6);font:600 16px 'Source Sans 3',sans-serif;cursor:pointer;transition:background-color .15s ease;}
+#lis-login-card .lis-lc-submit:hover{background:var(--lis-pine-600,#37654F);}
+#lis-login-card .lis-lc-submit[disabled]{opacity:.7;cursor:wait;}
+#lis-login-card .lis-lc-foot{margin:12px 0 0;font-size:13.5px;color:var(--lis-ink-600,#5C6159);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;}
+#lis-login-card .lis-lc-later{border:0;background:none;padding:0;font:600 13.5px 'Source Sans 3',sans-serif;color:var(--lis-ink-600,#5C6159);cursor:pointer;}
+#lis-login-card .lis-lc-later:hover{color:var(--lis-pine-900,#16281F);text-decoration:underline;text-underline-offset:3px;}
+@media (max-width:600px){#lis-login-card{left:12px;right:12px;bottom:12px;width:auto;padding:18px 16px 14px;}#lis-login-card h2{font-size:20px;margin-bottom:12px;}#lis-login-card .lis-lc-eyebrow,#lis-login-card .lis-lc-sub{display:none;}#lis-login-card label.lis-lc-field{margin-bottom:8px;}#lis-login-card label.lis-lc-field input{height:42px;}#lis-login-card .lis-lc-row{margin-bottom:10px;}#lis-login-card .lis-lc-foot{margin-top:10px;}}
+@media (prefers-reduced-motion:reduce){#lis-login-card{transition:none;transform:none;}}
+
+/* v3.2: inline on the WPUM login page */
+#lis-login-card.is-inline{position:relative;right:auto;bottom:auto;z-index:auto;width:100%;max-width:420px;margin:8px auto 32px;opacity:1;transform:none;transition:none;}
+#lis-login-card.is-inline .lis-lc-close,#lis-login-card.is-inline .lis-lc-later,#lis-login-card.is-inline .lis-lc-eyebrow,#lis-login-card.is-inline #lis-lc-title,#lis-login-card.is-inline .lis-lc-sub{display:none;}
+.lis-login-inline-on .wpum-login-form,.lis-login-inline-on .wpum-action-links{display:none !important;}
+</style>
+<div id="lis-login-card" data-preview="<?php echo $preview ? '1' : '0'; ?>" data-inline="<?php echo $inline ? '1' : '0'; ?>" role="dialog" aria-modal="false" aria-labelledby="lis-lc-title" hidden>
+<button type="button" class="lis-lc-close" aria-label="Close">&times;</button>
+<p class="lis-lc-eyebrow">Living in Sandpoint</p>
+<h2 id="lis-lc-title">Sign in or create a free account.</h2>
+<p class="lis-lc-sub">You&rsquo;ll need an account to post listings, add events, and save places. It&rsquo;s free.</p>
+<form class="lis-lc-form" novalidate>
+<label class="lis-lc-field">Username or email<input name="username" type="text" autocomplete="username" required></label>
+<label class="lis-lc-field">Password<input name="password" type="password" autocomplete="current-password" required></label>
+<div class="lis-lc-row"><label class="lis-lc-check"><input type="checkbox" name="remember" value="1"> Remember me</label><a href="/account/password-reset/">Forgot password?</a></div>
+<p class="lis-lc-msg" role="alert" aria-live="polite"></p>
+<button type="submit" class="lis-lc-submit">Sign in</button>
+</form>
+<p class="lis-lc-foot"><span>New here? <a class="lis-lc-register" href="/account/register/">Create a free account</a></span><button type="button" class="lis-lc-later">Maybe later</button></p>
+</div>
+<script>(function(){
+var card=document.getElementById('lis-login-card');if(!card)return;
+var preview=card.getAttribute('data-preview')==='1';
+// Links that need an account. Matched against the link's pathname.
+var GATED=[/\/add-listing\/?$/,/\/post-job-opening\/?$/,/\/my-job-postings\/?$/,/\/claim/,/^\/account\/(listings|events|saved)\/?$/];
+var intended=null,lastFocus=null;
+function loggedIn(){return document.body.classList.contains('logged-in');}
+function show(target){
+  intended=target||null;
+  try{if(intended)sessionStorage.setItem('lis_intended_action',intended);}catch(e){}
+  var reg=card.querySelector('.lis-lc-register');
+  if(reg){reg.href='/account/register/'+(intended?'?redirect_to='+encodeURIComponent(intended):'');}
+  lastFocus=document.activeElement;
+  card.hidden=false;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){card.classList.add('is-in');var f=card.querySelector('input[name=username]');if(f)f.focus();});});
+}
+function hide(){if(card.classList.contains('is-inline'))return;card.classList.remove('is-in');setTimeout(function(){card.hidden=true;},300);if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+window.lisOpenLoginCard=function(target){if(!loggedIn())show(target||location.href);};
+document.addEventListener('lis:login-required',function(e){window.lisOpenLoginCard(e&&e.detail&&e.detail.url);});
+function gatedHref(el){
+  if(el.closest('#lis-login-card'))return null;
+  var g=el.closest('[data-requires-login],[data-lis-gated]');
+  if(g)return g.getAttribute('href')||g.getAttribute('data-href')||location.href;
+  var a=el.closest('a[href]');if(!a)return null;
+  if(a.origin!==location.origin)return null;
+  var path=a.pathname;for(var i=0;i<GATED.length;i++){if(GATED[i].test(path))return a.href;}
+  return null;
+}
+// Capture phase on window: runs before document-level handlers (Snippet #16 / PUM).
+window.addEventListener('click',function(e){
+  if(loggedIn()||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var href=gatedHref(e.target);if(!href)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  show(href);
+},true);
+card.querySelector('.lis-lc-close').addEventListener('click',hide);
+card.querySelector('.lis-lc-later').addEventListener('click',hide);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!card.hidden)hide();});
+var form=card.querySelector('form'),msg=card.querySelector('.lis-lc-msg'),btn=card.querySelector('.lis-lc-submit');
+form.addEventListener('submit',function(e){e.preventDefault();msg.className='lis-lc-msg';msg.textContent='';
+if(typeof lisAjax==='undefined'||!lisAjax.url){location.href='/account/login/'+(intended?'?redirect_to='+encodeURIComponent(intended):'');return;}
+var u=form.username.value.trim(),pw=form.password.value;if(!u||!pw){msg.textContent='Enter your username or email and password.';return;}
+btn.disabled=true;btn.textContent='Signing in…';
+fetch(lisAjax.url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:pw,remember:form.remember.checked?1:0,lis_nonce:lisAjax.nonce})}).then(function(r){return r.json();}).then(function(d){if(d&&d.success){msg.className='lis-lc-msg is-ok';msg.textContent='Signed in. One moment…';try{sessionStorage.removeItem('lis_intended_action');}catch(x){}setTimeout(function(){if(intended&&intended!==location.href){location.href=intended;}else{location.reload();}},400);}else{btn.disabled=false;btn.textContent='Sign in';msg.textContent=(d&&d.data&&d.data.message)?String(d.data.message).replace(/<[^>]*>/g,''):'That username or password didn’t match.';}}).catch(function(){btn.disabled=false;btn.textContent='Sign in';msg.textContent='Couldn’t reach the server. Try again.';});});
+if(card.getAttribute('data-inline')==='1'&&!loggedIn()){var wf=document.querySelector('.wpum-login-form');if(wf){var rt='';try{rt=new URL(location.href).searchParams.get('redirect_to')||'';var ru=new URL(rt,location.href);rt=ru.origin===location.origin?ru.href:'';}catch(x){rt='';}intended=rt||(location.origin+'/account/');var reg2=card.querySelector('.lis-lc-register');if(reg2&&rt){reg2.href='/account/register/?redirect_to='+encodeURIComponent(rt);}card.classList.add('is-inline','is-in');card.setAttribute('role','region');card.setAttribute('aria-label','Sign in');card.removeAttribute('aria-modal');wf.parentNode.insertBefore(card,wf);card.hidden=false;document.body.classList.add('lis-login-inline-on');}}
+if(preview){setTimeout(function(){show(null);},300);}
+})();</script><?php
+}, 50 );

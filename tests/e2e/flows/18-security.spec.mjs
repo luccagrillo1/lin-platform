@@ -1,4 +1,4 @@
-// Flow 17: fixes from the production security review of 2026-12-23
+// Flow 18: fixes from the production security review of 2026-12-23
 // (docs/theme/audits/2026-12-23-production-security.md), lis-directory 0.88.8.
 //   #1 Get verified's sign-in runs WordPress's `authenticate` chain and refuses staff accounts.
 //   #2/#5 Plan, payment and contact-email listing meta stay out of anonymous REST reads.

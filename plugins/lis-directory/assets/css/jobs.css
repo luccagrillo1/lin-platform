@@ -235,6 +235,11 @@
 	color: var(--lis-dir-color-text-muted, var(--lis-ink-600, #5C6159));
 }
 
+/* 0.88.14: "Post a new job" sat right on the empty box (no gap). */
+.lis-job-dashboard > p:has(> .lis-job-btn--primary) {
+	margin: 0 0 16px;
+}
+
 .lis-job-empty {
 	padding: 28px;
 	border: 1px dashed var(--lis-dir-color-line, var(--lis-line, #DEDFD8));

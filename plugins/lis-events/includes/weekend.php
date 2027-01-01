@@ -631,18 +631,25 @@ function lis_events_weekend_shortcode( $atts ) {
 			var secs=[].slice.call(document.querySelectorAll('.lis-weekend[data-lis-wk="days"]'));
 			function sbw(){root.style.setProperty('--lis-sbw',Math.max(0,window.innerWidth-root.clientWidth)+'px');}
 			sbw();window.addEventListener('resize',sbw);
-			/* Two-line title: line 1 drifts left, line 2 right, tied to scroll. */
+			/* Two-line title: line 1 drifts left, line 2 right, tied to scroll. Each line only
+			   drifts as far as keeps its text on screen with a 20 px margin (phone audit L2:
+			   at 320 px the full drift cut "This weekend" and "in Sandpoint." off at the edges). */
 			function poster(sec){
 				var l=sec.querySelectorAll('.lis-wk-l');if(l.length<2||reduce)return;
-				var raf=0;
+				var raf=0,lim=null;
+				function span(e){var t=e.style.transform;e.style.transform='none';var g=document.createRange();g.selectNodeContents(e);var b=g.getBoundingClientRect();e.style.transform=t;return b;}
+				function bounds(){var w=document.documentElement.clientWidth;lim=[].map.call(l,function(e){var b=span(e);return [Math.min(0,20-b.left),Math.max(0,w-20-b.right)];});}
+				function cl(v,i){return Math.max(lim[i][0],Math.min(lim[i][1],v));}
 				function f(){
-					raf=0;var r=sec.getBoundingClientRect(),vh=window.innerHeight,end=-Math.min(sec.offsetHeight,vh*1.2);
+					raf=0;if(!lim)bounds();var r=sec.getBoundingClientRect(),vh=window.innerHeight,end=-Math.min(sec.offsetHeight,vh*1.2);
 					var p=Math.max(0,Math.min(1,(vh-r.top)/(vh-end))),k=(p-0.3)*260;
-					l[0].style.transform='translate3d('+(-k).toFixed(1)+'px,0,0)';
-					l[1].style.transform='translate3d('+k.toFixed(1)+'px,0,0)';
+					l[0].style.transform='translate3d('+cl(-k,0).toFixed(1)+'px,0,0)';
+					l[1].style.transform='translate3d('+cl(k,1).toFixed(1)+'px,0,0)';
 				}
 				function req(){if(!raf)raf=requestAnimationFrame(f);}
-				window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);f();
+				window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',function(){lim=null;req();});
+				if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lim=null;req();});
+				f();
 			}
 			/* Columns rise in once they reach 88% of the screen. A scroll check, not IO, so a fast scroll or a day-bar jump never skips it. */
 			function reveal(sec){

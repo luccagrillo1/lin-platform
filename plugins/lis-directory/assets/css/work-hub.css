@@ -177,3 +177,5 @@ html.wh-touring .wh-spot,html.wh-touring .wh-tip{display:block}
 .wh .wh-meta .wh-dir{color:var(--wh-pine-700);font-weight:700}
 /* Keyboard focus rings (0.88.3): the town and type chips reset with all:unset, which dropped the ring above. */
 .wh .wh-towns button:not(.wh-dot):focus-visible,.wh .wh-types button:focus-visible,.wh .wh-tabs button:focus-visible,.wh-tip-btns button:focus-visible{outline:2px solid var(--wh-pine-900);outline-offset:2px}
+/* Keyboard focus ring (flow audit L4): the search field's pale focus shadow was hard to see. */
+.wh .wh-tools .wh-search input:focus-visible{outline:2px solid var(--wh-pine-900);outline-offset:2px}

@@ -203,7 +203,7 @@
 .lis-mini-weekrow span {
 	text-align: center;
 	color: var(--lis-ev-mini-weekday-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
-	font-size: 0.65rem;
+	font-size: max(12px, 0.75rem); /* phone audit L1: 12 px floor (was 10.4 px) */
 	font-weight: 600;
 	letter-spacing: 0.5px;
 }
@@ -222,7 +222,7 @@
 	color: var(--lis-ev-mini-day-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
 	border-radius: 50%;
 	position: relative;
-	font-size: 0.7rem;
+	font-size: max(12px, 0.75rem); /* phone audit L1: was 11.2 px */
 	cursor: inherit; /* inherit from parent button — no per-cell interaction */
 }
 
@@ -499,6 +499,7 @@
 .lis-calendar-app .lis-cal-subscribe-body { display: grid; gap: 0.45rem; margin-top: 0.5rem; }
 .lis-calendar-app .lis-cal-subscribe-label { font-weight: 600; font-size: 0.8rem; color: var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)); }
 .lis-calendar-app .lis-cal-subscribe select { width: 100%; min-height: 36px; margin: 0; padding: 0.3rem 0.5rem; font: inherit; font-size: 0.85rem; border: 1px solid var(--lis-ev-line, var(--lis-ink-200, #DEDFD8)); border-radius: var(--lis-ev-input-radius, 6px); background: var(--lis-ev-surface, #FFFFFF); color: inherit; }
+@media (pointer: coarse) { .lis-calendar-app .lis-cal-subscribe select { font-size: 16px; } } /* 1.28.5: no zoom on focus (phone audit M5) */
 .lis-calendar-app .lis-cal-subscribe-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.4rem; }
 .lis-calendar-app .lis-cal-subscribe-btn { display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 0.3rem 0.5rem; border-radius: var(--lis-ev-btn-radius, 999px); border: 1px solid var(--lis-ev-brand, var(--lis-pine-700, #2C5240)); color: var(--lis-ev-brand, var(--lis-pine-700, #2C5240)); font-weight: 600; text-align: center; text-decoration: none; line-height: 1.2; }
 .lis-calendar-app .lis-cal-subscribe-btn:hover, .lis-calendar-app .lis-cal-subscribe-btn:focus-visible { background: var(--lis-ev-brand, var(--lis-pine-700, #2C5240)); color: var(--lis-ev-on-accent, #FFFFFF); }
@@ -572,7 +573,7 @@
 
 .lis-cal-weekdays > div {
 	padding: 0.5rem 0.75rem;
-	font-size: 0.7rem;
+	font-size: max(12px, 0.75rem); /* phone audit L1: was 11.2 px */
 	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.5px;
@@ -663,7 +664,7 @@
 	color: var(--lis-ev-bar-text, var(--lis-ev-on-accent, #FFFFFF));
 	padding: 1px 6px;
 	border-radius: var(--lis-ev-bar-radius, 4px);
-	font-size: 0.7rem;
+	font-size: max(12px, 0.75rem); /* phone audit L1: was 11.2 px; phones keep their own size below */
 	overflow: hidden;
 	white-space: nowrap;
 	text-overflow: ellipsis;
@@ -719,7 +720,7 @@
 }
 
 .lis-ev-more {
-	font-size: 0.7rem;
+	font-size: max(12px, 0.75rem); /* phone audit L1: was 11.2 px */
 	color: var(--lis-ev-more-text, var(--lis-ev-text-soft, var(--lis-ink-600, #5C6159)));
 	padding: 1px 6px;
 	cursor: pointer;
@@ -1526,7 +1527,8 @@
 		padding: 1px 4px;
 	}
 	.lis-cal-weekdays > div {
-		font-size: 0.6rem;
+		font-size: max(12px, 0.75rem); /* phone audit L1: was 9.6 px; "WED" fits a 320 px month */
+		letter-spacing: 0;
 		padding: 0.4rem 0.2rem;
 	}
 	.lis-cal-month-label {
@@ -1617,6 +1619,11 @@
 }
 @media (hover: none) {
 	.lis-cal-filter .lis-cal-filter-only { opacity: .6; }
+}
+/* Phone audit M4: on touch screens "only" gets a 44 x 45 px tap area that draws nothing. */
+@media (pointer: coarse) {
+	.lis-cal-filter .lis-cal-filter-only { position: relative; }
+	.lis-cal-filter .lis-cal-filter-only::before { content: ""; position: absolute; inset: -13px -3px; }
 }
 
 /* Narrow screens: a slimmer "+N more" popup so it fits beside any column. */

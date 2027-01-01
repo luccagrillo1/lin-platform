@@ -120,3 +120,17 @@
 		padding-left: 18px;
 	}
 }
+
+/* WP User Manager's info notice ("You are currently logged in as …", shown in
+   place of the form when signed in): its own #3a87ad text on #d9edf7 was 3.3:1
+   and its links differed from the text by colour alone. Info #2A5B78 (Design
+   System v2.0) is 6:1 there; links take the text colour and an underline. */
+.lin-account-login .wpum-message.info {
+	color: #2A5B78;
+}
+
+.lin-account-login .wpum-message.info a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}

@@ -590,7 +590,7 @@ function lis_directory_maybe_render_claim_token_page() {
 	// A leaked/crawled token URL should never end up indexed.
 	header( 'X-Robots-Tag: noindex, nofollow', true );
 
-	get_header();
+	function_exists( 'lin_get_header' ) ? lin_get_header() : get_header();
 	echo '<div class="lis-listing-claim-page">';
 
 	if ( ! $listing ) {
@@ -625,6 +625,6 @@ function lis_directory_maybe_render_claim_token_page() {
 	}
 
 	echo '</div>';
-	get_footer();
+	function_exists( 'lin_get_footer' ) ? lin_get_footer() : get_footer();
 	exit;
 }
