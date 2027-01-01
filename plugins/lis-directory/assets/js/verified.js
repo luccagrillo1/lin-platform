@@ -622,6 +622,15 @@
   /* 100vw counts a classic scrollbar; full-bleed sections subtract it so nothing scrolls sideways. */
   function sbw() { document.documentElement.style.setProperty('--vf-sbw', Math.max(0, innerWidth - document.documentElement.clientWidth) + 'px'); }
   sbw(); addEventListener('resize', sbw);
-  function boot() { [].forEach.call(document.querySelectorAll('[data-lis-vf]'), function (el) { var m = MODS[el.getAttribute('data-lis-vf')]; if (m) m(el); }); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  /* 0.88.16: the shortcodes print this script right after their empty box, so the box is filled before the footer
+     exists. Filled on DOMContentLoaded, the footer could paint first and then get pushed off the screen (CLS 0.9 on
+     phones). data-vf-on keeps a box from being filled twice; boxes parsed later are picked up on DOMContentLoaded. */
+  function boot() {
+    [].forEach.call(document.querySelectorAll('[data-lis-vf]:not([data-vf-on])'), function (el) {
+      var m = MODS[el.getAttribute('data-lis-vf')]; if (!m) return;
+      el.setAttribute('data-vf-on', ''); m(el);
+    });
+  }
+  boot();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 })();

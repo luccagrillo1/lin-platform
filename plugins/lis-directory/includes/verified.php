@@ -172,11 +172,8 @@ function lis_directory_vf_short_url() {
 /* Assets + config                                                     */
 /* ------------------------------------------------------------------ */
 
-function lis_directory_vf_assets( $js = false ) {
+function lis_directory_vf_assets() {
 	wp_enqueue_style( 'lis-directory-verified', LIS_DIRECTORY_URL . 'assets/css/verified.css', array(), LIS_DIRECTORY_VERSION );
-	if ( $js ) {
-		wp_enqueue_script( 'lis-directory-verified', LIS_DIRECTORY_URL . 'assets/js/verified.js', array(), LIS_DIRECTORY_VERSION, true );
-	}
 }
 
 /** Badges show on directory pages, listing pages and the home page: load the stylesheet there. */
@@ -184,7 +181,7 @@ function lis_directory_vf_maybe_assets() {
 	$post = get_post();
 	if ( is_singular( 'lis_listing' ) || is_front_page() || ( is_singular() && $post && (
 		false !== strpos( $post->post_content, '[lis_' ) ) ) ) {
-		lis_directory_vf_assets( false );
+		lis_directory_vf_assets();
 	}
 }
 
@@ -275,6 +272,11 @@ function lis_directory_vf_plan_columns() {
 	return $out;
 }
 
+/**
+ * Config plus verified.js, printed right after the empty box the script fills.
+ * Parser-blocking on purpose (0.88.16), like the Add Listing wizard: the box is
+ * filled before the footer is parsed, so the footer never paints first and jumps.
+ */
 function lis_directory_vf_config( array $extra = array() ) {
 	$cfg = array_merge( array(
 		'formUrl'  => lis_directory_vf_url( 'form' ),
@@ -284,7 +286,9 @@ function lis_directory_vf_config( array $extra = array() ) {
 		'plans'    => lis_directory_vf_plan_columns(),
 		'paidFrom' => (string) get_option( 'lis_directory_vf_paid_from', '' ),
 	), $extra );
-	return '<script>window.LIS_VF=Object.assign(window.LIS_VF||{},' . wp_json_encode( $cfg ) . ');</script>';
+	$src = add_query_arg( 'ver', LIS_DIRECTORY_VERSION, LIS_DIRECTORY_URL . 'assets/js/verified.js' );
+	return '<script>window.LIS_VF=Object.assign(window.LIS_VF||{},' . wp_json_encode( $cfg ) . ');</script>'
+		. wp_get_script_tag( array( 'src' => esc_url( $src ), 'id' => 'lis-directory-verified-js' ) );
 }
 
 /* ------------------------------------------------------------------ */
@@ -292,7 +296,7 @@ function lis_directory_vf_config( array $extra = array() ) {
 /* ------------------------------------------------------------------ */
 
 function lis_directory_vf_form_shortcode() {
-	lis_directory_vf_assets( true );
+	lis_directory_vf_assets();
 	$extra = array(
 		'action' => admin_url( 'admin-post.php' ),
 		'nonce'  => wp_create_nonce( 'lis_verified_submit' ),
@@ -389,20 +393,20 @@ function lis_directory_vf_pine_shortcode() {
 }
 
 function lis_directory_vf_pine_old_shortcode() {
-	lis_directory_vf_assets( true );
+	lis_directory_vf_assets();
 	$data = lis_directory_vf_photo_data( array( 'Spuds Waterfront Grill', 'Sandpoint Chocolate Company', 'Wheels-n-Waves', 'The Idaho Club', 'Sunnyside Hill Farmstand', 'Taco Tacos', 'The Peppered Mercantile', 'Sandpoint Cinema', 'Shingle Mill Blueberry Farm' ) );
 	return '<div class="lis-vf-full" data-lis-vf="pine"></div>' . lis_directory_vf_config( $data );
 }
 
 function lis_directory_vf_story_shortcode() {
-	lis_directory_vf_assets( true );
+	lis_directory_vf_assets();
 	$data = lis_directory_vf_photo_data( array( 'The Float House', 'Spuds Waterfront Grill', 'Sandpoint Chocolate Company', 'Uptown Bagel Co.', 'Shingle Mill Blueberry Farm', 'The Hydra Steakhouse', 'The Forge Artisan Pizza', 'Smokesmith Bar-B-Que', 'The Bernklau', 'Second Avenue Pizza', 'The View Cafe', 'The Squeeze Inn', 'Thai Nigiri Restaurant', 'Sunshine On Cedar', 'Talus Rock Retreat', 'Wheels-n-Waves', 'Sandpoint Cinema', 'The Idaho Club', 'Sandpoint Super Drug', 'Eichardt’s Pub Grill & Coffee', 'Army Surplus 1', 'Under The Sun', 'Taco Tacos', 'Jaden DuMars – Idaho Farm Bureau Insurance Agent' ) );
 	return '<div class="lis-vf-full" data-lis-vf="story"></div>' . lis_directory_vf_config( $data );
 }
 
 /** 02 band, for the bottom of the homepage Our Services section. */
 function lis_directory_vf_band_shortcode() {
-	lis_directory_vf_assets( false );
+	lis_directory_vf_assets();
 	$data = lis_directory_vf_photo_data( array( 'Spuds Waterfront Grill', 'Sandpoint Chocolate Company', 'Wheels-n-Waves' ) );
 	$pics = array_slice( array_values( $data['biz'] ), 0, 3 );
 	$pics = array_merge( $pics, array_slice( $data['pool'], 0, 3 - count( $pics ) ) );
@@ -424,7 +428,7 @@ function lis_directory_vf_band_shortcode() {
 
 /** 01: the line under the directory hero search. */
 function lis_directory_vf_hero_line() {
-	lis_directory_vf_assets( false );
+	lis_directory_vf_assets();
 	return '<p class="d1-line mk-x"><span>Run a business up here?</span> <a class="vf-btn vf-s3" href="' . esc_url( lis_directory_vf_url( 'form' ) ) . '">' . lis_directory_vf_seal_svg( 18, 'vf-seal' ) . '<span class="vf-w">Get verified free</span><svg class="vf-arrow" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></p>';
 }
 
@@ -479,7 +483,7 @@ function lis_directory_vf_corner_tag() {
 	if ( get_user_meta( $uid, '_lis_vf_tag_seen', true ) || lis_directory_vf_user_has_listing( $uid ) ) {
 		return;
 	}
-	lis_directory_vf_assets( true );
+	lis_directory_vf_assets();
 	echo '<div data-lis-vf="corner" hidden></div>' . lis_directory_vf_config( array( 'ajax' => admin_url( 'admin-ajax.php' ), 'tagNonce' => wp_create_nonce( 'lis_vf_tag_seen' ) ) ); // phpcs:ignore
 }
 
@@ -504,7 +508,7 @@ function lis_directory_vf_dashboard_note( $output, $tag ) {
 	if ( ! $ids ) {
 		return $output;
 	}
-	lis_directory_vf_assets( false );
+	lis_directory_vf_assets();
 	$cal   = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
 	$rules = '';
 	foreach ( lis_directory_vf_rules() as $r ) {
